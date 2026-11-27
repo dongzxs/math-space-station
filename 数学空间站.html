@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数学空间站 · 人教版五上 / 五下 · 图形化讲练评测</title>
+<meta name="description" content="人教版五年级上册（2026新版）与五年级下册数学：图形化知识讲解、三层难度练习、分步判错、错题复现与单元掌握度看板。单文件离线可用。">
+<style>/* ============================================================
+   数学空间站 · 五上 / 五下  —  Blueprint palette
+   ============================================================ */
+:root{
+  --ink:#0b1026; --ink2:#131a3a;
+  --navy:#151d47; --navy2:#1e2a63; --navy3:#2b3a86;
+  --blue:#3b6dff; --blue-l:#6f97ff; --cyan:#22d3ee;
+  --lime:#a3e635; --amber:#ffb020; --magenta:#f0479c; --violet:#8b5cf6;
+  --ok:#12b981; --warn:#ffb020; --bad:#ff4d5e; --info:#38bdf8;
+  --paper:#f6f4ef; --paper2:#eceadf; --line:#d9d5c6;
+  --sur:#ffffff; --sur2:#f3f5ff; --scrim:rgba(9,13,35,.62);
+  --tx:#0d1330; --tx2:#4b5474; --tx3:#7b839f;
+  --r:16px; --r-s:10px;
+  --sh:0 2px 6px rgba(13,19,48,.06),0 12px 30px rgba(13,19,48,.09);
+  --sh-l:0 18px 60px rgba(13,19,48,.20);
+  --grid:rgba(59,109,255,.10);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--tx); background:var(--paper);
+  font-size:16px; line-height:1.6; overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 620px at 8% -8%, rgba(59,109,255,.16), transparent 62%),
+    radial-gradient(900px 520px at 98% 2%, rgba(240,71,156,.11), transparent 60%),
+    radial-gradient(800px 700px at 60% 108%, rgba(163,230,53,.13), transparent 60%),
+    linear-gradient(180deg,#f8f6f1,#eef1fb 60%,#f6f4ef);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(circle at 50% 30%,#000 30%,transparent 85%);
+}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:rgba(21,29,71,.07);border-radius:20px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),var(--navy3));border-radius:20px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--blue-l),var(--violet));background-clip:padding-box}
+*{scrollbar-color:var(--navy3) rgba(21,29,71,.07);scrollbar-width:thin}
+
+/* ---------- top bar ---------- */
+header.top{
+  position:fixed;top:0;left:0;right:0;z-index:60;height:62px;display:flex;align-items:center;gap:14px;
+  padding:0 18px; color:#fff;
+  background:linear-gradient(100deg,rgba(11,16,38,.97),rgba(30,42,99,.95) 45%,rgba(43,58,134,.93));
+  backdrop-filter:blur(10px); box-shadow:0 6px 26px rgba(11,16,38,.28);
+  border-bottom:1px solid rgba(111,151,255,.28);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;font-size:17px;white-space:nowrap}
+.brand .logo{width:32px;height:32px;flex:none}
+.brand small{display:block;font-size:10.5px;font-weight:600;color:var(--blue-l);letter-spacing:2.2px;line-height:1}
+nav.tabs{display:flex;gap:4px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  font:inherit;font-size:14.5px;font-weight:650;color:#c8d2ff;background:transparent;border:0;cursor:pointer;
+  padding:8px 13px;border-radius:11px;white-space:nowrap;position:relative;transition:.18s;
+}
+nav.tabs button:hover{background:rgba(111,151,255,.16);color:#fff}
+nav.tabs button.on{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 6px 18px rgba(59,109,255,.42)}
+nav.tabs button .bdg{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;font-size:11px;line-height:18px;border-radius:9px;background:var(--magenta);color:#fff;font-weight:800}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+.streak{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#ffd57a;background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.35);padding:5px 10px;border-radius:20px;white-space:nowrap}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(111,151,255,.3);background:rgba(255,255,255,.07);color:#dbe4ff;cursor:pointer;display:grid;place-items:center;transition:.18s}
+.icon-btn:hover{background:rgba(111,151,255,.25);color:#fff;transform:translateY(-1px)}
+.icon-btn.off{opacity:.5}
+
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:80px 18px 90px}
+.page{display:none;animation:rise .42s cubic-bezier(.2,.8,.25,1)}
+.page.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- generic ---------- */
+.card{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;position:relative;overflow:hidden}
+.card.pad0{padding:0}
+.card h3{margin:0 0 12px;font-size:16px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.card h3 .dot{width:9px;height:9px;border-radius:3px;background:var(--blue);flex:none;transform:rotate(45deg)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}.brand small{display:none}main{padding:74px 12px 80px}}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.muted{color:var(--tx2)} .tiny{font-size:12.5px} .mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+h1.title{font-size:27px;margin:0 0 4px;letter-spacing:.5px}
+h1.title em{font-style:normal;background:linear-gradient(96deg,var(--blue),var(--magenta) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--tx2);font-size:14px;margin:0 0 18px}
+.section-h{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px}
+.section-h h2{font-size:19px;margin:0}
+.section-h span{font-size:13px;color:var(--tx3)}
+
+button.btn,.btn{
+  font:inherit;font-weight:700;font-size:14.5px;border:0;cursor:pointer;padding:10px 17px;border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--navy3));color:#fff;box-shadow:0 6px 16px rgba(59,109,255,.30);transition:.16s;
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(59,109,255,.38)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:var(--sur2);color:var(--navy2);border:1px solid #ccd4f7;box-shadow:none}
+.btn.ghost:hover{background:#e6ebff}
+.btn.lime{background:linear-gradient(135deg,#84cc16,#12b981);box-shadow:0 6px 16px rgba(132,204,22,.32)}
+.btn.amber{background:linear-gradient(135deg,var(--amber),#ff7a45);box-shadow:0 6px 16px rgba(255,176,32,.32)}
+.btn.pink{background:linear-gradient(135deg,var(--magenta),var(--violet));box-shadow:0 6px 16px rgba(240,71,156,.3)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--sur2);color:var(--navy2);border:1px solid #d5ddf8}
+.chip.b{background:rgba(59,109,255,.12);color:#1e40af;border-color:rgba(59,109,255,.3)}
+.chip.g{background:rgba(18,185,129,.13);color:#046c4e;border-color:rgba(18,185,129,.32)}
+.chip.a{background:rgba(255,176,32,.16);color:#8a5200;border-color:rgba(255,176,32,.4)}
+.chip.r{background:rgba(255,77,94,.12);color:#a80f1e;border-color:rgba(255,77,94,.3)}
+.chip.v{background:rgba(139,92,246,.13);color:#5b21b6;border-color:rgba(139,92,246,.3)}
+.chip.p{background:rgba(240,71,156,.12);color:#9d174d;border-color:rgba(240,71,156,.3)}
+
+.bar{height:9px;border-radius:6px;background:#e7e9f5;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .6s cubic-bezier(.2,.8,.25,1)}
+.bar.g>i{background:linear-gradient(90deg,#12b981,var(--lime))}
+.bar.a>i{background:linear-gradient(90deg,var(--amber),#ff7a45)}
+.bar.r>i{background:linear-gradient(90deg,var(--bad),var(--magenta))}
+
+/* ---------- today ---------- */
+.hero{
+  border-radius:22px;padding:24px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--ink) 0%,var(--navy2) 48%,#3b2a72 100%);
+  box-shadow:var(--sh-l);border:1px solid rgba(111,151,255,.25);
+}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 240px at 88% 12%,rgba(34,211,238,.28),transparent 65%),radial-gradient(420px 260px at 12% 108%,rgba(240,71,156,.25),transparent 62%);}
+.hero>*{position:relative;z-index:1}
+.hero h2{margin:0 0 6px;font-size:23px}
+.hero p{margin:0;color:#c3cdf7;font-size:14px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:720px){.plan{grid-template-columns:1fr}}
+.plan .step{background:rgba(255,255,255,.08);border:1px solid rgba(151,175,255,.26);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.18s}
+.plan .step:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.plan .step .n{font-size:11px;letter-spacing:1.6px;color:var(--cyan);font-weight:800}
+.plan .step .t{font-weight:800;font-size:15.5px;margin:3px 0}
+.plan .step .d{font-size:12.5px;color:#bcc7f5}
+.plan .step.done{border-color:rgba(163,230,53,.6);background:rgba(163,230,53,.14)}
+.kpi{text-align:center;padding:14px 8px}
+.kpi .v{font-size:30px;font-weight:850;line-height:1.1;background:linear-gradient(120deg,var(--navy2),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .l{font-size:12.5px;color:var(--tx2);margin-top:2px}
+
+/* ---------- knowledge map ---------- */
+.book-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.book-tabs button{font:inherit;font-weight:750;font-size:14px;padding:8px 16px;border-radius:12px;cursor:pointer;border:1px solid #ccd4f7;background:var(--sur);color:var(--navy2);transition:.16s}
+.book-tabs button.on{background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(59,109,255,.3)}
+.unit{border:1px solid var(--line);border-radius:14px;background:var(--sur);margin-bottom:12px;overflow:hidden;box-shadow:var(--sh)}
+.unit-h{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;background:linear-gradient(90deg,rgba(59,109,255,.07),transparent);transition:.16s}
+.unit-h:hover{background:linear-gradient(90deg,rgba(59,109,255,.14),transparent)}
+.unit-h .idx{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:850;color:#fff;background:linear-gradient(135deg,var(--navy2),var(--blue));font-size:14px}
+.unit-h .nm{font-weight:750;font-size:15.5px}
+.unit-h .old{font-size:11.5px;color:var(--tx3)}
+.unit-h .sc{margin-left:auto;display:flex;align-items:center;gap:10px}
+.unit-body{padding:6px 14px 14px;display:none}
+.unit.open .unit-body{display:block}
+.topic-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;cursor:pointer;transition:.14s;border:1px solid transparent}
+.topic-row:hover{background:var(--sur2);border-color:#d7dffa}
+.topic-row .st{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.topic-row .nm{font-weight:650;font-size:14.5px}
+.topic-row .meta{font-size:12px;color:var(--tx3)}
+.topic-row .go{margin-left:auto;display:flex;align-items:center;gap:10px}
+.st.grey{background:#c3c8dc}.st.red{background:var(--bad)}.st.amber{background:var(--amber)}.st.green{background:var(--ok)}
+.mini-bar{width:74px;height:7px;border-radius:5px;background:#e7e9f5;overflow:hidden}
+.mini-bar>i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);align-items:center}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px}
+
+/* ---------- learn card ---------- */
+.crumb{font-size:13px;color:var(--tx2);margin-bottom:10px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.crumb a{color:var(--blue);cursor:pointer;font-weight:700;text-decoration:none}
+.essence{border-left:4px solid var(--blue);background:linear-gradient(90deg,rgba(59,109,255,.09),transparent);padding:11px 14px;border-radius:0 12px 12px 0;font-weight:650;font-size:15.5px}
+.figbox{background:
+   linear-gradient(0deg,rgba(59,109,255,.05),rgba(59,109,255,.05)),
+   repeating-linear-gradient(0deg,transparent,transparent 19px,rgba(59,109,255,.09) 19px,rgba(59,109,255,.09) 20px),
+   repeating-linear-gradient(90deg,transparent,transparent 19px,rgba(59,109,255,.09) 19px,rgba(59,109,255,.09) 20px),#fff;
+  border:1px solid #d5ddf8;border-radius:14px;padding:10px;display:grid;place-items:center;overflow:hidden}
+.figbox svg{max-width:100%;height:auto;display:block}
+#labFig svg{width:100%;height:auto;max-height:470px}
+.figcap{font-size:12.5px;color:var(--tx2);text-align:center;margin-top:6px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:9px 10px 9px 42px;border-radius:11px;margin-bottom:6px;background:var(--sur2);font-size:14.5px;border:1px solid #e2e7fb}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center}
+.steps li b{color:var(--navy2)}
+.pitfall{display:flex;gap:9px;padding:9px 12px;border-radius:11px;background:rgba(255,77,94,.07);border:1px solid rgba(255,77,94,.22);margin-bottom:7px;font-size:14px}
+.pitfall .x{color:var(--bad);font-weight:900;flex:none}
+.linkchip{cursor:pointer;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:#fff;border:1px dashed #b9c4ee;color:var(--navy2)}
+.linkchip:hover{background:var(--sur2);border-style:solid}
+.tier-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tier{flex:1;min-width:150px;border:1.5px solid #d7dffa;border-radius:14px;padding:12px 14px;cursor:pointer;background:#fff;transition:.18s;text-align:left}
+.tier:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.tier .t{font-weight:800;font-size:15px;display:flex;align-items:center;gap:7px}
+.tier .d{font-size:12.5px;color:var(--tx2);margin-top:2px}
+.tier.t1{border-color:rgba(18,185,129,.45)}.tier.t1 .t{color:#04795a}
+.tier.t2{border-color:rgba(255,176,32,.5)}.tier.t2 .t{color:#8a5200}
+.tier.t3{border-color:rgba(240,71,156,.45)}.tier.t3 .t{color:#9d174d}
+
+/* ---------- practice ---------- */
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;margin-left:auto}
+.qdots i{width:22px;height:6px;border-radius:4px;background:#dfe3f2;display:block}
+.qdots i.done{background:var(--ok)}.qdots i.bad{background:var(--bad)}.qdots i.cur{background:var(--blue);box-shadow:0 0 0 3px rgba(59,109,255,.18)}
+.stem{font-size:17px;font-weight:650;line-height:1.75;margin-bottom:12px}
+.stem .hl{background:linear-gradient(transparent 62%,rgba(255,176,32,.45) 0);padding:0 2px}
+.stepq{border:1px solid #e2e7fb;border-radius:12px;padding:11px 13px;margin-bottom:9px;background:#fbfcff;transition:.2s}
+.stepq .lab{font-size:13.5px;color:var(--tx2);font-weight:650;margin-bottom:7px;display:flex;gap:7px;align-items:flex-start}
+.stepq .lab .n{width:20px;height:20px;flex:none;border-radius:6px;background:var(--navy2);color:#fff;font-size:11.5px;display:grid;place-items:center;font-weight:800;margin-top:1px}
+.stepq.ok{border-color:rgba(18,185,129,.55);background:rgba(18,185,129,.06)}
+.stepq.bad{border-color:rgba(255,77,94,.6);background:rgba(255,77,94,.06);animation:shake .38s}
+.stepq.firstbad{box-shadow:0 0 0 3px rgba(255,77,94,.16)}
+@keyframes shake{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}66%{transform:translateX(5px)}}
+.ans{font:inherit;font-size:16px;font-weight:700;padding:8px 12px;border-radius:10px;border:1.5px solid #c9d2f2;background:#fff;color:var(--tx);width:120px;text-align:center;transition:.16s;font-variant-numeric:tabular-nums}
+.ans:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(59,109,255,.15)}
+.ans.wide{width:100%;max-width:340px;text-align:left;font-weight:600}
+.ans:disabled{background:#f4f6fd;color:var(--tx2)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;gap:2px;vertical-align:middle}
+.frac .num,.frac .den{width:62px;font:inherit;font-size:15px;font-weight:700;text-align:center;padding:4px;border-radius:8px;border:1.5px solid #c9d2f2;background:#fff}
+.frac .fl{width:62px;height:2.5px;background:var(--navy2);border-radius:2px}
+.opt{font:inherit;font-size:14.5px;font-weight:650;padding:8px 14px;border-radius:11px;border:1.5px solid #c9d2f2;background:#fff;cursor:pointer;transition:.14s;color:var(--tx)}
+.opt:hover{border-color:var(--blue);background:var(--sur2)}
+.opt.sel{background:linear-gradient(135deg,var(--blue),var(--navy3));color:#fff;border-color:transparent}
+.opt.ok{background:rgba(18,185,129,.16);border-color:var(--ok);color:#046c4e}
+.opt.bad{background:rgba(255,77,94,.13);border-color:var(--bad);color:#a80f1e}
+.unit-suffix{font-size:14px;color:var(--tx2);font-weight:650;margin-left:6px}
+.verdict{border-radius:14px;padding:14px 16px;margin-top:12px;border:1px solid;animation:rise .3s}
+.verdict.good{background:linear-gradient(100deg,rgba(18,185,129,.12),rgba(163,230,53,.10));border-color:rgba(18,185,129,.4)}
+.verdict.bad{background:linear-gradient(100deg,rgba(255,77,94,.10),rgba(240,71,156,.08));border-color:rgba(255,77,94,.35)}
+.verdict h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.solstep{display:flex;gap:9px;font-size:14px;padding:5px 0;border-bottom:1px dashed #e3e6f2}
+.solstep:last-child{border:0}
+.solstep .k{color:var(--tx3);font-weight:800;flex:none;width:44px}
+.tagline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px}
+
+/* ---------- lab ---------- */
+.lab-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.lab-wrap{grid-template-columns:1fr}}
+.ctrl{position:sticky;top:76px;background:linear-gradient(170deg,#141c44,#232f6e 70%,#3a2a6d);color:#e8ecff;border-radius:18px;padding:16px;box-shadow:var(--sh-l);border:1px solid rgba(111,151,255,.3)}
+.ctrl h3{color:#fff;font-size:15px;margin:0 0 4px}
+.ctrl .hint{font-size:11.5px;color:#9fb0ee;margin-bottom:12px}
+.ctrl .fld{margin-bottom:11px}
+.ctrl label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#c6d1ff;margin-bottom:5px}
+.ctrl label b{color:var(--cyan);font-variant-numeric:tabular-nums}
+.ctrl select,.ctrl input[type=color]{width:100%;font:inherit;font-size:13.5px;padding:7px 9px;border-radius:9px;border:1px solid rgba(151,175,255,.35);background:rgba(255,255,255,.10);color:#fff}
+.ctrl select option{background:#1b2450;color:#fff}
+.ctrl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--violet));outline:0}
+.ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.ctrl input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer}
+.sw{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:#c6d1ff;padding:5px 0;cursor:pointer}
+.sw .tg{width:38px;height:21px;border-radius:12px;background:rgba(255,255,255,.18);position:relative;transition:.2s;flex:none}
+.sw .tg::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on .tg{background:linear-gradient(90deg,var(--lime),var(--ok))}
+.sw.on .tg::after{left:20px}
+.ctrl .btnrow{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.ctrl .btnrow .btn{flex:1;justify-content:center;padding:8px 6px;font-size:12.5px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.readout .m{background:var(--sur2);border:1px solid #dbe2fb;border-radius:12px;padding:10px 12px}
+.readout .m .k{font-size:11.5px;color:var(--tx2);font-weight:700}
+.readout .m .v{font-size:19px;font-weight:850;color:var(--navy2);font-variant-numeric:tabular-nums}
+
+/* ---------- mistake book ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters select,.filters input{font:inherit;font-size:13.5px;padding:7px 11px;border-radius:10px;border:1px solid #ccd4f7;background:#fff;color:var(--tx)}
+.mrow{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;transition:.16s;cursor:pointer}
+.mrow:hover{box-shadow:var(--sh);transform:translateX(2px)}
+.mrow.grad{border-left-color:var(--ok);opacity:.75}
+.mrow .q{font-weight:650;font-size:14.5px;margin-bottom:5px}
+.mrow .mt{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--tx2);align-items:center}
+.empty{text-align:center;padding:36px 18px;color:var(--tx3)}
+.empty svg{opacity:.5;margin-bottom:8px}
+
+/* ---------- charts ---------- */
+.heat{display:grid;gap:6px}
+.heat .cell{border-radius:9px;padding:9px 8px;font-size:12px;font-weight:700;color:#0d1330;min-height:58px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:1px solid rgba(13,19,48,.08);transition:.16s;position:relative;overflow:hidden}
+.heat .cell:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--sh);z-index:2}
+.heat .cell .pc{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums}
+.heat .cell .nm{font-size:11px;line-height:1.25;font-weight:650;opacity:.85}
+.chart-wrap{width:100%;overflow:hidden}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend2{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--tx2);margin-top:8px}
+.legend2 span{display:inline-flex;align-items:center;gap:5px}
+.legend2 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+/* ---------- modal / toast ---------- */
+.scrim{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(4px);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.scrim.on{display:flex;animation:fade .22s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--sur);border-radius:20px;max-width:760px;width:100%;max-height:86vh;overflow:auto;box-shadow:var(--sh-l);border:1px solid var(--line);animation:pop .3s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(16px)}to{opacity:1;transform:none}}
+.modal .mh{position:sticky;top:0;background:linear-gradient(100deg,var(--navy),var(--navy3));color:#fff;padding:15px 18px;display:flex;align-items:center;gap:10px;z-index:2}
+.modal .mh h3{margin:0;font-size:17px;flex:1}
+.modal .mb{padding:18px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:120;background:linear-gradient(120deg,var(--navy),var(--navy3));color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:var(--sh-l);opacity:0;transition:.3s;pointer-events:none;border:1px solid rgba(111,151,255,.4);max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:110}
+
+/* ---------- print ---------- */
+#printArea{display:none}
+@media print{
+  body{background:#fff!important;font-size:12pt}
+  body::before{display:none}
+  header.top,main,.scrim,.toast,.confetti{display:none!important}
+  #printArea{display:block;padding:0}
+  .p-sheet{page-break-after:always;padding:6mm 4mm}
+  .p-sheet:last-child{page-break-after:auto}
+  .p-h{border-bottom:2.5px solid #151d47;padding-bottom:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
+  .p-h h1{font-size:17pt;margin:0}
+  .p-h .meta{font-size:9.5pt;color:#444}
+  .p-q{margin-bottom:14px;page-break-inside:avoid}
+  .p-q .n{font-weight:800}
+  .p-line{border-bottom:1px dotted #999;height:20px;margin-top:5px}
+  .p-fig{margin:6px 0}
+  .p-ans{background:#f4f6fb;border-left:3px solid #151d47;padding:6px 9px;margin-top:5px;font-size:10.5pt}
+  table.p-tb{width:100%;border-collapse:collapse;font-size:10.5pt}
+  table.p-tb th,table.p-tb td{border:1px solid #bbb;padding:5px 7px;text-align:left}
+  table.p-tb th{background:#eef1fb}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" fill="none">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#3b6dff"/><stop offset="1" stop-color="#f0479c"/></linearGradient></defs>
+      <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg)"/>
+      <path d="M9 27 L20 11 L31 27 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M20 11 L20 27" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+      <circle cx="20" cy="27" r="2.2" fill="#a3e635"/>
+    </svg>
+    <div>数学空间站<small>GRADE 5 · 人教</small></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-page="today">今日</button>
+    <button data-page="map">知识地图</button>
+    <button data-page="lab">图形实验室</button>
+    <button data-page="wrong">错题本<span class="bdg" id="dueBdg">0</span></button>
+    <button data-page="board">测评看板</button>
+  </nav>
+  <div class="top-right">
+    <div class="streak">🔥 <span id="streakN">0</span> 天</div>
+    <button class="icon-btn" id="sndBtn" title="音效开关" aria-label="音效开关"></button>
+  </div>
+</header>
+<main id="main"></main>
+<div class="scrim" id="scrim">
+  <div class="modal">
+    <div class="mh"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose" aria-label="关闭">✕</button></div>
+    <div class="mb" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="confetti"></canvas>
+<div id="printArea"></div>
+<script>/* ============================================================
+   figures.js — 纯 SVG 图形引擎（几何 / 分数 / 统计 / 图表）
+   所有函数返回 SVG 字符串，离线可用，无外部依赖
+   ============================================================ */
+const C = {
+  ink:'#0d1330', navy:'#1e2a63', blue:'#3b6dff', blueL:'#6f97ff', cyan:'#22d3ee',
+  lime:'#a3e635', green:'#12b981', amber:'#ffb020', orange:'#ff7a45',
+  magenta:'#f0479c', violet:'#8b5cf6', red:'#ff4d5e', grid:'#c9d5f5',
+  fillA:'rgba(59,109,255,.18)', fillB:'rgba(240,71,156,.16)', fillC:'rgba(163,230,53,.28)',
+  fillD:'rgba(255,176,32,.22)', paper:'#ffffff'
+};
+const SERIES = ['#3b6dff','#f0479c','#12b981','#ffb020','#8b5cf6','#22d3ee','#ff7a45','#a3e635'];
+
+function n2(v){ return Math.round(v*100)/100; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function T(x,y,s,o){
+  o=o||{};
+  return `<text x="${n2(x)}" y="${n2(y)}" font-size="${o.fs||13}" font-weight="${o.fw||700}" fill="${o.c||C.ink}" text-anchor="${o.a||'middle'}" dominant-baseline="${o.bl||'middle'}" font-family="inherit"${o.rot?` transform="rotate(${o.rot} ${n2(x)} ${n2(y)})"`:''}>${esc(s)}</text>`;
+}
+function SVG(w,h,inner,cls){
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="${cls||''}" xmlns="http://www.w3.org/2000/svg" role="img" style="max-width:100%;height:auto">${inner}</svg>`;
+}
+function gridBg(x,y,w,h,step,color){
+  let s=`<defs><pattern id="gp${x}_${y}_${step}" width="${step}" height="${step}" patternUnits="userSpaceOnUse"><path d="M ${step} 0 L 0 0 0 ${step}" fill="none" stroke="${color||C.grid}" stroke-width="1"/></pattern></defs>`;
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gp${x}_${y}_${step})" stroke="${color||C.grid}"/>`;
+  return s;
+}
+function arrowDefs(){
+  return `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.navy}"/></marker>
+  <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.magenta}"/></marker></defs>`;
+}
+function dimH(x1,x2,y,label,color){
+  label=String(label); if(color&&typeof color==='object') color=color.color; const c=color||C.navy;
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="1.4" marker-start="url(#ar)" marker-end="url(#ar)"/>`+
+    `<rect x="${(x1+x2)/2-label.length*4.6-4}" y="${y-9}" width="${label.length*9.2+8}" height="18" rx="5" fill="#fff" opacity=".92"/>`+
+    T((x1+x2)/2,y,label,{c:c,fs:12.5});
+}
+function dimV(y1,y2,x,label,color){
+  label=String(label); if(color&&typeof color==='object') color=color.color; const c=color||C.navy;
+  return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${c}" stroke-width="1.4" marker-start="url(#ar)" marker-end="url(#ar)"/>`+
+    `<rect x="${x-label.length*4.6-4}" y="${(y1+y2)/2-9}" width="${label.length*9.2+8}" height="18" rx="5" fill="#fff" opacity=".92"/>`+
+    T(x,(y1+y2)/2,label,{c:c,fs:12.5});
+}
+function rightAngle(x,y,dx,dy,s){
+  s=s||9; return `<path d="M ${x+dx*s} ${y} L ${x+dx*s} ${y+dy*s} L ${x} ${y+dy*s}" fill="none" stroke="${C.navy}" stroke-width="1.3"/>`;
+}
+
+const Fig = {
+  /* ---------- 平行四边形（可剪拼动画） ---------- */
+  parallelogram(o){
+    o=o||{}; const b=o.b||6,h=o.h||4,slant=o.slant==null?2:o.slant,u=o.unit||'cm';
+    const S=o.scale||34, ox=54, oy=30+h*S+34, W=Math.max(300,(b+Math.abs(slant))*S+120), H=oy+30;
+    const P=[[ox,oy],[ox+b*S,oy],[ox+b*S+slant*S,oy-h*S],[ox+slant*S,oy-h*S]];
+    const pts=P.map(p=>p.join(',')).join(' ');
+    let s=arrowDefs();
+    if(o.grid) s+=gridBg(20,20,W-40,H-50,S/2,'rgba(59,109,255,.13)');
+    s+=`<polygon points="${pts}" fill="${C.fillA}" stroke="${C.blue}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    if(o.showHeight!==false){
+      const hx=ox+slant*S;
+      s+=`<line x1="${hx}" y1="${oy}" x2="${hx}" y2="${oy-h*S}" stroke="${C.magenta}" stroke-width="2" stroke-dasharray="6 4"/>`;
+      s+=rightAngle(hx,oy,1,-1);
+      const left=slant>=1.5;
+      s+=T(hx+(left?-12:16),oy-h*S*(o.area?.62:.5),'高 '+h,{c:C.magenta,fs:12.5,a:left?'end':'start'});
+    }
+    if(o.cut){
+      const tri=`${ox},${oy} ${ox+slant*S},${oy} ${ox+slant*S},${oy-h*S}`;
+      s+=`<polygon points="${tri}" fill="${C.fillD}" stroke="${C.amber}" stroke-width="2">`;
+      if(o.animate) s+=`<animateTransform attributeName="transform" type="translate" values="0 0; ${b*S} 0; ${b*S} 0; 0 0" keyTimes="0;0.4;0.75;1" dur="4s" repeatCount="indefinite"/>`;
+      s+=`</polygon>`;
+      s+=`<rect x="${ox}" y="${oy-h*S}" width="${b*S}" height="${h*S}" fill="none" stroke="${C.green}" stroke-width="1.8" stroke-dasharray="7 5"/>`;
+      s+=T(ox+b*S/2,oy-h*S-16,'剪拼后 = 长方形（面积不变）',{c:C.green,fs:12.5});
+    }
+    s+=dimH(ox,ox+b*S,oy+22,'底 '+b+u);
+    if(o.area) s+=T(ox+b*S*(o.cut?.62:.5),oy-h*S*.28,'S = '+n2(b*h)+' '+u+'²',{c:C.navy,fs:15});
+    return SVG(W,H,s);
+  },
+  /* ---------- 三角形 ---------- */
+  triangle(o){
+    o=o||{}; const b=o.b||6,h=o.h||4,ap=o.apex==null?2:o.apex,u=o.unit||'cm';
+    const S=o.scale||34, ox=54, oy=30+h*S+34, W=Math.max(300,(b+Math.max(0,ap-b))*S+140), H=oy+34;
+    const A=[ox,oy],B=[ox+b*S,oy],Cp=[ox+ap*S,oy-h*S];
+    let s=arrowDefs();
+    if(o.grid) s+=gridBg(20,20,W-40,H-50,S/2,'rgba(59,109,255,.13)');
+    s+=`<polygon points="${A} ${B} ${Cp}" fill="${C.fillB}" stroke="${C.magenta}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    if(o.showHeight!==false){
+      const fx=ox+ap*S, inside=ap>=0&&ap<=b;
+      if(!inside) s+=`<line x1="${ox}" y1="${oy}" x2="${fx}" y2="${oy}" stroke="${C.navy}" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      s+=`<line x1="${fx}" y1="${oy}" x2="${fx}" y2="${oy-h*S}" stroke="${C.blue}" stroke-width="2" stroke-dasharray="6 4"/>`;
+      s+=rightAngle(fx,oy,ap<=b/2?1:-1,-1);
+      s+=T(fx+(ap<=b/2?16:-16),oy-h*S/2,'高 '+h,{c:C.blue,fs:12.5,a:ap<=b/2?'start':'end'});
+    }
+    if(o.double){
+      s+=`<polygon points="${Cp} ${B} ${ox+(b+ap)*S},${oy-h*S}" fill="${C.fillC}" stroke="${C.green}" stroke-width="2" stroke-dasharray="${o.animate?'0':'6 4'}"/>`;
+      s+=T(ox+(b+ap)*S/2+10,oy-h*S-16,'两个完全一样的三角形 → 平行四边形',{c:C.green,fs:12});
+    }
+    s+=dimH(ox,ox+b*S,oy+22,'底 '+b+u);
+    if(o.area) s+=T(ox+b*S/2,oy-h*S/3,'S = '+n2(b*h/2)+' '+u+'²',{c:C.navy,fs:14.5});
+    if(o.labels) s+=T(A[0]-12,A[1]+4,'A',{a:'end'})+T(B[0]+12,B[1]+4,'B',{a:'start'})+T(Cp[0],Cp[1]-14,'C');
+    return SVG(W,H,s);
+  },
+  /* ---------- 梯形 ---------- */
+  trapezoid(o){
+    o=o||{}; const a=o.a||4,b=o.b||8,h=o.h||4,off=o.off==null?1.5:o.off,u=o.unit||'cm';
+    const S=o.scale||32, ox=50, oy=28+h*S+34, W=Math.max(320,(b+off)*S+130), H=oy+34;
+    const P=[[ox,oy],[ox+b*S,oy],[ox+(off+a)*S,oy-h*S],[ox+off*S,oy-h*S]];
+    let s=arrowDefs();
+    if(o.grid) s+=gridBg(20,20,W-40,H-50,S/2,'rgba(59,109,255,.13)');
+    s+=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${C.fillD}" stroke="${C.orange}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    if(o.showHeight!==false){
+      const hx=ox+off*S;
+      s+=`<line x1="${hx}" y1="${oy}" x2="${hx}" y2="${oy-h*S}" stroke="${C.blue}" stroke-width="2" stroke-dasharray="6 4"/>`+rightAngle(hx,oy,1,-1);
+      s+=T(hx+16,oy-h*S/2,'高 '+h,{c:C.blue,fs:12.5,a:'start'});
+    }
+    if(o.double){
+      const Q=[[ox+(off+a)*S,oy-h*S],[ox+b*S,oy],[ox+(b+a+ (b-off-a))*S,oy-h*S]];
+      s+=`<polygon points="${ox+(off+a)*S},${oy-h*S} ${ox+b*S},${oy} ${ox+(b+off+a)*S},${oy-h*S} ${ox+(b+off)*S},${oy}" fill="${C.fillC}" stroke="${C.green}" stroke-width="1.8" stroke-dasharray="6 4" opacity=".85"/>`;
+      s+=T(ox+(b+a)*S/2+20,oy-h*S-16,'两个完全一样的梯形 → 平行四边形',{c:C.green,fs:12});
+    }
+    s+=dimH(ox+off*S,ox+(off+a)*S,oy-h*S-16,'上底 '+a+u);
+    s+=dimH(ox,ox+b*S,oy+22,'下底 '+b+u);
+    if(o.area) s+=T(ox+b*S/2,oy-h*S/2.4,'S = '+n2((a+b)*h/2)+' '+u+'²',{c:C.navy,fs:14.5});
+    return SVG(W,H,s);
+  },
+  /* ---------- 组合图形 ---------- */
+  composite(o){
+    o=o||{}; const k=o.kind||'L', S=o.scale||26, ox=46, oy=250;
+    let s=arrowDefs(), poly=[], dims='', W=380,H=300, area=0, note='';
+    if(k==='L'){
+      const w=o.w||10,h=o.h||8,cw=o.cw||4,ch=o.ch||4;
+      poly=[[0,0],[w,0],[w,h-ch],[w-cw,h-ch],[w-cw,h],[0,h]];
+      area=w*h-cw*ch; note='大长方形 − 缺口';
+      dims=dimH(ox,ox+w*S,oy+22,w+' m')+dimV(oy-h*S,oy,ox-20,h+' m')
+        +T(ox+(w-cw/2)*S,oy-(h-ch/2)*S,cw+'×'+ch,{c:C.red,fs:12});
+      s+=`<rect x="${ox+(w-cw)*S}" y="${oy-h*S}" width="${cw*S}" height="${ch*S}" fill="rgba(255,77,94,.14)" stroke="${C.red}" stroke-dasharray="5 4"/>`;
+    } else if(k==='house'){
+      const w=o.w||8,h=o.h||5,th=o.th||3;
+      poly=[[0,0],[w,0],[w,h],[w/2,h+th],[0,h]];
+      area=w*h+w*th/2; note='长方形 + 三角形';
+      dims=dimH(ox,ox+w*S,oy+22,w+' m')+dimV(oy-h*S,oy,ox-20,h+' m')
+        +`<line x1="${ox+w*S/2}" y1="${oy-h*S}" x2="${ox+w*S/2}" y2="${oy-(h+th)*S}" stroke="${C.magenta}" stroke-dasharray="5 4" stroke-width="1.8"/>`
+        +T(ox+w*S/2+18,oy-(h+th/2)*S,th+' m',{c:C.magenta,a:'start',fs:12});
+      s+=`<line x1="${ox}" y1="${oy-h*S}" x2="${ox+w*S}" y2="${oy-h*S}" stroke="${C.green}" stroke-dasharray="6 4" stroke-width="1.6"/>`;
+      H=oy+40;
+    } else {
+      const a=o.a||10,b=o.b||6,h=o.h||4;
+      poly=[[0,0],[a,0],[a,h],[0,b]];
+      area=(b+h)*a/2; note='梯形（也可拆成长方形+三角形）';
+      dims=dimH(ox,ox+a*S,oy+22,a+' m')+dimV(oy-b*S,oy,ox-20,b+' m')+dimV(oy-h*S,oy,ox+a*S+22,h+' m');
+    }
+    const pts=poly.map(p=>(ox+p[0]*S)+','+(oy-p[1]*S)).join(' ');
+    s+=`<polygon points="${pts}" fill="${C.fillA}" stroke="${C.blue}" stroke-width="2.4" stroke-linejoin="round"/>`+dims;
+    if(o.showArea) s+=T(ox+5*S,oy-1.2*S,'S = '+n2(area)+' m²',{c:C.navy,fs:15});
+    s+=T(190,20,note,{c:C.tx2,fs:12.5,c:'#4b5474'});
+    return SVG(W,Math.max(H,oy+40),s);
+  },
+  /* ---------- 长方体 / 正方体（斜二测 + 展开图 + 单位小方块） ---------- */
+  cuboid(o){
+    o=o||{}; const l=o.l||5,w=o.w||3,h=o.h||4,u=o.unit||'cm',mode=o.mode||'solid';
+    if(mode==='net') return Fig.cuboidNet(l,w,h,u);
+    const S=o.scale||26, k=.48;
+    const px=(x,y,z)=>[60+ (x+z*k)*S, 250-(y+z*k*.86)*S];
+    const V={
+      A:px(0,0,0),B:px(l,0,0),Cc:px(l,h,0),D:px(0,h,0),
+      E:px(0,0,w),F:px(l,0,w),G:px(l,h,w),Hh:px(0,h,w)
+    };
+    const W=Math.max(320,60+(l+w*k)*S+90), H=290;
+    let s=arrowDefs();
+    const face=(a,b,c,d,fill)=>`<polygon points="${a} ${b} ${c} ${d}" fill="${fill}" stroke="${C.navy}" stroke-width="2" stroke-linejoin="round"/>`;
+    s+=face(V.D,V.Cc,V.G,V.Hh,'rgba(34,211,238,.22)');      // top
+    s+=face(V.B,V.Cc,V.G,V.F,'rgba(240,71,156,.16)');        // right
+    s+=face(V.A,V.B,V.Cc,V.D,'rgba(59,109,255,.20)');        // front
+    s+=`<path d="M ${V.A} L ${V.E} L ${V.Hh} M ${V.E} L ${V.F}" fill="none" stroke="${C.navy}" stroke-width="1.4" stroke-dasharray="5 4" opacity=".65"/>`;
+    if(o.cubes){
+      for(let i=1;i<l;i++){const a=px(i,0,0),b=px(i,h,0);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C.blue}" stroke-width=".8" opacity=".45"/>`;}
+      for(let j=1;j<h;j++){const a=px(0,j,0),b=px(l,j,0);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C.blue}" stroke-width=".8" opacity=".45"/>`;}
+      for(let j=1;j<h;j++){const a=px(0,j,0),b=px(0,j,w);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C.cyan}" stroke-width=".8" opacity=".5"/>`;}
+    }
+    s+=dimH(V.A[0],V.B[0],V.A[1]+24,'长 '+l+u);
+    s+=dimV(V.D[1],V.A[1],V.A[0]-22,'高 '+h+u);
+    const m1=[(V.B[0]+V.F[0])/2,(V.B[1]+V.F[1])/2];
+    s+=T(m1[0]+26,m1[1]+14,'宽 '+w+u,{c:C.navy,fs:12.5,rot:-30});
+    if(o.labels){ s+=T(V.G[0]+6,V.G[1]-14,'顶点',{fs:11.5,c:'#4b5474'}); }
+    if(o.result) s+=T(W/2,26,o.result,{c:C.navy,fs:14.5});
+    return SVG(W,H,s);
+  },
+  cuboidNet(l,w,h,u){
+    const S=22,ox=70,oy=40;
+    const R=(x,y,ww,hh,f,t)=>`<rect x="${ox+x*S}" y="${oy+y*S}" width="${ww*S}" height="${hh*S}" fill="${f}" stroke="${C.navy}" stroke-width="1.8"/>`+(t?T(ox+(x+ww/2)*S,oy+(y+hh/2)*S,t,{fs:11.5}):'');
+    let s=R(w,0,l,h,C.fillA,'前 '+l+'×'+h);
+    s+=R(w,h,l,w,'rgba(34,211,238,.22)','下 '+l+'×'+w);
+    s+=R(w,h+w,l,h,'rgba(59,109,255,.12)','后 '+l+'×'+h);
+    s+=R(w,h+w+h,l,w,'rgba(34,211,238,.12)','上 '+l+'×'+w);
+    s+=R(0,h,w,h,'rgba(240,71,156,.16)','左 '+w+'×'+h);
+    s+=R(w+l,h,w,h,'rgba(240,71,156,.16)','右 '+w+'×'+h);
+    s+=T(ox+(w+l/2)*S,oy-16,'展开图：6 个面，相对的面完全相同',{c:'#4b5474',fs:12.5});
+    const W=ox*2+(2*w+l)*S, H=oy+ (2*h+2*w)*S+30;
+    return SVG(Math.max(340,W),H,s);
+  },
+  /* ---------- 观察物体：小方块堆 + 三视图 ---------- */
+  views(o){
+    const g=o.grid||[[2,1],[1,1]]; // g[行][列] = 高度，行0在最前
+    const rows=g.length, cols=g[0].length, S=o.scale||24, k=.5;
+    const ox=40, oy=150;
+    const px=(x,y,z)=>[ox+(x+z*k)*S, oy-(y+z*k*.86)*S];
+    let s='';
+    for(let r=rows-1;r>=0;r--) for(let c=0;c<cols;c++){
+      const hh=g[r][c]; if(!hh) continue;
+      for(let y=0;y<hh;y++){
+        const z=rows-1-r;
+        const A=px(c,y,z),B=px(c+1,y,z),Cc=px(c+1,y+1,z),D=px(c,y+1,z),F=px(c+1,y,z+1),G=px(c+1,y+1,z+1),Hh=px(c,y+1,z+1);
+        s+=`<polygon points="${D} ${Cc} ${G} ${Hh}" fill="rgba(34,211,238,.35)" stroke="${C.navy}" stroke-width="1.2"/>`;
+        s+=`<polygon points="${B} ${Cc} ${G} ${F}" fill="rgba(240,71,156,.22)" stroke="${C.navy}" stroke-width="1.2"/>`;
+        s+=`<polygon points="${A} ${B} ${Cc} ${D}" fill="rgba(59,109,255,.28)" stroke="${C.navy}" stroke-width="1.2"/>`;
+      }
+    }
+    s+=T(ox+cols*S/2+20,oy+26,'立体图',{c:'#4b5474',fs:12});
+    const cell=17, gx=ox+cols*S+rows*S*k+50;
+    const draw=(title,mat,x,y)=>{
+      let t=T(x+mat[0].length*cell/2,y-12,title,{fs:12,c:C.navy});
+      mat.forEach((row,i)=>row.forEach((v,j)=>{
+        t+=`<rect x="${x+j*cell}" y="${y+i*cell}" width="${cell}" height="${cell}" fill="${v?'rgba(59,109,255,.55)':'#fff'}" stroke="${C.navy}" stroke-width="1"/>`;
+      }));
+      return t;
+    };
+    const maxH=Math.max(...g.flat());
+    const frontM=[],leftM=[],topM=[];
+    for(let y=maxH-1;y>=0;y--){ frontM.push(g[0].map((_,c)=>Math.max(...g.map(r=>r[c]))>y?1:0)); }
+    for(let y=maxH-1;y>=0;y--){ leftM.push(g.map(r=>Math.max(...r)>y?1:0)); }
+    for(let r=0;r<rows;r++) topM.push(g[r].map(v=>v>0?1:0));
+    let gy=40;
+    if(o.show&&o.show.indexOf('front')>=0){ s+=draw('从正面看',frontM,gx,gy); gy+=frontM.length*cell+34; }
+    if(o.show&&o.show.indexOf('left')>=0){ s+=draw('从左面看',leftM,gx,gy); gy+=leftM.length*cell+34; }
+    if(o.show&&o.show.indexOf('top')>=0){ s+=draw('从上面看',topM,gx,gy); gy+=topM.length*cell+30; }
+    const W=gx+cols*cell+40, H=Math.max(220,gy,oy+50);
+    return SVG(Math.max(330,W),H,s);
+  },
+  /* ---------- 图形的运动：平移 / 轴对称 / 旋转 ---------- */
+  motion(o){
+    const N=o.n||12, S=o.scale||24, pad=24, W=N*S+pad*2, H=N*S+pad*2;
+    const shape=o.shape||[[2,2],[5,2],[5,4],[3,5]];
+    const X=v=>pad+v*S, Y=v=>pad+(N-v)*S;
+    const path=p=>p.map(q=>X(q[0])+','+Y(q[1])).join(' ');
+    let s=arrowDefs()+gridBg(pad,pad,N*S,N*S,S,'rgba(59,109,255,.18)');
+    for(let i=0;i<=N;i+=2){ s+=T(X(i),pad+N*S+13,i,{fs:10,c:'#7b839f'}); s+=T(pad-12,Y(i),i,{fs:10,c:'#7b839f'}); }
+    const mode=o.mode||'translate';
+    let out=[];
+    if(mode==='translate'){
+      const dx=o.dx==null?4:o.dx, dy=o.dy==null?2:o.dy;
+      out=shape.map(p=>[p[0]+dx,p[1]+dy]);
+      if(!o.hideOut) for(let i=0;i<shape.length;i++){
+        s+=`<line x1="${X(shape[i][0])}" y1="${Y(shape[i][1])}" x2="${X(out[i][0])}" y2="${Y(out[i][1])}" stroke="${C.green}" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>`;
+      }
+      if(!o.hideOut) s+=T(W/2,pad-8,`向右 ${dx} 格，向上 ${dy} 格`,{fs:12,c:C.green});
+    } else if(mode==='reflect'){
+      const ax=o.axis==null?6:o.axis;
+      out=shape.map(p=>[2*ax-p[0],p[1]]);
+      s+=`<line x1="${X(ax)}" y1="${pad}" x2="${X(ax)}" y2="${pad+N*S}" stroke="${C.magenta}" stroke-width="2.2" stroke-dasharray="8 5"/>`;
+      s+=T(X(ax),pad-8,'对称轴',{fs:12,c:C.magenta});
+      if(!o.hideOut) shape.forEach((p,i)=>{ s+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(out[i][0])}" y2="${Y(out[i][1])}" stroke="${C.violet}" stroke-width="1" stroke-dasharray="3 3"/>`; });
+    } else {
+      const cx=o.cx==null?6:o.cx, cy=o.cy==null?6:o.cy;
+      const sign=(o.dir==='ccw')?1:-1, ang=sign*(o.angle==null?90:o.angle)*Math.PI/180;
+      out=shape.map(p=>{const x=p[0]-cx,y=p[1]-cy;return [n2(cx+x*Math.cos(ang)-y*Math.sin(ang)),n2(cy+x*Math.sin(ang)+y*Math.cos(ang))];});
+      s+=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="4.5" fill="${C.magenta}"/>`+T(X(cx)+22,Y(cy)+14,'O 旋转中心',{fs:11.5,c:C.magenta,a:'start'});
+      if(!o.hideOut) s+=`<path d="M ${X(cx)+34} ${Y(cy)} A 34 34 0 0 0 ${X(cx)+34*Math.cos(ang)} ${Y(cy)-34*Math.sin(ang)}" fill="none" stroke="${C.magenta}" stroke-width="1.6" marker-end="url(#arR)"/>`;
+      s+=T(W/2,pad-8,`绕 O ${o.angle==null?90:o.angle}° ${o.dir==='ccw'?'逆':'顺'}时针`,{fs:12,c:C.magenta});
+    }
+    s+=`<polygon points="${path(shape)}" fill="${C.fillA}" stroke="${C.blue}" stroke-width="2.2"/>`;
+    if(!o.hideOut) s+=`<polygon points="${path(out)}" fill="${C.fillC}" stroke="${C.green}" stroke-width="2.2" ${o.ghost?'opacity=".55"':''}/>`;
+    shape.forEach((p,i)=>{ s+=T(X(p[0])-9,Y(p[1])-9,'ABCD'[i]||'',{fs:11,c:C.blue}); if(!o.hideOut) s+=T(X(out[i][0])+10,Y(out[i][1])-9,('ABCD'[i]||'')+'′',{fs:11,c:'#3f7d20'}); });
+    return SVG(W,H,s);
+  },
+  /* ---------- 分数模型 ---------- */
+  fracBar(o){
+    const parts=o.parts||4, sh=o.shaded==null?1:o.shaded, W=o.w||330, bh=o.bh||44, pad=16;
+    let s='', rows=[];
+    rows.push({p:parts,s:sh,c:C.blue,f:C.fillA,lab:o.label||`${sh}/${parts}`});
+    if(o.parts2) rows.push({p:o.parts2,s:o.shaded2==null?1:o.shaded2,c:C.magenta,f:C.fillB,lab:o.label2||`${o.shaded2}/${o.parts2}`});
+    if(o.parts3) rows.push({p:o.parts3,s:o.shaded3==null?1:o.shaded3,c:C.green,f:C.fillC,lab:o.label3||`${o.shaded3}/${o.parts3}`});
+    rows.forEach((r,i)=>{
+      const y=pad+i*(bh+30), bw=W-pad*2;
+      for(let k=0;k<r.p;k++){
+        s+=`<rect x="${pad+k*bw/r.p}" y="${y}" width="${bw/r.p}" height="${bh}" fill="${k<r.s?r.f:'#fff'}" stroke="${r.c}" stroke-width="1.6"/>`;
+      }
+      s+=T(W/2,y+bh+15,r.lab,{c:r.c,fs:13.5});
+      s+=T(pad-6,y+bh/2,'1',{c:'#7b839f',fs:11,a:'end'});
+    });
+    return SVG(W,pad+rows.length*(bh+30),s);
+  },
+  fracCircle(o){
+    const p=o.parts||6, sh=o.shaded==null?2:o.shaded, r=o.r||62, cx=80, cy=80;
+    let s='';
+    for(let i=0;i<p;i++){
+      const a0=(i/p)*2*Math.PI-Math.PI/2, a1=((i+1)/p)*2*Math.PI-Math.PI/2;
+      const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+      s+=`<path d="M ${cx} ${cy} L ${n2(x0)} ${n2(y0)} A ${r} ${r} 0 0 1 ${n2(x1)} ${n2(y1)} Z" fill="${i<sh?C.fillA:'#fff'}" stroke="${C.blue}" stroke-width="1.6"/>`;
+    }
+    s+=T(cx,cy+r+22,o.label||`${sh}/${p}`,{c:C.navy,fs:14});
+    return SVG(160,180,s);
+  },
+  numberLine(o){
+    const from=o.from==null?0:o.from, to=o.to==null?1:o.to, step=o.step||.1, W=o.w||420, y=64, pad=34;
+    const X=v=>pad+(v-from)/(to-from)*(W-pad*2);
+    let s=arrowDefs()+`<line x1="${pad-8}" y1="${y}" x2="${W-pad+10}" y2="${y}" stroke="${C.navy}" stroke-width="2" marker-end="url(#ar)"/>`;
+    const cnt=Math.round((to-from)/step);
+    for(let i=0;i<=cnt;i++){
+      const v=n2(from+i*step), big=o.major&&Math.abs(v%o.major)<1e-9;
+      s+=`<line x1="${X(v)}" y1="${y-(big?9:5)}" x2="${X(v)}" y2="${y+(big?9:5)}" stroke="${C.navy}" stroke-width="${big?1.8:1}"/>`;
+      if(big||cnt<=12) s+=T(X(v),y+22,o.fmt?o.fmt(v):v,{fs:11.5,c:'#4b5474'});
+    }
+    (o.marks||[]).forEach((m,i)=>{
+      s+=`<circle cx="${X(m.v)}" cy="${y}" r="5.5" fill="${m.c||C.magenta}"/>`;
+      s+=T(X(m.v),y-22,m.t,{c:m.c||C.magenta,fs:13});
+    });
+    if(o.caption) s+=T(W/2,y+48,o.caption,{c:'#4b5474',fs:12});
+    return SVG(W,o.caption?100:86,s);
+  },
+  /* ---------- 小数：面积模型 / 位值表 ---------- */
+  decGrid(o){
+    const cols=o.cols||10, rows=o.rows||10, cw=o.cw||.3, ch=o.ch||.4, S=18, pad=30;
+    const W=pad*2+cols*S+70, H=pad+rows*S+52;
+    let s=arrowDefs();
+    for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+      const on=(j<Math.round(cw*cols))&&(i<Math.round(ch*rows));
+      s+=`<rect x="${pad+j*S}" y="${pad+i*S}" width="${S}" height="${S}" fill="${on?'rgba(59,109,255,.42)':'#fff'}" stroke="${C.grid}" stroke-width=".9"/>`;
+    }
+    s+=`<rect x="${pad}" y="${pad}" width="${cols*S}" height="${rows*S}" fill="none" stroke="${C.navy}" stroke-width="2"/>`;
+    s+=dimH(pad,pad+Math.round(cw*cols)*S,pad+rows*S+18,cw,{color:C.blue});
+    s+=dimV(pad,pad+Math.round(ch*rows)*S,pad-14,ch,{color:C.magenta});
+    s+=T(pad+cols*S/2,pad-14,'整体 “1” = 100 个小格',{fs:11.5,c:'#4b5474'});
+    if(o.result) s+=T(W/2,H-12,o.result,{c:C.navy,fs:14});
+    return SVG(W,H,s);
+  },
+  placeValue(o){
+    const v=o.value==null?3.05:o.value, digits=String(v).split('');
+    const cw=52,pad=20,W=pad*2+digits.length*cw,H=126;
+    let s='',x=pad;
+    digits.forEach(d=>{
+      const isDot=d==='.';
+      s+=`<rect x="${x}" y="34" width="${isDot?18:cw}" height="44" rx="7" fill="${isDot?'transparent':C.fillA}" stroke="${isDot?'transparent':C.blue}" stroke-width="1.5"/>`;
+      s+=T(x+(isDot?9:cw/2),56,d,{fs:isDot?22:19,c:C.navy});
+      x+=isDot?18:cw;
+    });
+    const names=o.names||[];
+    x=pad; let k=0;
+    digits.forEach(d=>{ const isDot=d==='.'; if(!isDot){ s+=T(x+cw/2,92,names[k]||'',{fs:11,c:'#4b5474'}); k++; } x+=isDot?18:cw; });
+    s+=T(W/2,18,o.title||'数位顺序表',{fs:12.5,c:C.navy});
+    return SVG(Math.max(240,W),H,s);
+  },
+  /* ---------- 天平（方程 / 找次品） ---------- */
+  balance(o){
+    const W=360,H=210,cx=180,tilt=o.tilt||0;
+    const rad=tilt*Math.PI/180, arm=118;
+    const lx=cx-arm*Math.cos(rad), ly=70+arm*Math.sin(rad), rx=cx+arm*Math.cos(rad), ry=70-arm*Math.sin(rad);
+    let s=`<path d="M ${cx-34} 186 L ${cx+34} 186 L ${cx+10} 150 L ${cx-10} 150 Z" fill="${C.navy}"/>`;
+    s+=`<line x1="${cx}" y1="150" x2="${cx}" y2="70" stroke="${C.navy}" stroke-width="6" stroke-linecap="round"/>`;
+    s+=`<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${C.navy}" stroke-width="5" stroke-linecap="round"/>`;
+    s+=`<circle cx="${cx}" cy="70" r="7" fill="${C.magenta}"/>`;
+    const pan=(x,y,txt,col)=>{
+      let t=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+26}" stroke="${C.navy}" stroke-width="1.6"/>`;
+      t+=`<path d="M ${x-52} ${y+26} L ${x+52} ${y+26} L ${x+40} ${y+58} L ${x-40} ${y+58} Z" fill="${col}" stroke="${C.navy}" stroke-width="1.8"/>`;
+      t+=T(x,y+44,txt,{fs:14,c:C.navy});
+      return t;
+    };
+    s+=pan(lx,ly,o.left||'x + 3',C.fillA)+pan(rx,ry,o.right||'8',C.fillC);
+    s+=T(cx,200,o.caption||'天平两边同时加、减、乘、除同一个数（0除外），仍然平衡',{fs:11.5,c:'#4b5474'});
+    return SVG(W,H,s);
+  },
+  /* ---------- 植树问题 ---------- */
+  trees(o){
+    const n=o.n||5, mode=o.mode||'both', W=420,H=120,pad=40,span=W-pad*2;
+    const gaps=mode==='both'?n-1:(mode==='one'?n:n+1);
+    let s=arrowDefs();
+    s+=`<line x1="${pad}" y1="86" x2="${W-pad}" y2="86" stroke="${C.navy}" stroke-width="3"/>`;
+    const pos=[];
+    for(let i=0;i<n;i++){
+      const t=mode==='both'?i/(n-1):(mode==='one'?(i+.0)/n:(i+1)/(n+1));
+      pos.push(pad+t*span);
+    }
+    if(mode==='both'){pos[0]=pad;pos[n-1]=W-pad;}
+    if(mode==='none'){for(let i=0;i<n;i++)pos[i]=pad+(i+1)*span/(n+1);}
+    pos.forEach(x=>{
+      s+=`<path d="M ${x} 86 L ${x} 62" stroke="#7c4a12" stroke-width="3.4"/>`;
+      s+=`<circle cx="${x}" cy="52" r="13" fill="rgba(18,185,129,.35)" stroke="${C.green}" stroke-width="1.8"/>`;
+    });
+    for(let i=0;i<pos.length-1;i++){
+      s+=dimH(pos[i],pos[i+1],104,o.gapLabel||'间隔',{color:C.blue});
+    }
+    const title={both:'两端都栽：棵数 = 间隔数 + 1',one:'只栽一端：棵数 = 间隔数',none:'两端都不栽：棵数 = 间隔数 − 1'}[mode];
+    s+=T(W/2,20,o.noRule?'先数一数：树与间隔怎样一一对应？':title,{fs:13,c:o.noRule?'#4b5474':C.navy});
+    return SVG(W,H,s);
+  },
+  /* ---------- 因数阵列 / 韦恩图 ---------- */
+  array(o){
+    const r=o.rows||3,c=o.cols||6,S=26,pad=26,W=pad*2+c*S+70,H=pad*2+r*S+20;
+    let s='';
+    for(let i=0;i<r;i++)for(let j=0;j<c;j++) s+=`<circle cx="${pad+j*S+S/2}" cy="${pad+i*S+S/2}" r="9" fill="${C.fillA}" stroke="${C.blue}" stroke-width="1.6"/>`;
+    s+=T(pad+c*S/2,pad+r*S+12,c+' 列',{fs:12,c:C.navy});
+    s+=T(pad+c*S+30,pad+r*S/2,r+' 行',{fs:12,c:C.navy});
+    s+=T(W/2,14,`${r} × ${c} = ${r*c}`,{fs:13,c:C.magenta});
+    return SVG(Math.max(240,W),H,s);
+  },
+  venn(o){
+    const W=340,H=190;
+    let s=`<circle cx="130" cy="95" r="72" fill="rgba(59,109,255,.18)" stroke="${C.blue}" stroke-width="2"/>`;
+    s+=`<circle cx="215" cy="95" r="72" fill="rgba(240,71,156,.16)" stroke="${C.magenta}" stroke-width="2"/>`;
+    s+=T(88,32,o.la||'18的因数',{fs:12.5,c:C.blue})+T(258,32,o.lb||'24的因数',{fs:12.5,c:C.magenta});
+    s+=T(92,95,(o.left||[]).join(' '),{fs:12.5})+T(172,95,(o.mid||[]).join(' '),{fs:12.5,c:C.violet})+T(255,95,(o.right||[]).join(' '),{fs:12.5});
+    if(o.caption) s+=T(W/2,178,o.caption,{fs:12,c:'#4b5474'});
+    return SVG(W,H,s);
+  },
+  spinner(o){
+    const sec=o.sectors||[{n:3,c:C.blue,t:'红'},{n:2,c:C.amber,t:'黄'},{n:1,c:C.green,t:'绿'}];
+    const total=sec.reduce((a,b)=>a+b.n,0), r=70,cx=90,cy=90;
+    let s='',a=-Math.PI/2;
+    sec.forEach(x=>{
+      const a1=a+x.n/total*2*Math.PI;
+      s+=`<path d="M ${cx} ${cy} L ${n2(cx+r*Math.cos(a))} ${n2(cy+r*Math.sin(a))} A ${r} ${r} 0 ${x.n/total>.5?1:0} 1 ${n2(cx+r*Math.cos(a1))} ${n2(cy+r*Math.sin(a1))} Z" fill="${x.c}" opacity=".72" stroke="#fff" stroke-width="2"/>`;
+      const am=(a+a1)/2;
+      s+=T(cx+r*.62*Math.cos(am),cy+r*.62*Math.sin(am),x.t,{fs:13,c:'#fff'});
+      a=a1;
+    });
+    s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${C.navy}"/>`;
+    s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r-12}" stroke="${C.navy}" stroke-width="3" marker-end="url(#ar)"/>`;
+    return arrowDefs()+SVG(180,190,s);
+  },
+  /* ---------- 应用题线段图 ---------- */
+  segDiagram(o){
+    const rows=o.rows||[{label:'甲',parts:1,value:'x'},{label:'乙',parts:3,value:'3x'}];
+    const W=420, pad=64, bh=26, gap=22, unit=(W-pad-60)/Math.max(...rows.map(r=>r.parts));
+    let s=arrowDefs();
+    rows.forEach((r,i)=>{
+      const y=30+i*(bh+gap);
+      s+=T(pad-12,y+bh/2,r.label,{a:'end',fs:13,c:C.navy});
+      for(let k=0;k<r.parts;k++){
+        s+=`<rect x="${pad+k*unit}" y="${y}" width="${unit-3}" height="${bh}" rx="4" fill="${i%2?C.fillB:C.fillA}" stroke="${i%2?C.magenta:C.blue}" stroke-width="1.6"/>`;
+        if(r.parts<=6) s+=T(pad+k*unit+(unit-3)/2,y+bh/2,r.seg||r.value,{fs:11.5,c:C.navy});
+      }
+      if(r.note) s+=T(pad+r.parts*unit+8,y+bh/2,r.note,{a:'start',fs:12,c:'#4b5474'});
+    });
+    if(o.total){
+      const y=30+rows.length*(bh+gap)-8;
+      s+=`<path d="M ${pad} ${y} L ${pad} ${y+8} L ${W-40} ${y+8} L ${W-40} ${y}" fill="none" stroke="${C.green}" stroke-width="1.6"/>`;
+      s+=T((pad+W-40)/2,y+22,o.total,{fs:12.5,c:'#046c4e'});
+    }
+    return SVG(W,30+rows.length*(bh+gap)+(o.total?36:8),s);
+  },
+  /* ---------- 统计图（题目 & 数据） ---------- */
+  bars(o){
+    const data=o.data||[4,7,5,9], labels=o.labels||['一','二','三','四'];
+    const W=o.w||420,H=o.h||240,pad=42,bw=(W-pad-20)/data.length;
+    const max=o.max||Math.ceil(Math.max(...data)*1.2)||10;
+    let s=`<line x1="${pad}" y1="${H-34}" x2="${W-12}" y2="${H-34}" stroke="${C.navy}" stroke-width="1.6"/><line x1="${pad}" y1="18" x2="${pad}" y2="${H-34}" stroke="${C.navy}" stroke-width="1.6"/>`;
+    for(let i=0;i<=4;i++){
+      const v=max*i/4, y=H-34-(H-58)*i/4;
+      s+=`<line x1="${pad}" y1="${y}" x2="${W-12}" y2="${y}" stroke="${C.grid}" stroke-width="1"/>`+T(pad-8,y,n2(v),{fs:10.5,a:'end',c:'#7b839f'});
+    }
+    data.forEach((v,i)=>{
+      const hh=(H-58)*v/max, x=pad+i*bw+bw*.22;
+      s+=`<rect x="${x}" y="${H-34-hh}" width="${bw*.56}" height="${hh}" rx="4" fill="${SERIES[i%8]}" opacity=".85"><animate attributeName="height" from="0" to="${hh}" dur=".7s" fill="freeze"/><animate attributeName="y" from="${H-34}" to="${H-34-hh}" dur=".7s" fill="freeze"/></rect>`;
+      s+=T(x+bw*.28,H-34-hh-9,o.showValue===false?'':v,{fs:11.5,c:C.navy});
+      s+=T(x+bw*.28,H-20,labels[i],{fs:11.5,c:'#4b5474'});
+    });
+    if(o.title) s+=T(W/2,12,o.title,{fs:12.5,c:C.navy});
+    return SVG(W,H,s);
+  },
+  lineChart(o){
+    const series=o.series||[{name:'甲',data:[3,5,4,7,6]}], labels=o.labels||['周一','周二','周三','周四','周五'];
+    const W=o.w||440,H=o.h||250,pad=44;
+    const all=series.flatMap(s=>s.data), max=o.max||Math.ceil(Math.max(...all)*1.15)||10, min=o.min||0;
+    const X=i=>pad+(W-pad-22)*(labels.length===1?0:i/(labels.length-1));
+    const Y=v=>H-36-(H-64)*((v-min)/(max-min));
+    let s=`<line x1="${pad}" y1="${H-36}" x2="${W-12}" y2="${H-36}" stroke="${C.navy}" stroke-width="1.6"/><line x1="${pad}" y1="20" x2="${pad}" y2="${H-36}" stroke="${C.navy}" stroke-width="1.6"/>`;
+    for(let i=0;i<=4;i++){ const v=min+(max-min)*i/4,y=Y(v); s+=`<line x1="${pad}" y1="${y}" x2="${W-12}" y2="${y}" stroke="${C.grid}"/>`+T(pad-8,y,n2(v),{fs:10.5,a:'end',c:'#7b839f'}); }
+    labels.forEach((l,i)=>{ s+=T(X(i),H-20,l,{fs:11,c:'#4b5474'}); });
+    series.forEach((se,k)=>{
+      const col=se.color||SERIES[k%8];
+      const d=se.data.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+      s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" from="1000" to="0" dur="1.1s" fill="freeze"/></path>`;
+      se.data.forEach((v,i)=>{ s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="#fff" stroke="${col}" stroke-width="2.4"/>`; if(o.showValue!==false) s+=T(X(i),Y(v)-13,v,{fs:11,c:col}); });
+      s+=`<rect x="${pad+k*84}" y="6" width="11" height="11" rx="3" fill="${col}"/>`+T(pad+k*84+40,12,se.name,{fs:11.5,a:'middle',c:'#4b5474'});
+    });
+    if(o.title) s+=T(W-70,12,o.title,{fs:11.5,c:'#7b839f'});
+    return SVG(W,H,s);
+  },
+  /* ---------- 小数除法直观（分组） ---------- */
+  divModel(o){
+    const total=o.total||1.2, per=o.per||.3, cnt=Math.round(total/per*100)/100;
+    const W=420,H=130,pad=30,bw=W-pad*2;
+    let s=arrowDefs();
+    s+=`<rect x="${pad}" y="42" width="${bw}" height="34" rx="6" fill="${C.fillA}" stroke="${C.blue}" stroke-width="1.8"/>`;
+    const groups=Math.min(12,Math.round(cnt));
+    for(let i=1;i<groups;i++) s+=`<line x1="${pad+bw*i/groups}" y1="42" x2="${pad+bw*i/groups}" y2="76" stroke="${C.magenta}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    s+=T(W/2,30,`总共 ${total}`,{fs:13,c:C.navy});
+    s+=T(W/2,94,o.hideCount?`每份 ${per} → 可以分成几份？`:`每份 ${per} → 可以分成 ${n2(cnt)} 份`,{fs:13,c:C.magenta});
+    if(!o.hideCount) s+=T(W/2,116,'除数变小，商反而变大',{fs:11.5,c:'#4b5474'});
+    return SVG(W,H,s);
+  },
+  /* ---------- 面积单位换算 ---------- */
+  unitScale(o){
+    const steps=[['平方厘米','cm²',1],['平方分米','dm²',100],['平方米','m²',100],['公顷','ha',10000],['平方千米','km²',100]];
+    const W=440,H=150; let s=arrowDefs();
+    steps.forEach((st,i)=>{
+      const x=20+i*84;
+      s+=`<rect x="${x}" y="52" width="74" height="46" rx="10" fill="${i===(o.hi||2)?C.fillD:C.fillA}" stroke="${i===(o.hi||2)?C.amber:C.blue}" stroke-width="1.8"/>`;
+      s+=T(x+37,68,st[0],{fs:11.5})+T(x+37,86,st[1],{fs:11,c:'#4b5474'});
+      if(i<4) s+=`<line x1="${x+76}" y1="46" x2="${x+82}" y2="46" stroke="${C.navy}" stroke-width="1.4" marker-end="url(#ar)"/>`+(o.hideRates?'':T(x+79,34,'×'+steps[i+1][2],{fs:10.5,c:C.magenta}));
+    });
+    s+=T(W/2,18,'相邻面积单位的进率（注意：平方米 → 公顷是 10000）',{fs:12,c:C.navy});
+    if(!o.hideRates) s+=T(W/2,124,'1 公顷 = 10000 m²   ·   1 km² = 100 公顷 = 1000000 m²',{fs:12,c:'#4b5474'});
+    return SVG(W,H,s);
+  }
+};
+
+/* ============================================================
+   Chart — 学习数据可视化
+   ============================================================ */
+const Chart = {
+  ring(pct,size,label,sub){
+    size=size||132; const r=size/2-13,cx=size/2,cy=size/2, cir=2*Math.PI*r;
+    const col=pct>=85?C.green:pct>=70?C.amber:pct>0?C.red:'#c3c8dc';
+    return SVG(size,size+ (sub?18:0),
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e7e9f5" stroke-width="12"/>
+       <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"
+         stroke-dasharray="${cir}" stroke-dashoffset="${cir*(1-pct/100)}" transform="rotate(-90 ${cx} ${cy})">
+         <animate attributeName="stroke-dashoffset" from="${cir}" to="${cir*(1-pct/100)}" dur="1s" fill="freeze"/></circle>`+
+      T(cx,cy-4,Math.round(pct)+'%',{fs:26,c:C.navy})+T(cx,cy+17,label||'掌握度',{fs:11.5,c:'#7b839f'})+
+      (sub?T(cx,size+8,sub,{fs:11.5,c:'#4b5474'}):''));
+  },
+  radar(dims,size){
+    size=size||260; const cx=size/2,cy=size/2+6,r=size/2-54,N=dims.length;
+    const pt=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [cx+r*k*Math.cos(a),cy+r*k*Math.sin(a)];};
+    let s='';
+    [.25,.5,.75,1].forEach(k=>{
+      s+=`<polygon points="${dims.map((d,i)=>pt(i,k).map(n2).join(',')).join(' ')}" fill="none" stroke="${C.grid}" stroke-width="1"/>`;
+    });
+    dims.forEach((d,i)=>{ const p=pt(i,1); s+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="${C.grid}"/>`;
+      const q=pt(i,1.3); s+=T(q[0],q[1],d.label,{fs:11.5,c:'#4b5474'});
+      const v=pt(i,Math.max(.04,d.v/100)); s+=T(v[0],v[1]-11,Math.round(d.v),{fs:10.5,c:C.blue});
+    });
+    const poly=dims.map((d,i)=>pt(i,Math.max(.04,d.v/100)).map(n2).join(',')).join(' ');
+    s+=`<polygon points="${poly}" fill="rgba(59,109,255,.24)" stroke="${C.blue}" stroke-width="2.4"/>`;
+    dims.forEach((d,i)=>{const p=pt(i,Math.max(.04,d.v/100));s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="${C.magenta}"/>`;});
+    return SVG(size,size+14,s);
+  },
+  trend(points,w,h){
+    w=w||460;h=h||180; const pad=34;
+    if(!points.length) points=[{d:'今天',v:0}];
+    const max=100,min=0;
+    const X=i=>pad+(w-pad-16)*(points.length===1?.5:i/(points.length-1));
+    const Y=v=>h-28-(h-52)*((v-min)/(max-min));
+    let s=`<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(59,109,255,.35)"/><stop offset="1" stop-color="rgba(59,109,255,0)"/></linearGradient></defs>`;
+    [0,50,70,85,100].forEach(v=>{ s+=`<line x1="${pad}" y1="${Y(v)}" x2="${w-10}" y2="${Y(v)}" stroke="${v===85?'rgba(18,185,129,.4)':C.grid}" stroke-dasharray="${v===85?'5 4':'0'}"/>`+T(pad-8,Y(v),v,{fs:10,a:'end',c:'#7b839f'}); });
+    const d=points.map((p,i)=>(i?'L':'M')+X(i)+' '+Y(p.v)).join(' ');
+    s+=`<path d="${d} L ${X(points.length-1)} ${h-28} L ${X(0)} ${h-28} Z" fill="url(#tg)"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${C.blue}" stroke-width="2.6" stroke-linejoin="round"/>`;
+    const stp=Math.max(1,Math.ceil(points.length/7));
+    points.forEach((p,i)=>{ s+=`<circle cx="${X(i)}" cy="${Y(p.v)}" r="3.6" fill="#fff" stroke="${C.blue}" stroke-width="2.2"/>`;
+      const last=i===points.length-1, reg=i%stp===0&&(points.length-1-i)>=stp*0.6;
+      if(last||reg) s+=T(X(i),h-12,p.d,{fs:10,c:'#7b839f'}); });
+    return SVG(w,h,s);
+  },
+  hbars(items,w){
+    w=w||420; const rowh=30, h=items.length*rowh+16, max=Math.max(1,...items.map(i=>i.v));
+    let s='';
+    items.forEach((it,i)=>{
+      const y=10+i*rowh, bw=(w-160)*it.v/max;
+      s+=T(6,y+11,it.label,{a:'start',fs:12,c:'#4b5474'});
+      s+=`<rect x="118" y="${y}" width="${Math.max(3,bw)}" height="18" rx="6" fill="${it.color||SERIES[i%8]}" opacity=".88"><animate attributeName="width" from="0" to="${Math.max(3,bw)}" dur=".7s" fill="freeze"/></rect>`;
+      s+=T(118+Math.max(3,bw)+16,y+9,it.v+(it.suffix||''),{a:'start',fs:12,c:C.navy});
+    });
+    return SVG(w,h,s);
+  },
+  donut(items,size){
+    size=size||180; const cx=size/2,cy=size/2,r=size/2-16,ir=r*.58;
+    const tot=items.reduce((a,b)=>a+b.v,0)||1; let a=-Math.PI/2,s='';
+    items.forEach((it,i)=>{
+      const a1=a+it.v/tot*2*Math.PI, big=(a1-a)>Math.PI?1:0;
+      const p=(ang,rad)=>[n2(cx+rad*Math.cos(ang)),n2(cy+rad*Math.sin(ang))];
+      const A=p(a,r),B=p(a1,r),Cc=p(a1,ir),D=p(a,ir);
+      s+=`<path d="M ${A} A ${r} ${r} 0 ${big} 1 ${B} L ${Cc} A ${ir} ${ir} 0 ${big} 0 ${D} Z" fill="${it.color||SERIES[i%8]}" opacity=".9" stroke="#fff" stroke-width="1.5"/>`;
+      a=a1;
+    });
+    s+=T(cx,cy-6,tot,{fs:22,c:C.navy})+T(cx,cy+14,'道错题',{fs:11,c:'#7b839f'});
+    return SVG(size,size,s);
+  },
+  stack(days,w,h){
+    w=w||460;h=h||150; const pad=28, bw=(w-pad-12)/days.length;
+    const max=Math.max(4,...days.map(d=>d.ok+d.no));
+    let s='';
+    days.forEach((d,i)=>{
+      const x=pad+i*bw+bw*.2, u=(h-46)/max;
+      s+=`<rect x="${x}" y="${h-26-d.ok*u}" width="${bw*.6}" height="${d.ok*u}" rx="3" fill="${C.green}" opacity=".85"/>`;
+      s+=`<rect x="${x}" y="${h-26-(d.ok+d.no)*u}" width="${bw*.6}" height="${d.no*u}" rx="3" fill="${C.red}" opacity=".8"/>`;
+      s+=T(x+bw*.3,h-12,d.d,{fs:10,c:'#7b839f'});
+    });
+    s+=`<rect x="${pad}" y="4" width="10" height="10" rx="3" fill="${C.green}"/>`+T(pad+34,9,'做对',{fs:11,c:'#4b5474'})+`<rect x="${pad+62}" y="4" width="10" height="10" rx="3" fill="${C.red}"/>`+T(pad+96,9,'做错',{fs:11,c:'#4b5474'});
+    return SVG(w,h,s);
+  }
+};
+</script>
+<script>/* ============================================================
+   data.js — 人教版 五年级上册（2026 秋新版）/ 五年级下册 知识体系
+   册次以“知识主题”为主键，同时标注新旧教材出处
+   ============================================================ */
+const LINES = {
+  A:{name:'数与运算的一致性',color:'#3b6dff',desc:'整数 → 小数 → 分数：只有相同计数单位才能直接相加减'},
+  B:{name:'运算律与简便计算',color:'#8b5cf6',desc:'交换 / 结合 / 分配律，从整数推广到小数与分数'},
+  C:{name:'数量关系与代数',color:'#f0479c',desc:'用字母表示数 → 等式性质 → 方程 → 建模解决问题'},
+  D:{name:'图形与几何',color:'#12b981',desc:'认识 → 度量 → 转化 → 空间：面积、表面积、体积、视图与运动'},
+  E:{name:'数据与策略',color:'#ffb020',desc:'统计图、可能性、植树问题、找次品'}
+};
+const BOOKS = {
+  '5a':{name:'五年级上册',tag:'2026 秋新版',note:'按 2026 秋人教版新教材单元顺序；括号内为旧版（2013）对照，便于查旧课本。'},
+  '5b':{name:'五年级下册',tag:'现行版 · 2027春新版待核',note:'按现行人教版五下目录；新版上线后只需更新单元映射，知识点与题目不变。'}
+};
+const UNITS = [
+  {id:'a1',book:'5a',idx:1,name:'观察简单组合体',old:'旧版四下U2 / 五下U1',line:'D'},
+  {id:'a2',book:'5a',idx:2,name:'小数乘法',old:'旧版五上U1',line:'A'},
+  {id:'a3',book:'5a',idx:3,name:'小数除法',old:'旧版五上U3',line:'A'},
+  {id:'a4',book:'5a',idx:4,name:'图形的运动',old:'旧版四下U7 / 五下U5',line:'D'},
+  {id:'a5',book:'5a',idx:5,name:'用字母表示数和数量关系',old:'旧版五上U5 简易方程',line:'C'},
+  {id:'a6',book:'5a',idx:6,name:'多边形的面积（含公顷和平方千米）',old:'旧版五上U6 + 四上U2',line:'D'},
+  {id:'a7',book:'5a',idx:7,name:'可能性 · 数学广角（旧版对照）',old:'旧版五上U4 / U7',line:'E'},
+  {id:'b1',book:'5b',idx:1,name:'观察物体（三）',old:'五下U1',line:'D'},
+  {id:'b2',book:'5b',idx:2,name:'因数与倍数',old:'五下U2',line:'A'},
+  {id:'b3',book:'5b',idx:3,name:'长方体和正方体',old:'五下U3',line:'D'},
+  {id:'b4',book:'5b',idx:4,name:'分数的意义和性质',old:'五下U4',line:'A'},
+  {id:'b5',book:'5b',idx:5,name:'图形的运动（三）',old:'五下U5',line:'D'},
+  {id:'b6',book:'5b',idx:6,name:'分数的加法和减法',old:'五下U6',line:'A'},
+  {id:'b7',book:'5b',idx:7,name:'折线统计图',old:'五下U7',line:'E'},
+  {id:'b8',book:'5b',idx:8,name:'数学广角——找次品',old:'五下U8',line:'E'}
+];
+const TAGS = {
+  '概念·计数单位':'#3b6dff','法则记错':'#8b5cf6','小数点位置':'#f0479c','运算顺序':'#22d3ee',
+  '运算律误用':'#ff7a45','计算失误':'#ffb020','约分通分':'#12b981','公式用错':'#ff4d5e',
+  '单位与进率':'#a3e635','审题漏条件':'#8b5cf6','空间想象':'#22d3ee','格式书写':'#7b839f'
+};
+
+/* ---------- 知识点 ---------- */
+const TOPICS = [
+/* ================= 五上 ================= */
+{
+  id:'obs',book:'5a',unit:'a1',name:'观察简单组合体（三视图）',line:'D',w:3,
+  prereq:[],next:['obs3'],gens:['g_obs'],
+  essence:'从不同方向看同一堆小方块，看到的形状可能不同；一个方向的视图不能确定摆法。',
+  fig:()=>Fig.views({grid:[[2,1],[1,1]],show:['front','left','top']}),
+  figcap:'同一组合体的立体图与三个方向的视图',
+  steps:[['先看列数','从正面看，看到的是“列数 × 每列最高层数”。'],
+         ['再看层数','从左面看，看到的是“排数 × 每排最高层数”。'],
+         ['上面看形状','从上面看，看到的是底面占了哪些位置，与高度无关。'],
+         ['反过来摆','只给一个视图，摆法往往不止一种；给两个视图，种类会减少。']],
+  pitfalls:[['把“上面看”画成了带高度的图','空间想象'],['认为一个视图只对应一种摆法','概念·计数单位']],
+  connect:'五下 U1 会根据三视图还原并数出小正方体个数。'
+},
+{
+  id:'decmul',book:'5a',unit:'a2',name:'小数乘法：转整数 → 定小数位',line:'A',w:5,
+  prereq:[],next:['decdiv','declaw'],gens:['g_decmul'],
+  essence:'先按整数乘法算，再看两个因数一共有几位小数，就从积的右边起数出几位点上小数点。',
+  fig:()=>Fig.decGrid({cols:10,rows:10,cw:.3,ch:.4,result:'0.3 × 0.4 = 0.12（100 格中的 12 格）'}),
+  figcap:'面积模型：0.3 与 0.4 相乘，得到 100 个小格中的 12 个',
+  steps:[['去掉小数点','把 0.3 看成 3，0.4 看成 4，先算 3×4=12。'],
+         ['数小数位数','两个因数共 1+1=2 位小数。'],
+         ['点小数点','从 12 的右边起数 2 位 → 0.12，位数不够前面补 0。'],
+         ['估一估检查','0.3×0.4 一定比 0.3 小（乘小于 1 的数，积变小）。']],
+  pitfalls:[['小数位数只数了一个因数','小数点位置'],['积末尾的 0 先去掉再点小数点，导致位数错','小数点位置'],['认为“乘一定变大”','概念·计数单位']],
+  connect:'小数除法用同样的“转化”思路；六上分数乘法也是先算再定位。'
+},
+{
+  id:'declaw',book:'5a',unit:'a2',name:'乘法运算定律推广到小数（简算）',line:'B',w:4,
+  prereq:['decmul'],next:['fracadd'],gens:['g_declaw'],
+  essence:'整数的交换律、结合律、分配律对小数同样适用，关键是“凑整”。',
+  fig:()=>Fig.segDiagram({rows:[{label:'2.5×4',parts:1,value:'10',note:'凑整先算'},{label:'再×0.7',parts:1,value:'7',note:'结果 7'}],total:'2.5 × 0.7 × 4 = (2.5×4) × 0.7 = 7'}),
+  figcap:'先凑整再计算，把难算的数变成好算的数',
+  steps:[['看数找朋友','2.5 和 4、1.25 和 8、0.5 和 2 是“凑整好朋友”。'],
+         ['选定律','连乘用交换/结合律；乘加、乘减用分配律。'],
+         ['拆数','102 拆成 100+2，9.9 拆成 10−0.1。'],
+         ['检查','简算前后结果必须相等，可用估算验证。']],
+  pitfalls:[['分配律漏乘其中一项：(100+2)×0.5 只乘了 100','运算律误用'],['把 2.5×4.4 拆成 2.5×4×0.4（应为 4+0.4 或 4×1.1）','运算律误用']],
+  connect:'五下分数加减混合运算同样能用运算律简算。'
+},
+{
+  id:'decdiv',book:'5a',unit:'a3',name:'小数除法：同倍扩大 → 商不变',line:'A',w:5,
+  prereq:['decmul'],next:['approx'],gens:['g_decdiv'],
+  essence:'除数是小数时，把除数和被除数同时扩大相同的倍数，商不变。',
+  fig:()=>Fig.divModel({total:1.2,per:.3}),
+  figcap:'1.2 里面有几个 0.3？——包含除的直观模型',
+  steps:[['看除数','除数 0.12 有两位小数，就把除数和被除数同时 ×100。'],
+         ['同倍扩大','3.6÷0.12 → 360÷12（被除数位数不够要补 0）。'],
+         ['按整数除','360÷12=30，商的小数点与被除数（扩大后）的小数点对齐。'],
+         ['验算','商 × 除数 = 被除数：0.12×30=3.6 ✔']],
+  pitfalls:[['只把除数扩大，被除数忘了扩大','法则记错'],['扩大时被除数位数不够没补 0（3.6→36）','小数点位置'],['商中间或末尾漏写 0','计算失误']],
+  connect:'除不尽时用近似数；六上分数除法转化为乘倒数。'
+},
+{
+  id:'approx',book:'5a',unit:'a3',name:'积商近似数 · 进一法与去尾法',line:'A',w:3,
+  prereq:['decdiv'],next:[],gens:['g_approx'],
+  essence:'保留几位小数看下一位“四舍五入”；但装东西、坐车这类问题要按生活实际取整。',
+  fig:()=>Fig.numberLine({from:2,to:3,step:.1,major:1,marks:[{v:2.34,t:'2.34 ≈ 2.3'},{v:2.36,t:'2.36 ≈ 2.4',c:'#12b981'}],caption:'保留一位小数，看百分位'}),
+  figcap:'数轴上看“四舍五入”的位置',
+  steps:[['四舍五入','保留一位小数看百分位，保留两位看千分位。'],
+         ['进一法','装油、租车、租船：只要还剩一点，就要多准备一个 → 一律进 1。'],
+         ['去尾法','做衣服、包装礼盒：剩下的不够做一件 → 直接舍去。'],
+         ['答题规范','用“≈”，并写清单位与答语。']],
+  pitfalls:[['装油问题用四舍五入导致装不下','审题漏条件'],['近似数用了“=”而不是“≈”','格式书写']],
+  connect:'统计中的平均数也常需要取近似值。'
+},
+{
+  id:'motion',book:'5a',unit:'a4',name:'图形的运动：平移 · 轴对称 · 旋转',line:'D',w:4,
+  prereq:[],next:['rotate'],gens:['g_motion'],
+  essence:'平移看方向与格数，轴对称看对应点到对称轴的距离，旋转看中心、方向、角度。',
+  fig:()=>Fig.motion({mode:'reflect',axis:6,n:12}),
+  figcap:'方格纸上的轴对称：对应点到对称轴的格数相等',
+  steps:[['平移','找关键点，按“先水平后竖直”数格，再连线。'],
+         ['轴对称','关键点向对称轴数格，在另一侧同样格数处点出对应点。'],
+         ['旋转三要素','旋转中心 O、方向（顺/逆时针）、角度（90°、180°）。'],
+         ['性质','三种运动都不改变图形的形状和大小。']],
+  pitfalls:[['平移数格时数了“图形之间的空格”而不是对应点','空间想象'],['旋转把中心也一起转走了','空间想象']],
+  connect:'五下 U5 继续研究旋转，并能在方格纸上画旋转 90° 后的图形。'
+},
+{
+  id:'letter',book:'5a',unit:'a5',name:'用字母表示数与数量关系',line:'C',w:4,
+  prereq:[],next:['eq'],gens:['g_letter'],
+  essence:'字母可以表示任意数，含有字母的式子既表示结果，也表示数量关系。',
+  fig:()=>Fig.segDiagram({rows:[{label:'小明',parts:1,value:'a',note:'岁'},{label:'爸爸',parts:1,value:'a+28',note:'岁'}],total:'年龄差永远不变：a+28−a=28'}),
+  figcap:'用式子表示关系，比一个个算更快',
+  steps:[['写法规范','数字写在字母前：a×4 写成 4a；1×a 写成 a；a×a 写成 a²。'],
+         ['区分 a² 与 2a','a²=a×a，2a=a+a，只有 a=0 或 2 时才相等。'],
+         ['代入求值','把字母换成数，再按运算顺序算。'],
+         ['取值范围','字母表示人数、个数时只能取自然数。']],
+  pitfalls:[['a² 当成 2a','概念·计数单位'],['式子后面直接带单位而未加括号：a+28 岁应写 (a+28) 岁','格式书写']],
+  connect:'这是初中代数式的起点。'
+},
+{
+  id:'eq',book:'5a',unit:'a5',name:'等式性质与解方程',line:'C',w:5,
+  prereq:['letter'],next:['eqapp'],gens:['g_eq'],
+  essence:'天平两边同时加、减、乘、除同一个数（0 除外），天平仍然平衡——这就是解方程的依据。',
+  fig:()=>Fig.balance({left:'x + 3',right:'8',caption:'两边同时 −3，得到 x = 5'}),
+  figcap:'天平模型：等式两边同步变化',
+  steps:[['写“解”','解方程先写“解：”，等号上下对齐。'],
+         ['同减同加','x+3=8 → 两边同时 −3 → x=5。'],
+         ['同除同乘','3x=18 → 两边同时 ÷3 → x=6。'],
+         ['两步方程','3x+4=19：先两边 −4 得 3x=15，再 ÷3 得 x=5。'],
+         ['检验','把 x 代回原方程，左边=右边才算对。']],
+  pitfalls:[['只对一边做了运算','法则记错'],['3x+4=19 先除以 3','运算顺序'],['求出 x 后不检验、不写“解”','格式书写']],
+  connect:'列方程解决实际问题；初中一元一次方程。'
+},
+{
+  id:'eqapp',book:'5a',unit:'a5',name:'列方程解决实际问题',line:'C',w:5,
+  prereq:['eq'],next:[],gens:['g_eqapp'],
+  essence:'把不知道的设为 x，顺着题意找等量关系，比“倒着算”容易得多。',
+  fig:()=>Fig.segDiagram({rows:[{label:'裤子',parts:1,value:'x'},{label:'上衣',parts:3,value:'3x'}],total:'上衣 + 裤子 = 240 元'}),
+  figcap:'线段图帮你找到等量关系',
+  steps:[['设未知数','设“1 倍量”为 x（谁被比就设谁）。'],
+         ['找等量关系','和、差、倍关系写成一句话，再翻译成式子。'],
+         ['列方程并解','x+3x=240 → 4x=240 → x=60。'],
+         ['检验作答','代回题目检查，写清单位与答语。']],
+  pitfalls:[['设了 x 却列成算术式','审题漏条件'],['“比…多/少”方向搞反','审题漏条件'],['忘记求另一个量或漏答','格式书写']],
+  connect:'六上分数、百分数应用题都用同样的建模思路。'
+},
+{
+  id:'areapar',book:'5a',unit:'a6',name:'平行四边形的面积',line:'D',w:4,
+  prereq:[],next:['areatri','areatrap'],gens:['g_areapar'],
+  essence:'沿高剪下一个三角形平移过去，平行四边形就变成长方形：S = 底 × 高。',
+  fig:()=>Fig.parallelogram({b:6,h:4,slant:2,cut:true,animate:true}),
+  figcap:'剪拼转化：形状变了，面积没变',
+  steps:[['找对应的底和高','高必须垂直于所选的底，斜边不是高。'],
+         ['转化','沿高剪 → 平移 → 长方形，长=底，宽=高。'],
+         ['公式','S = a × h。'],
+         ['反求','已知 S 和 a，求 h：h = S ÷ a。']],
+  pitfalls:[['用斜边当高','公式用错'],['底和高不是对应的（底取下底、高量到斜边）','公式用错'],['单位没统一就相乘','单位与进率']],
+  connect:'三角形、梯形面积都由它推导。'
+},
+{
+  id:'areatri',book:'5a',unit:'a6',name:'三角形的面积',line:'D',w:5,
+  prereq:['areapar'],next:['areacomp'],gens:['g_areatri'],
+  essence:'两个完全一样的三角形可以拼成一个平行四边形，所以 S = 底 × 高 ÷ 2。',
+  fig:()=>Fig.triangle({b:6,h:4,apex:2,double:true}),
+  figcap:'倍拼转化：三角形是平行四边形的一半',
+  steps:[['倍拼','两个完全一样的三角形 → 平行四边形（底、高相同）。'],
+         ['除以 2','平行四边形面积的一半就是三角形面积。'],
+         ['钝角三角形','高可能落在三角形外面，需要先延长底边。'],
+         ['反求','h = 2S ÷ a，a = 2S ÷ h（先乘 2 再除）。']],
+  pitfalls:[['忘记 ÷2','公式用错'],['反求底或高时忘记先 ×2','公式用错'],['底和高不对应','公式用错']],
+  connect:'六上圆的面积、初中几何都与转化思想一脉相承。'
+},
+{
+  id:'areatrap',book:'5a',unit:'a6',name:'梯形的面积',line:'D',w:4,
+  prereq:['areapar'],next:['areacomp'],gens:['g_areatrap'],
+  essence:'两个完全一样的梯形拼成平行四边形，底是（上底+下底），所以 S=(a+b)h÷2。',
+  fig:()=>Fig.trapezoid({a:4,b:8,h:4,double:true}),
+  figcap:'倍拼转化：拼成的平行四边形底 = 上底 + 下底',
+  steps:[['倍拼','两个完全一样的梯形 → 平行四边形。'],
+         ['找底','拼成的底 = 上底 + 下底，高不变。'],
+         ['公式','S = (a+b) × h ÷ 2。'],
+         ['反求','h = 2S ÷ (a+b)。']],
+  pitfalls:[['忘记 ÷2 或忘记加括号','公式用错'],['把腰当高','公式用错']],
+  connect:'堆木头、钢管根数问题就是梯形面积模型。'
+},
+{
+  id:'areacomp',book:'5a',unit:'a6',name:'组合图形的面积',line:'D',w:4,
+  prereq:['areatri','areatrap'],next:['cuboid'],gens:['g_areacomp'],
+  essence:'分割成学过的图形相加，或补成大图形再减去多余部分。',
+  fig:()=>Fig.composite({kind:'house'}),
+  figcap:'房子形状 = 长方形 + 三角形',
+  steps:[['看图形','先想“可以分成哪几个学过的图形”。'],
+         ['分割法','分别求面积再相加，注意公共边的长度。'],
+         ['添补法','补成一个大长方形，再减去补上的部分。'],
+         ['选优','哪种分法数据齐全就用哪种。']],
+  pitfalls:[['分割后缺少必要的数据仍硬算','审题漏条件'],['添补后忘记减去多余部分','公式用错']],
+  connect:'五下表面积就是“多个面面积相加”的组合思想。'
+},
+{
+  id:'areaunit',book:'5a',unit:'a6',name:'公顷和平方千米',line:'D',w:3,
+  prereq:['areapar'],next:['volume'],gens:['g_areaunit'],
+  essence:'1 公顷 = 10000 平方米，1 平方千米 = 100 公顷；大土地用大单位。',
+  fig:()=>Fig.unitScale({hi:3}),
+  figcap:'面积单位之间的进率链条',
+  steps:[['记基准','边长 100 m 的正方形面积是 1 公顷 = 10000 m²。'],
+         ['平方千米','边长 1000 m 的正方形是 1 km² = 1000000 m² = 100 公顷。'],
+         ['换算方向','大单位 → 小单位 乘进率；小单位 → 大单位 除以进率。'],
+         ['选单位','操场用平方米，公园用公顷，城市用平方千米。']],
+  pitfalls:[['平方米与公顷之间用了 100 或 1000','单位与进率'],['换算方向反了','单位与进率']],
+  connect:'五下体积单位换算用的是同一套方法。'
+},
+{
+  id:'prob',book:'5a',unit:'a7',name:'可能性',line:'E',w:2,
+  prereq:[],next:[],gens:['g_prob'],
+  essence:'哪种情况的数量多，摸到的可能性就大；数量相等，可能性相等。',
+  fig:()=>Fig.spinner({sectors:[{n:3,c:'#ff4d5e',t:'红'},{n:2,c:'#ffb020',t:'黄'},{n:1,c:'#12b981',t:'绿'}]}),
+  figcap:'转盘：面积越大，指针停在那里的可能性越大',
+  steps:[['列举','把所有可能的结果一一列出。'],
+         ['比多少','数量多 → 可能性大；数量相等 → 可能性相等。'],
+         ['一定与不可能','只有一种结果就是“一定”，没有这种结果就是“不可能”。'],
+         ['公平性','游戏公平的前提是双方获胜的可能性相等。']],
+  pitfalls:[['认为“可能性大”就一定会发生','概念·计数单位'],['把“可能”说成“一定”','概念·计数单位']],
+  connect:'初中概率的启蒙。'
+},
+{
+  id:'trees',book:'5a',unit:'a7',name:'数学广角——植树问题',line:'E',w:3,
+  prereq:[],next:['findfake'],gens:['g_trees'],
+  essence:'先求间隔数（总长 ÷ 间隔长），再看两端栽不栽，棵数与间隔数差 1。',
+  fig:()=>Fig.trees({n:5,mode:'both'}),
+  figcap:'一一对应：一棵树对一个间隔，两端都栽时多一棵',
+  steps:[['求间隔数','总长 ÷ 每段长 = 间隔数。'],
+         ['两端都栽','棵数 = 间隔数 + 1。'],
+         ['只栽一端','棵数 = 间隔数（封闭图形如圆形也是这种）。'],
+         ['两端都不栽','棵数 = 间隔数 − 1；锯木头、上楼层数同理。']],
+  pitfalls:[['直接用总长÷间隔长当棵数','审题漏条件'],['爬楼问题把“层数”当“间隔数”（1楼到3楼只上2层）','审题漏条件']],
+  connect:'初中“间隔与计数”类问题的模型基础。'
+},
+/* ================= 五下 ================= */
+{
+  id:'obs3',book:'5b',unit:'b1',name:'观察物体（三）：还原与计数',line:'D',w:3,
+  prereq:['obs'],next:[],gens:['g_obs3'],
+  essence:'根据三视图还原立体图形，再按“每列层数”相加数出小正方体个数。',
+  fig:()=>Fig.views({grid:[[3,1],[2,2]],show:['front','top','left']}),
+  figcap:'由视图还原：先定位置，再定层数',
+  steps:[['上面看定位置','从上面看确定底层占了哪些格子。'],
+         ['正面看定列高','正面视图给出每一列的最高层数。'],
+         ['左面看定排高','左面视图给出每一排的最高层数。'],
+         ['求最少/最多','在满足视图的前提下，让重叠部分尽量多 → 最少。']],
+  pitfalls:[['漏数被挡住的小正方体','空间想象'],['把视图中的格子数直接当个数','空间想象']],
+  connect:'初中三视图与立体几何。'
+},
+{
+  id:'factor',book:'5b',unit:'b2',name:'因数与倍数 · 2/5/3 的倍数特征',line:'A',w:4,
+  prereq:[],next:['prime','gcflcm'],gens:['g_factor'],
+  essence:'a×b=c（a、b、c 都是非 0 自然数），a、b 是 c 的因数，c 是 a、b 的倍数。',
+  fig:()=>Fig.array({rows:3,cols:6}),
+  figcap:'18 = 3×6 = 2×9 = 1×18，阵列帮你找全因数',
+  steps:[['成对找','从 1 开始一对一对找，找到重复为止。'],
+         ['2 和 5 看个位','个位是 0、2、4、6、8 → 2 的倍数；个位 0 或 5 → 5 的倍数。'],
+         ['3 看数字和','各位数字之和是 3 的倍数，这个数就是 3 的倍数。'],
+         ['同时是 2、5 的倍数','个位一定是 0；再同时是 3 的倍数，数字和也要是 3 的倍数。']],
+  pitfalls:[['3 的倍数也去看个位','法则记错'],['找因数漏掉 1 和它本身','审题漏条件'],['因数与倍数说反（说“3 是因数”而不说“3 是 12 的因数”）','概念·计数单位']],
+  connect:'约分要用最大公因数，通分要用最小公倍数。'
+},
+{
+  id:'prime',book:'5b',unit:'b2',name:'质数与合数 · 分解质因数',line:'A',w:3,
+  prereq:['factor'],next:['gcflcm'],gens:['g_prime'],
+  essence:'只有 1 和它本身两个因数的数叫质数；有 3 个及以上因数的叫合数；1 既不是质数也不是合数。',
+  fig:()=>Fig.array({rows:2,cols:7}),
+  figcap:'14 只能排成 2 行 7 列（或 1 行 14 列）——它只有 4 个因数，是合数',
+  steps:[['数因数个数','2 个 → 质数；3 个及以上 → 合数；1 个（就是 1）→ 都不是。'],
+         ['记 20 以内质数','2、3、5、7、11、13、17、19（共 8 个）。'],
+         ['特殊数','2 是唯一的偶质数；最小的质数是 2，最小的合数是 4。'],
+         ['分解质因数','把合数写成几个质数相乘，如 36=2×2×3×3。']],
+  pitfalls:[['把 1 当成质数','概念·计数单位'],['认为所有奇数都是质数（9、15 是合数）','概念·计数单位']],
+  connect:'分解质因数是求最大公因数、最小公倍数的通用方法。'
+},
+{
+  id:'cuboid',book:'5b',unit:'b3',name:'长方体和正方体：特征与表面积',line:'D',w:5,
+  prereq:['areacomp'],next:['volume'],gens:['g_cuboid'],
+  essence:'表面积 = 6 个面的面积和；相对的面完全相同，所以 S=(ab+ah+bh)×2。',
+  fig:()=>Fig.cuboid({l:5,w:3,h:4,mode:'net'}),
+  figcap:'展开图：三组面，每组两个',
+  steps:[['数特征','6 个面、12 条棱、8 个顶点；相对的棱长度相等。'],
+         ['三组面','上下=长×宽，前后=长×高，左右=宽×高。'],
+         ['公式','长方体 S=(ab+ah+bh)×2；正方体 S=6a²。'],
+         ['缺面问题','无盖鱼缸少一个上面，通风管少上下两个面。']],
+  pitfalls:[['无盖问题仍算 6 个面','审题漏条件'],['正方体表面积写成 6a 而不是 6a²','公式用错'],['单位不统一','单位与进率']],
+  connect:'体积与容积；初中立体图形展开图。'
+},
+{
+  id:'volume',book:'5b',unit:'b3',name:'体积与容积 · 单位换算',line:'D',w:5,
+  prereq:['cuboid'],next:[],gens:['g_volume'],
+  essence:'体积 = 所含体积单位的个数：V = 长 × 宽 × 高 = 底面积 × 高。',
+  fig:()=>Fig.cuboid({l:5,w:3,h:4,cubes:true,result:'V = 5×3×4 = 60 cm³'}),
+  figcap:'一层 5×3=15 个，共 4 层，60 个小正方体',
+  steps:[['数单位','每层个数 × 层数 = 体积单位总数。'],
+         ['公式','V=abh，正方体 V=a³；统一写法 V=Sh。'],
+         ['进率','1 dm³=1000 cm³，1 m³=1000 dm³；1 L=1000 mL，1 L=1 dm³，1 mL=1 cm³。'],
+         ['排水法','放入物体后上升的那部分水的体积 = 物体体积。']],
+  pitfalls:[['体积单位进率用了 100','单位与进率'],['表面积与体积公式混用','公式用错'],['排水法用“上升后的总体积”当物体体积','审题漏条件']],
+  connect:'六上圆柱、圆锥体积同样用 V=Sh。'
+},
+{
+  id:'fracmeaning',book:'5b',unit:'b4',name:'分数的意义与基本性质',line:'A',w:5,
+  prereq:['factor'],next:['fracdiv','gcflcm'],gens:['g_fracmeaning'],
+  essence:'把单位“1”平均分成若干份，表示这样一份或几份的数叫分数；分子分母同乘同除相同的数（0除外），分数大小不变。',
+  fig:()=>Fig.fracBar({parts:4,shaded:3,parts2:8,shaded2:6,label:'3/4',label2:'6/8（大小相同）'}),
+  figcap:'3/4 = 6/8：分的份数变了，涂色部分一样多',
+  steps:[['单位“1”','可以是一个物体、一个计量单位，也可以是一些物体组成的整体。'],
+         ['分数单位','分母是几，分数单位就是几分之一；分子表示有几个这样的单位。'],
+         ['基本性质','分子分母同时 ×或÷ 相同的数（0 除外），大小不变。'],
+         ['应用','这是约分和通分的唯一依据。']],
+  pitfalls:[['把“3 个苹果的 1/4”当成 1/4 个苹果','概念·计数单位'],['分子分母同时“加”同一个数','法则记错']],
+  connect:'异分母分数加减必须先通分。'
+},
+{
+  id:'fracdiv',book:'5b',unit:'b4',name:'分数与除法 · 真假分数 · 分数小数互化',line:'A',w:4,
+  prereq:['fracmeaning'],next:['fracadd'],gens:['g_fracdiv'],
+  essence:'a÷b = a/b（b≠0）；分子小于分母是真分数，大于或等于分母是假分数。',
+  fig:()=>Fig.numberLine({from:0,to:2,step:.25,major:1,marks:[{v:.75,t:'3/4 真分数'},{v:1.75,t:'7/4 = 1¾',c:'#12b981'}],caption:'数轴上同时看分数与小数'}),
+  figcap:'分数与小数是同一个数的两种写法',
+  steps:[['分数与除法','被除数 ÷ 除数 = 被除数/除数，除数不能为 0。'],
+         ['真假分数','真分数 < 1；假分数 ≥ 1，可化成带分数。'],
+         ['互化','分数化小数：分子 ÷ 分母；小数化分数：看位数写分母再约分。'],
+         ['单位换算','低级单位化高级单位除以进率，结果常用分数表示。']],
+  pitfalls:[['假分数化带分数时余数与分母写反','法则记错'],['0.25 化分数写成 25/10 而不约分','约分通分']],
+  connect:'六上分数乘除法、百分数互化。'
+},
+{
+  id:'gcflcm',book:'5b',unit:'b4',name:'最大公因数与最小公倍数 · 约分通分',line:'A',w:5,
+  prereq:['factor','prime'],next:['fracadd'],gens:['g_gcflcm'],
+  essence:'约分用最大公因数（同时除），通分用最小公倍数（同时乘）。',
+  fig:()=>Fig.venn({la:'18的因数',lb:'24的因数',left:['1','2','3','9'],mid:['6'],right:['4','8','12','24'],caption:'公有因数中最大的 6 就是最大公因数'}),
+  figcap:'韦恩图看公因数',
+  steps:[['列举法','分别写出因数/倍数，找公有部分。'],
+         ['特殊情况','成倍数关系：小数是最大公因数，大数是最小公倍数；互质：最大公因数是 1，最小公倍数是两数之积。'],
+         ['约分','分子分母同时除以最大公因数，一次化到最简。'],
+         ['通分','用最小公倍数作公分母，分子分母同时乘相同的数。']],
+  pitfalls:[['约分不彻底（化成 4/8 就停）','约分通分'],['通分时只乘分母不乘分子','约分通分'],['最大公因数与最小公倍数搞混','概念·计数单位']],
+  connect:'异分母分数加减法的第一步。'
+},
+{
+  id:'rotate',book:'5b',unit:'b5',name:'图形的运动（三）：旋转 90°',line:'D',w:3,
+  prereq:['motion'],next:[],gens:['g_rotate'],
+  essence:'绕点 O 旋转 90°，每条边都转过 90°，对应点到 O 的距离不变。',
+  fig:()=>Fig.motion({mode:'rotate',cx:6,cy:6,angle:90,n:12}),
+  figcap:'方格纸上绕 O 顺时针旋转 90°',
+  steps:[['定三要素','中心 O、方向、角度。'],
+         ['转关键边','先转与 O 相连的两条边，再补全图形。'],
+         ['数格法','原来向右 3 格，顺时针 90° 后变成向下 3 格。'],
+         ['检查','形状大小不变，对应点到 O 的格数相等。']],
+  pitfalls:[['顺时针与逆时针搞反','空间想象'],['旋转后图形大小变了','空间想象']],
+  connect:'初中图形变换与坐标。'
+},
+{
+  id:'fracadd',book:'5b',unit:'b6',name:'分数加减法（同分母 / 异分母 / 混合）',line:'A',w:5,
+  prereq:['gcflcm','fracmeaning'],next:[],gens:['g_fracadd'],
+  essence:'分数单位相同才能直接相加减：先通分，再把分子相加减，最后约成最简分数。',
+  fig:()=>Fig.fracBar({parts:2,shaded:1,parts2:3,shaded2:1,parts3:6,shaded3:5,label:'1/2',label2:'1/3',label3:'3/6 + 2/6 = 5/6'}),
+  figcap:'1/2 + 1/3：通分成同单位后才能相加',
+  steps:[['看分母','分母相同直接加减分子；不同先通分。'],
+         ['找公分母','用两个分母的最小公倍数。'],
+         ['通分','1/2=3/6，1/3=2/6。'],
+         ['加减','3/6+2/6=5/6，分母不变。'],
+         ['约分与检查','结果必须是最简分数；带分数先把整数部分单独处理。']],
+  pitfalls:[['分子分母分别相加：1/2+1/3=2/5','概念·计数单位'],['结果没约成最简分数','约分通分'],['整数减带分数忘记退 1','计算失误']],
+  connect:'六上分数乘法不用通分，注意对比区别。'
+},
+{
+  id:'linestat',book:'5b',unit:'b7',name:'折线统计图',line:'E',w:3,
+  prereq:[],next:[],gens:['g_linestat'],
+  essence:'折线统计图不仅能看出数量多少，更能清楚看出数量的增减变化趋势。',
+  fig:()=>Fig.lineChart({series:[{name:'甲市',data:[8,12,18,24,26,20]},{name:'乙市',data:[14,15,17,19,22,24]}],labels:['5月','6月','7月','8月','9月','10月'],title:'气温/℃'}),
+  figcap:'复式折线统计图：两条折线便于比较',
+  steps:[['读点','先看横轴表示什么、纵轴一格代表多少。'],
+         ['看趋势','线上升表示增加，下降表示减少，越陡变化越快。'],
+         ['作图','描点 → 标数 → 连线 → 写标题与图例。'],
+         ['选统计图','比多少用条形，看变化用折线。']],
+  pitfalls:[['把“上升最快”看成“最高”','审题漏条件'],['复式折线忘记图例','格式书写']],
+  connect:'六上扇形统计图（看部分与整体的关系）。'
+},
+{
+  id:'findfake',book:'5b',unit:'b8',name:'数学广角——找次品',line:'E',w:2,
+  prereq:['trees'],next:[],gens:['g_findfake'],
+  essence:'用天平找次品，把物品尽量平均分成 3 份，称的次数最少。',
+  fig:()=>Fig.balance({left:'3 个',right:'3 个',tilt:-8,caption:'平衡 → 次品在剩下的 3 个里；不平衡 → 在轻的那 3 个里'}),
+  figcap:'三分法：一次称量把范围缩小到原来的 1/3',
+  steps:[['三分','尽量平均分成 3 份，不能整除时让最多与最少相差 1。'],
+         ['称一次','天平两边各放一份，根据平衡与否锁定一份。'],
+         ['找规律','2~3 个称 1 次，4~9 个称 2 次，10~27 个称 3 次。'],
+         ['说清策略','答题要写“至少称几次能保证找出次品”。']],
+  pitfalls:[['平均分成 2 份导致次数变多','审题漏条件'],['把“可能一次找到”当成“保证找到”','概念·计数单位']],
+  connect:'优化策略与信息推理。'
+}
+];
+const TMAP = {}; TOPICS.forEach(t=>TMAP[t.id]=t);
+const UMAP = {}; UNITS.forEach(u=>UMAP[u.id]=u);
+</script>
+<script>/* ============================================================
+   gens.js — 参数化出题引擎：每个知识点 3 个难度层
+   tier 1 基础 · tier 2 变式 · tier 3 挑战
+   ============================================================ */
+const R = {
+  i:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  p:a=>a[Math.floor(Math.random()*a.length)],
+  shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const rd=(v,k)=>{const m=Math.pow(10,k==null?4:k);return Math.round(v*m)/m;};
+const dec=(v)=>String(rd(v,6));
+function simp(n,d){const g=gcd(Math.abs(n),Math.abs(d))||1;return [n/g,d/g];}
+function fstr(n,d){const s=simp(n,d);return s[1]===1?String(s[0]):s[0]+'/'+s[1];}
+/* step 构造器 */
+const N=(label,answer,tag,hint,suffix)=>({kind:'num',label,answer:rd(answer,6),tag,hint,suffix:suffix||''});
+const F=(label,n,d,tag,hint)=>({kind:'frac',label,n:simp(n,d)[0],d:simp(n,d)[1],answer:rd(n/d,8),tag,hint});
+const K=(label,options,answer,tag,hint)=>({kind:'choice',label,options,answer,tag,hint});
+const X=(label,answer,tag,hint)=>({kind:'text',label,answer,tag,hint});
+function uniqOpts(correct,cands){
+  const out=[String(correct)];
+  cands.map(String).forEach(c=>{ if(out.indexOf(c)<0&&out.length<4) out.push(c); });
+  const filler=['无法确定','以上都不对','题目信息不足','不需要这一步'];
+  for(const f of filler){ if(out.length>=4) break; if(out.indexOf(f)<0) out.push(f); }
+  return R.shuffle(out);
+}
+
+const GENS = {
+/* ---------------- 观察物体 ---------------- */
+g_obs(t){
+  const rows=t===1?2:R.i(2,3), cols=t===1?2:R.i(2,3);
+  const g=[]; for(let r=0;r<rows;r++){const row=[];for(let c=0;c<cols;c++)row.push(R.i(1,t===3?3:2));g.push(row);}
+  if(t===3){ g[0][0]=3; }
+  const total=g.flat().reduce((a,b)=>a+b,0);
+  const colMax=g[0].map((_,c)=>Math.max(...g.map(r=>r[c])));
+  const rowMax=g.map(r=>Math.max(...r));
+  const top=g.flat().filter(v=>v>0).length;
+  const opts=(arr)=>R.shuffle([arr.join('、'),arr.map(v=>v+1).join('、'),arr.slice().reverse().join('、'),arr.map(v=>Math.max(1,v-1)).join('、')].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4));
+  const correct=colMax.join('、');
+  const os=opts(colMax); if(os.indexOf(correct)<0) os[0]=correct;
+  const steps=[
+    K('从正面看，从左到右每一列的高度分别是（单位：个小正方体）',R.shuffle(os),correct,'空间想象','正面看：每一列取该列的最高层数'),
+    N('从上面看，能看到几个小正方形？',top,'空间想象','上面看只看占了几个位置，与高度无关'),
+    N('这堆小正方体一共有多少个？',total,'空间想象','把每个位置的层数加起来')
+  ];
+  if(t>=2) steps.splice(1,0,K('从左面看，从前往后每一排的高度分别是',R.shuffle(opts(rowMax)),rowMax.join('、'),'空间想象','左面看：每一排取该排的最高层数'));
+  return {stem:'下面的立体图形由相同的小正方体搭成，按要求回答。',fig:Fig.views({grid:g,show:[]}),
+    figAfter:Fig.views({grid:g,show:['front','left','top']}),steps,
+    solution:['每列最高层数：'+colMax.join('、'),'每排最高层数：'+rowMax.join('、'),'底面占 '+top+' 个位置','总个数 = '+g.flat().join(' + ')+' = '+total]};
+},
+g_obs3(t){
+  const g=t===1?[[2,1],[1,1]]:[[R.i(1,3),R.i(1,2)],[R.i(1,2),R.i(1,3)]];
+  const total=g.flat().reduce((a,b)=>a+b,0);
+  const top=g.flat().filter(v=>v>0).length;
+  const colMax=g[0].map((_,c)=>Math.max(...g.map(r=>r[c])));
+  const minCount=top+colMax.reduce((a,b)=>a+(b-1),0);
+  const steps=[
+    N('从上面看有 '+top+' 个位置，从正面看每列高度分别是 '+colMax.join('、')+'。搭成这样的图形，最少需要多少个小正方体？',minCount,'空间想象','每列只要有一摞达到该列高度，其余位置放 1 个即可'),
+    N('按图中给出的摆法，一共用了多少个小正方体？',total,'空间想象','逐列相加')
+  ];
+  if(t===3) steps.push(K('只根据“从正面看”的一个视图，能确定唯一的摆法吗？',['能，只有一种','不能，可能有多种','不能，一定有两种','无法判断'],'不能，可能有多种','空间想象','一个方向的视图不能确定摆法'));
+  return {stem:'根据三视图研究这堆小正方体。',fig:Fig.views({grid:g,show:['front','top']}),figAfter:Fig.views({grid:g,show:['front','left','top']}),
+    steps,solution:['底面位置数 = '+top,'每列高度 = '+colMax.join('、'),'最少个数 = '+top+' + '+colMax.map(v=>'('+(v-1)+')').join('+')+' = '+minCount,'图示摆法共 '+total+' 个']};
+},
+/* ---------------- 小数乘法 ---------------- */
+g_decmul(t){
+  let a,b,da,db;
+  if(t===1){ a=R.i(2,19)/10; da=1; b=R.i(3,9); db=0; }
+  else if(t===2){ a=R.i(11,99)/100; da=2; b=R.i(11,29)/10; db=1; }
+  else { a=R.i(105,499)/100; da=2; b=R.i(15,45)/10; db=1; }
+  const A=Math.round(a*Math.pow(10,da)), B=Math.round(b*Math.pow(10,db));
+  const prod=A*B, digits=da+db, ans=rd(prod/Math.pow(10,digits),8);
+  const steps=[
+    N('先按整数乘法算：'+A+' × '+B+' = ?',prod,'计算失误','把小数看成整数，先算出整数积'),
+    N('两个因数一共有几位小数？',digits,'小数点位置','分别数每个因数的小数位数再相加'),
+    N('所以 '+dec(a)+' × '+dec(b)+' = ?',ans,'小数点位置','从整数积右边起数出 '+digits+' 位，点上小数点')
+  ];
+  if(t===3) steps.push(K('积与第一个因数 '+dec(a)+' 相比',b>1?['积更大','积更小','一样大','无法比较']:['积更小','积更大','一样大','无法比较'],b>1?'积更大':'积更小','概念·计数单位','乘大于 1 的数积变大，乘小于 1 的数积变小'));
+  return {stem:'计算 <span class="hl">'+dec(a)+' × '+dec(b)+'</span>，把过程补全。',
+    fig:t===1?Fig.decGrid({cols:10,rows:10,cw:Math.min(1,a),ch:Math.min(1,b/10),result:''}):null,
+    steps,solution:['整数乘法：'+A+'×'+B+'='+prod,'小数位数：'+da+'+'+db+'='+digits+' 位','点小数点：'+prod+' → '+ans,'结果：'+dec(a)+'×'+dec(b)+'='+ans]};
+},
+g_declaw(t){
+  let stem,steps,sol,law,ans,mid;
+  if(t===1){
+    const a=R.p([2.5,1.25,.5,.25]), k=a===2.5?4:a===1.25?8:a===.5?2:4, c=R.i(3,9)/10;
+    mid=a*k; ans=rd(mid*c,6); law='乘法交换律和结合律';
+    stem='用简便方法计算：<span class="hl">'+a+' × '+c+' × '+k+'</span>';
+    steps=[K('应该先把哪两个数相乘？',uniqOpts(a+' 和 '+k,[a+' 和 '+c,c+' 和 '+k,'按从左到右的顺序算']),a+' 和 '+k,'运算律误用','找“凑整好朋友”'),
+      N(a+' × '+k+' = ?',mid,'计算失误','凑成整数'),N('最后结果 = ?',ans,'计算失误',mid+' × '+c)];
+    sol=['交换位置：'+a+'×'+k+'×'+c,'先算 '+a+'×'+k+'='+mid,'再算 '+mid+'×'+c+'='+ans];
+  } else if(t===2){
+    const c=R.p([.4,.5,.8,2.5]), b=R.i(2,6), a=100;
+    ans=rd((a+b)*c,6); mid=rd(a*c,6); law='乘法分配律';
+    stem='用简便方法计算：<span class="hl">(' + a + ' + ' + b + ') × ' + c + '</span>';
+    steps=[K('用哪条运算定律？',['乘法分配律','乘法结合律','加法结合律','乘法交换律'],'乘法分配律','运算律误用','两个数的和乘一个数'),
+      N(a+' × '+c+' = ?',mid,'计算失误','先算整百数'),N('结果 = ?',ans,'运算律误用','别漏乘 '+b+'×'+c+'='+rd(b*c,6))];
+    sol=['分配律：'+a+'×'+c+' + '+b+'×'+c,'= '+mid+' + '+rd(b*c,6),'= '+ans];
+  } else {
+    const a=R.p([2.5,1.25,.5]), b=R.p([9.9,10.1,99]);
+    ans=rd(a*b,6); const base=b<10?10:(b<11?10:100), diff=rd(b-base,6);
+    law='乘法分配律'; mid=rd(a*base,6);
+    stem='用简便方法计算：<span class="hl">'+a+' × '+b+'</span>';
+    steps=[K('把 '+b+' 拆成什么最方便？',[base+(diff<0?' − ':' + ')+Math.abs(diff),base+' × '+Math.abs(diff),b+' + 1','不用拆'],base+(diff<0?' − ':' + ')+Math.abs(diff),'运算律误用','拆成整十整百再加减'),
+      N(a+' × '+base+' = ?',mid,'计算失误',''),N('结果 = ?',ans,'运算律误用','注意是'+(diff<0?'减':'加')+' '+rd(Math.abs(diff)*a,6))];
+    sol=[b+' = '+base+(diff<0?'−':'+')+Math.abs(diff),'分配律：'+a+'×'+base+(diff<0?'−':'+')+a+'×'+Math.abs(diff),'= '+mid+(diff<0?'−':'+')+rd(Math.abs(diff)*a,6)+' = '+ans];
+  }
+  return {stem,steps,solution:sol,fig:t===1?Fig.segDiagram({rows:[{label:'凑整',parts:1,value:String(mid)},{label:'再乘',parts:1,value:String(ans)}],total:law}):null};
+},
+/* ---------------- 小数除法 ---------------- */
+g_decdiv(t){
+  let a,b,ans,steps,sol,A,B,k;
+  if(t===1){
+    b=R.i(2,9); ans=R.i(11,49)/10; a=rd(ans*b,6);
+    steps=[N(dec(a)+' ÷ '+b+' = ?',ans,'计算失误','按整数除法算，商的小数点与被除数的小数点对齐'),
+      K('商的小数点应该点在哪里？',['与被除数的小数点对齐','与被除数末位对齐','随便点','点在最后'],'与被除数的小数点对齐','小数点位置','除数是整数时，商的小数点与被除数对齐')];
+    sol=[dec(a)+'÷'+b+'：先算 '+Math.round(a*10)+'÷'+b+'='+Math.round(ans*10),'商的小数点与被除数对齐 → '+ans];
+    return {stem:'计算 <span class="hl">'+dec(a)+' ÷ '+b+'</span>',steps,solution:sol,fig:null};
+  }
+  const db=t===2?1:2;
+  b=R.i(2,db===1?9:19)/Math.pow(10,db);
+  ans=t===3?R.p([R.i(10,40),R.i(101,120)/10,R.i(20,60)]):R.i(3,29);
+  a=rd(ans*b,6); k=Math.pow(10,db);
+  A=Math.round(a*k); B=Math.round(b*k);
+  steps=[
+    N('除数 '+dec(b)+' 扩大 '+k+' 倍变成整数，是多少？',B,'法则记错','除数有几位小数就乘 10 的几次方'),
+    N('被除数 '+dec(a)+' 也要扩大 '+k+' 倍，是多少？',A,'小数点位置','位数不够时用 0 补足'),
+    N('商 = ?',ans,'计算失误',A+' ÷ '+B)
+  ];
+  if(t===3) steps.push(N('验算：商 × 原除数 = ?',rd(ans*b,6),'计算失误','商×除数应等于被除数'));
+  sol=['除数扩大：'+dec(b)+'×'+k+'='+B,'被除数同倍扩大：'+dec(a)+'×'+k+'='+A,'整数除法：'+A+'÷'+B+'='+ans,'验算：'+ans+'×'+dec(b)+'='+dec(a)];
+  return {stem:'计算 <span class="hl">'+dec(a)+' ÷ '+dec(b)+'</span>，把转化过程写完整。',
+    fig:Fig.divModel({total:dec(a),per:dec(b),hideCount:true}),figAfter:Fig.divModel({total:dec(a),per:dec(b)}),steps,solution:sol};
+},
+g_approx(t){
+  if(t===1){
+    const v=R.i(100,999)/100, r1=rd(Math.round(v*10)/10,1);
+    return {stem:'把 <span class="hl">'+v+'</span> 保留一位小数。',fig:Fig.numberLine({from:Math.floor(v),to:Math.floor(v)+1,step:.1,major:1,marks:[{v:v,t:String(v)}]}),
+      steps:[N('百分位上的数字是几？',Math.round(v*100)%10,'法则记错','小数点后第二位'),
+        K('应该',['四舍（舍去）','五入（进 1）','都舍去','都进 1'],(Math.round(v*100)%10)>=5?'五入（进 1）':'四舍（舍去）','法则记错','满 5 进 1'),
+        N('保留一位小数约是',r1,'法则记错','注意用 ≈')],
+      solution:['百分位是 '+(Math.round(v*100)%10),(Math.round(v*100)%10)>=5?'满 5 向前一位进 1':'不满 5 直接舍去',v+' ≈ '+r1]};
+  }
+  const per=R.p([2.5,1.8,.6,4.5]), n=R.i(7,19), total=rd(per*n,4);
+  const up=Math.ceil(rd(total/per,6)), mode=t===2?'进一':'去尾';
+  const need=t===2?Math.ceil(rd(total/per,6)):Math.floor(rd(total/per,6));
+  const ctx=t===2?['每个油桶最多装 '+per+' kg，要把 '+total+' kg 油全部装完','个油桶']:['每个礼盒需要 '+per+' m 丝带，现有 '+total+' m 丝带','个礼盒'];
+  const q=rd(total/per,6);
+  return {stem:ctx[0]+'，至少需要/最多能做多少'+ctx[1]+'？',
+    steps:[N('先算 '+total+' ÷ '+per+' = ?',q,'计算失误',''),
+      K('这种情况应该用',['进一法（一律进 1）','去尾法（直接舍去）','四舍五入','随便取整'],t===2?'进一法（一律进 1）':'去尾法（直接舍去）','审题漏条件',t===2?'剩下的油也要装，所以要多加一个桶':'剩下的丝带不够做一个礼盒'),
+      N('答案是',need,'审题漏条件','结合生活实际取整',' '+ctx[1])],
+    solution:[total+'÷'+per+'='+dec(q),t===2?'还有剩余，必须再准备一个 → 进一法':'剩余不够做一件 → 去尾法','答：'+need+' '+ctx[1]]};
+},
+/* ---------------- 图形的运动 ---------------- */
+g_motion(t){
+  const n=12, sh=[[2,2],[5,2],[5,4],[2,4]];
+  if(t===1){
+    const dx=R.i(2,5),dy=R.i(1,4);
+    const p=R.p(sh), out=[p[0]+dx,p[1]+dy];
+    return {stem:'把长方形先向右平移 '+dx+' 格，再向上平移 '+dy+' 格。点 A('+p[0]+', '+p[1]+') 平移后的位置是？',
+      fig:Fig.motion({mode:'translate',dx,dy,n,shape:sh,hideOut:true}),
+      figAfter:Fig.motion({mode:'translate',dx,dy,n,shape:sh}),
+      steps:[N('平移后 A′ 的横坐标（列）',out[0],'空间想象','向右平移列数增加'),N('平移后 A′ 的纵坐标（行）',out[1],'空间想象','向上平移行数增加'),
+        K('平移后图形的形状和大小',['不变','变大','变小','可能改变'],'不变','概念·计数单位','平移只改变位置')],
+      solution:['向右 '+dx+' 格：'+p[0]+'+'+dx+'='+out[0],'向上 '+dy+' 格：'+p[1]+'+'+dy+'='+out[1],'A′('+out[0]+', '+out[1]+')，形状大小不变']};
+  }
+  if(t===2){
+    const ax=7, p=R.p(sh), out=[2*ax-p[0],p[1]];
+    return {stem:'以直线 x = '+ax+' 为对称轴，画出长方形的轴对称图形。点 ('+p[0]+', '+p[1]+') 的对应点坐标是？',
+      fig:Fig.motion({mode:'reflect',axis:ax,n,shape:sh,hideOut:true}),
+      figAfter:Fig.motion({mode:'reflect',axis:ax,n,shape:sh}),
+      steps:[N('这个点到对称轴的距离是几格？',ax-p[0],'空间想象','用对称轴的列数减去点的列数'),
+        N('对应点的横坐标',out[0],'空间想象','在对称轴另一侧同样格数处'),N('对应点的纵坐标',out[1],'空间想象','轴对称时上下位置不变')],
+      solution:['到对称轴距离 = '+ax+'−'+p[0]+' = '+(ax-p[0])+' 格','对应点横坐标 = '+ax+'+'+(ax-p[0])+' = '+out[0],'纵坐标不变 = '+out[1]]};
+  }
+  const cx=6,cy=6,dir=R.p(['cw','ccw']),p=[3,6];
+  const v=[p[0]-cx,p[1]-cy];
+  const out=dir==='cw'?[cx+v[1],cy-v[0]]:[cx-v[1],cy+v[0]];
+  return {stem:'把图形绕点 O(6, 6) '+(dir==='cw'?'顺':'逆')+'时针旋转 90°。原来在 O 左边 3 格的点 ('+p[0]+', '+p[1]+')，旋转后到了哪里？',
+    fig:Fig.motion({mode:'rotate',cx,cy,angle:90,dir,n,shape:[[3,6],[6,6],[6,8],[4,8]],hideOut:true}),
+    figAfter:Fig.motion({mode:'rotate',cx,cy,angle:90,dir,n,shape:[[3,6],[6,6],[6,8],[4,8]]}),
+    steps:[K('旋转方向是',['顺时针','逆时针'],dir==='cw'?'顺时针':'逆时针','空间想象','与时针转动方向一致的是顺时针'),
+      N('旋转后该点的横坐标',out[0],'空间想象','先想这条边转到了哪个方向'),N('旋转后该点的纵坐标',out[1],'空间想象','到 O 的距离仍是 3 格'),
+      K('旋转前后，对应点到 O 的距离',['相等','变大','变小','不一定'],'相等','概念·计数单位','旋转不改变形状大小')],
+    solution:['原边方向：O 向左 3 格',(dir==='cw'?'顺时针':'逆时针')+'转 90° 后变成 O 向'+(dir==='cw'?'上':'下')+' 3 格','新坐标 ('+out[0]+', '+out[1]+')']};
+},
+g_rotate(t){
+  const cx=6,cy=6,ang=t===3?180:90,dir=R.p(['cw','ccw']);
+  const sh=[[6,6],[9,6],[9,8],[6,8]];
+  const rot=p=>{const x=p[0]-cx,y=p[1]-cy;if(ang===180)return [cx-x,cy-y];return dir==='cw'?[cx+y,cy-x]:[cx-y,cy+x];};
+  const p=sh[1],out=rot(p);
+  return {stem:'把长方形绕点 O(6, 6) '+(ang===180?'旋转 180°':(dir==='cw'?'顺':'逆')+'时针旋转 90°')+'。顶点 ('+p[0]+', '+p[1]+') 的对应点坐标是？',
+    fig:Fig.motion({mode:'rotate',cx,cy,angle:ang,dir,n:12,shape:sh,hideOut:true}),
+    figAfter:Fig.motion({mode:'rotate',cx,cy,angle:ang,dir,n:12,shape:sh}),
+    steps:[N('该点到 O 的水平距离是几格？',p[0]-cx,'空间想象','先看这条边原来朝哪个方向'),
+      N('对应点的横坐标',out[0],'空间想象','旋转后这条边指向新的方向'),N('对应点的纵坐标',out[1],'空间想象','长度保持 3 格不变')],
+    solution:['原边：O 向右 3 格',ang===180?'旋转 180° → O 向左 3 格':(dir==='cw'?'顺时针':'逆时针')+' 90° → 新的方向','对应点 ('+out[0]+', '+out[1]+')']};
+},
+/* ---------------- 字母 / 方程 ---------------- */
+g_letter(t){
+  if(t===1){
+    const a=R.i(3,9),k=R.i(3,8);
+    return {stem:'每本笔记本 '+a+' 元，买 '+k+' 本需要多少元？如果用字母 n 表示本数，总价怎样表示？',
+      fig:Fig.segDiagram({rows:[{label:'1 本',parts:1,value:a+' 元'},{label:'n 本',parts:3,value:a+'n',seg:a+'n'}],total:'总价 = 单价 × 数量'}),
+      steps:[K('总价用式子表示为',[''+a+'n','n'+a,a+'+n','n/'+a],a+'n','格式书写','数字写在字母前面，乘号省略'),
+        N('当 n = '+k+' 时，总价是多少元？',a*k,'计算失误','把 n 换成 '+k+' 再算')],
+      solution:['总价 = '+a+' × n = '+a+'n（元）','n='+k+' 时，'+a+'×'+k+'='+a*k+' 元']};
+  }
+  if(t===2){
+    const a=R.i(3,9);
+    return {stem:'当 a = '+a+' 时，比较 a² 与 2a 的大小，并求值。',
+      steps:[N('a² = a × a = ?',a*a,'概念·计数单位','a² 表示两个 a 相乘'),N('2a = a + a = ?',2*a,'概念·计数单位','2a 表示两个 a 相加'),
+        K('此时 a² 与 2a 的关系是',a*a>2*a?['a² > 2a','a² < 2a','a² = 2a','无法确定']:['a² = 2a','a² > 2a','a² < 2a','无法确定'],a*a>2*a?'a² > 2a':'a² = 2a','概念·计数单位','代入求值后比较')],
+      solution:['a²='+a+'×'+a+'='+a*a,'2a=2×'+a+'='+2*a,a*a>2*a?'所以 a² > 2a':'此时恰好相等（a=2）']};
+  }
+  const v=R.i(40,70),h=R.i(2,5);
+  return {stem:'一辆汽车每小时行 v km，行了 '+h+' 小时后离终点还有 30 km。用式子表示全程，并求 v = '+v+' 时的全程。',
+    fig:Fig.segDiagram({rows:[{label:'已行',parts:3,value:h+'v',seg:h+'v'},{label:'剩下',parts:1,value:'30'}],total:'全程 = '+h+'v + 30'}),
+    steps:[K('全程的式子是',[h+'v + 30',h+'v − 30','v + '+h+' + 30',h+'(v+30)'],h+'v + 30','审题漏条件','已行的路程 + 剩下的路程'),
+      N('v = '+v+' 时，已行多少 km？',v*h,'计算失误','路程 = 速度 × 时间'),N('全程是多少 km？',v*h+30,'审题漏条件','别漏掉剩下的 30 km',' km')],
+    solution:['已行 = '+h+'v','全程 = '+h+'v+30','代入 v='+v+'：'+h+'×'+v+'+30 = '+(v*h+30)+' km']};
+},
+g_eq(t){
+  let stem,steps,sol,eq,x;
+  if(t===1){
+    x=R.i(3,19);
+    if(R.p([0,1])){const a=R.i(3,15);eq='x + '+a+' = '+(x+a);
+      steps=[K('第一步：两边同时',['减去 '+a,'加上 '+a,'乘 '+a,'除以 '+a],'减去 '+a,'法则记错','把左边的常数消掉'),N('x = ?',x,'计算失误','')];
+      sol=['两边同时 −'+a,'x = '+(x+a)+'−'+a+' = '+x,'检验：'+x+'+'+a+'='+(x+a)+' ✔'];
+    } else {const a=R.i(2,9);eq=a+'x = '+(a*x);
+      steps=[K('第一步：两边同时',['除以 '+a,'减去 '+a,'乘 '+a,'加上 '+a],'除以 '+a,'法则记错','系数化为 1'),N('x = ?',x,'计算失误','')];
+      sol=['两边同时 ÷'+a,'x = '+a*x+'÷'+a+' = '+x,'检验：'+a+'×'+x+'='+a*x+' ✔'];
+    }
+    stem='解方程：<span class="hl">'+eq+'</span>';
+    return {stem,steps,solution:sol,fig:Fig.balance({left:eq.split('=')[0].trim(),right:eq.split('=')[1].trim()})};
+  }
+  if(t===2){
+    x=R.i(3,15); const a=R.i(2,7), b=R.i(3,20), plus=R.p([true,false]);
+    const c=plus?a*x+b:a*x-b; eq=a+'x '+(plus?'+':'−')+' '+b+' = '+c;
+    steps=[K('第一步：两边同时 '+(plus?'减':'加')+' '+b+'，得到',[a+'x = '+(plus?c-b:c+b),a+'x = '+c,'x = '+x,a+'x = '+(plus?c+b:c-b)],a+'x = '+(plus?c-b:c+b),'运算顺序','先消常数项，再除系数'),
+      N('x = ?',x,'计算失误','两边同时除以 '+a),N('检验：把 x 代回，左边 = ?',c,'格式书写','左边应等于右边 '+c)];
+    sol=['两边同时'+(plus?'−':'+')+b+'：'+a+'x = '+(plus?c-b:c+b),'两边同时 ÷'+a+'：x = '+x,'检验：'+a+'×'+x+(plus?'+':'−')+b+' = '+c+' ✔'];
+  } else {
+    x=R.i(3,12); const a=R.i(2,6), b=R.i(2,9), kind=R.p(['paren','combine']);
+    if(kind==='paren'){ eq=a+'(x + '+b+') = '+a*(x+b);
+      steps=[K('可以先把两边同时除以 '+a+'，得到',['x + '+b+' = '+(x+b),'x = '+x,'x + '+b+' = '+a*(x+b),'x − '+b+' = '+(x+b)],'x + '+b+' = '+(x+b),'运算顺序','把括号看成一个整体'),
+        N('x = ?',x,'计算失误',''),N('检验：左边 = ?',a*(x+b),'格式书写','')];
+      sol=['两边 ÷'+a+'：x+'+b+' = '+(x+b),'两边 −'+b+'：x = '+x,'检验：'+a+'×('+x+'+'+b+') = '+a*(x+b)+' ✔'];
+    } else { const b2=R.i(2,6); eq=a+'x + '+b2+'x = '+((a+b2)*x);
+      steps=[N('先合并：'+a+'x + '+b2+'x = 几 x？',a+b2,'概念·计数单位','系数相加，字母不变'),N('x = ?',x,'计算失误',''),N('检验：左边 = ?',(a+b2)*x,'格式书写','')];
+      sol=['合并同类项：('+a+'+'+b2+')x = '+(a+b2)+'x','x = '+(a+b2)*x+'÷'+(a+b2)+' = '+x,'检验 ✔'];
+    }
+  }
+  return {stem:'解方程：<span class="hl">'+eq+'</span>',steps,solution:sol,fig:Fig.balance({left:eq.split('=')[0].trim(),right:eq.split('=')[1].trim(),caption:'等式两边同步变化，天平始终平衡'})};
+},
+g_eqapp(t){
+  if(t===1){
+    const x=R.i(12,60),k=R.i(2,4),S=x*(k+1);
+    return {stem:'一套衣服共 '+S+' 元，上衣的价钱是裤子的 '+k+' 倍。裤子多少元？上衣多少元？',
+      fig:Fig.segDiagram({rows:[{label:'裤子',parts:1,value:'x'},{label:'上衣',parts:k,value:k+'x',seg:'x'}],total:'共 '+S+' 元'}),
+      steps:[K('设谁为 x 更合适？',['裤子的价钱','上衣的价钱','总价','倍数'],'裤子的价钱','审题漏条件','设“1 倍量”为 x'),
+        K('等量关系式是',['x + '+k+'x = '+S,k+'x − x = '+S,'x × '+k+' = '+S,'x + '+S+' = '+k+'x'],'x + '+k+'x = '+S,'审题漏条件','上衣 + 裤子 = 总价'),
+        N('裤子 x = ?',x,'计算失误',(k+1)+'x = '+S),N('上衣 = ?',k*x,'审题漏条件','别漏求上衣',' 元')],
+      solution:['设裤子 x 元，上衣 '+k+'x 元','x+'+k+'x='+S+' → '+(k+1)+'x='+S,'x = '+x+'，上衣 = '+k+'×'+x+' = '+k*x,'检验：'+x+'+'+k*x+' = '+S+' ✔']};
+  }
+  if(t===2){
+    const x=R.i(8,30),k=R.i(2,4),d=R.i(5,20),S=k*x-x+d*0;
+    const diff=(k-1)*x;
+    return {stem:'果园里桃树的棵数是梨树的 '+k+' 倍，桃树比梨树多 '+diff+' 棵。梨树有多少棵？桃树有多少棵？',
+      fig:Fig.segDiagram({rows:[{label:'梨树',parts:1,value:'x'},{label:'桃树',parts:k,value:k+'x',seg:'x'}],total:'桃树 − 梨树 = '+diff+' 棵'}),
+      steps:[K('等量关系式是',[k+'x − x = '+diff,k+'x + x = '+diff,'x − '+k+'x = '+diff,k+'x = '+diff],k+'x − x = '+diff,'审题漏条件','“比…多”用减法'),
+        N('梨树 x = ?',x,'计算失误',(k-1)+'x = '+diff),N('桃树 = ?',k*x,'审题漏条件','',' 棵')],
+      solution:['设梨树 x 棵，桃树 '+k+'x 棵',k+'x−x='+diff+' → '+(k-1)+'x='+diff,'x = '+x+'，桃树 '+k*x+' 棵']};
+  }
+  const v1=R.i(45,70),v2=R.i(35,60),h=R.i(2,4),S=(v1+v2)*h;
+  return {stem:'甲乙两地相距 '+S+' km，两车同时从两地相对开出，甲车每小时 '+v1+' km，经过 '+h+' 小时相遇。乙车每小时行多少千米？',
+    fig:Fig.segDiagram({rows:[{label:'甲车',parts:3,value:v1*h+' km',seg:v1+'×'+h},{label:'乙车',parts:2,value:h+'x',seg:'x×'+h}],total:'全程 '+S+' km'}),
+    steps:[K('等量关系式是',['(甲速 + 乙速) × 相遇时间 = 全程','甲速 × 乙速 = 全程','甲速 − 乙速 = 全程','全程 ÷ 甲速 = 乙速'],'(甲速 + 乙速) × 相遇时间 = 全程','审题漏条件','相遇问题：路程和 = 全程'),
+      N('两车 '+h+' 小时共行多少 km？',S,'计算失误','就是全程'),N('乙车速度 x = ?',v2,'计算失误','('+v1+'+x)×'+h+' = '+S,' km/时')],
+    solution:['设乙车每小时 x km','('+v1+'+x)×'+h+' = '+S,v1+'+x = '+S+'÷'+h+' = '+(v1+v2),'x = '+v2+' km/时']};
+},
+/* ---------------- 多边形面积 ---------------- */
+g_areapar(t){
+  if(t===1){
+    const b=R.i(4,14),h=R.i(3,12);
+    return {stem:'求下面平行四边形的面积（单位：cm）。',fig:Fig.parallelogram({b,h,slant:R.i(1,3)}),
+      steps:[K('计算面积应该用',['底 × 高','底 × 斜边','(底+高)×2','底 × 高 ÷ 2'],'底 × 高','公式用错','高必须垂直于底'),
+        N('面积 = ?',b*h,'公式用错','',' cm²')],
+      solution:['S = a × h','= '+b+' × '+h,'= '+b*h+' cm²']};
+  }
+  if(t===2){
+    const b=R.i(4,12),h=R.i(3,11),S=b*h, ask=R.p(['h','b']);
+    return {stem:'一个平行四边形的面积是 '+S+' cm²，'+(ask==='h'?'底是 '+b+' cm，求高。':'高是 '+h+' cm，求底。'),
+      fig:Fig.parallelogram({b,h,slant:2,area:true}),
+      steps:[K('求'+(ask==='h'?'高':'底')+'的方法',['面积 ÷ '+(ask==='h'?'底':'高'),'面积 × '+(ask==='h'?'底':'高'),'面积 ÷ 2','面积 × 2'],'面积 ÷ '+(ask==='h'?'底':'高'),'公式用错','由 S=ah 反推'),
+        N((ask==='h'?'高':'底')+' = ?',ask==='h'?h:b,'计算失误','',' cm')],
+      solution:['S = a×h → '+(ask==='h'?'h = S÷a':'a = S÷h'),'= '+S+' ÷ '+(ask==='h'?b:h),'= '+(ask==='h'?h:b)+' cm']};
+  }
+  const b=R.i(2,6),hdm=R.i(3,9),h=rd(hdm/10,2),S=rd(b*h,4);
+  return {stem:'一块平行四边形菜地，底 '+b+' m，高 '+hdm+' dm。这块地的面积是多少平方米？如果每平方米收菜 4 kg，一共收菜多少千克？',
+    fig:Fig.parallelogram({b,h:h*3,slant:1,unit:'m'}),
+    steps:[N('先把高换算成米：'+hdm+' dm = ? m',h,'单位与进率','1 m = 10 dm，小单位化大单位除以 10'),
+      N('面积 = ? m²',S,'单位与进率','单位统一后再乘'),N('一共收菜多少 kg？',rd(S*4,4),'审题漏条件','每平方米 4 kg',' kg')],
+    solution:[hdm+' dm = '+h+' m','S = '+b+'×'+h+' = '+S+' m²','收菜 '+S+'×4 = '+rd(S*4,4)+' kg']};
+},
+g_areatri(t){
+  if(t===1){
+    const b=R.i(4,16),h=R.i(3,12),ap=R.i(1,Math.max(1,b-1));
+    return {stem:'求下面三角形的面积（单位：cm）。',fig:Fig.triangle({b,h,apex:ap}),
+      steps:[N('底 × 高 = ?',b*h,'公式用错','先算出等底等高平行四边形的面积'),
+        N('三角形面积 = ?',b*h/2,'公式用错','别忘了 ÷2',' cm²')],
+      solution:['S = a×h÷2','= '+b+'×'+h+'÷2','= '+b*h/2+' cm²']};
+  }
+  if(t===2){
+    const b=R.i(4,14),h=R.i(3,10),S=b*h/2,ask=R.p(['h','b']);
+    return {stem:'一个三角形的面积是 '+S+' cm²，'+(ask==='h'?'底 '+b+' cm，求这条底上的高。':'高 '+h+' cm，求对应的底。'),
+      fig:Fig.triangle({b,h,apex:Math.round(b/3)}),
+      steps:[K('反求'+(ask==='h'?'高':'底')+'要先',['面积 × 2 再除以'+(ask==='h'?'底':'高'),'面积直接除以'+(ask==='h'?'底':'高'),'面积 ÷ 2','面积 × '+(ask==='h'?'底':'高')],'面积 × 2 再除以'+(ask==='h'?'底':'高'),'公式用错','h = 2S ÷ a'),
+        N('2S = ?',2*S,'公式用错',''),N((ask==='h'?'高':'底')+' = ?',ask==='h'?h:b,'计算失误','',' cm')],
+      solution:['S = ah÷2 → '+(ask==='h'?'h = 2S÷a':'a = 2S÷h'),'2S = '+2*S,'÷'+(ask==='h'?b:h)+' = '+(ask==='h'?h:b)+' cm']};
+  }
+  const b=R.i(6,14),h=R.i(4,10),S=b*h/2, ratio=R.p([2,3]);
+  return {stem:'一个三角形与一个平行四边形等底等高。三角形面积是 '+S+' cm²。平行四边形的面积是多少？如果平行四边形的底是 '+b+' cm，它的高是多少？',
+    fig:Fig.triangle({b,h,apex:Math.round(b/3)}),figAfter:Fig.triangle({b,h,apex:Math.round(b/3),double:true}),
+    steps:[K('等底等高时，平行四边形面积是三角形的',['2 倍','一半','相等','4 倍'],'2 倍','概念·计数单位','两个完全一样的三角形拼成平行四边形'),
+      N('平行四边形面积 = ?',2*S,'公式用错','',' cm²'),N('它的高 = ?',h,'计算失误','用 S÷底',' cm')],
+      solution:['等底等高：S▱ = 2 × S△','S▱ = 2×'+S+' = '+2*S+' cm²','h = '+2*S+'÷'+b+' = '+h+' cm']};
+},
+g_areatrap(t){
+  const a=R.i(3,9),b=a+R.i(2,8),h=R.i(3,10);
+  if(t===1) return {stem:'求下面梯形的面积（单位：cm）。',fig:Fig.trapezoid({a,b,h}),
+    steps:[N('上底 + 下底 = ?',a+b,'公式用错',''),N('(上底+下底) × 高 = ?',(a+b)*h,'公式用错',''),N('梯形面积 = ?',(a+b)*h/2,'公式用错','别忘了 ÷2',' cm²')],
+    solution:['S = (a+b)×h÷2','= ('+a+'+'+b+')×'+h+'÷2','= '+(a+b)*h/2+' cm²']};
+  if(t===2){ const S=(a+b)*h/2;
+    return {stem:'一个梯形的面积是 '+S+' cm²，上底 '+a+' cm，下底 '+b+' cm，求高。',fig:Fig.trapezoid({a,b,h,area:true}),
+      steps:[N('上底 + 下底 = ?',a+b,'公式用错',''),N('2S = ?',2*S,'公式用错','h = 2S ÷ (a+b)'),N('高 = ?',h,'计算失误','',' cm')],
+      solution:['h = 2S÷(a+b)','= '+2*S+' ÷ '+a+b,'= '+h+' cm']};
+  }
+  const top=R.i(3,6),bot=top+R.i(4,8),layers=bot-top+1;
+  const total=(top+bot)*layers/2;
+  return {stem:'一堆钢管堆成梯形：最上层 '+top+' 根，最下层 '+bot+' 根，每相邻两层相差 1 根。这堆钢管一共有多少根？',
+    fig:Fig.trapezoid({a:top,b:bot,h:layers,unit:'层'}),
+    steps:[N('一共有多少层？',layers,'审题漏条件','层数 = 下层根数 − 上层根数 + 1'),
+      K('可以用哪个模型计算？',['梯形面积模型 (上底+下底)×层数÷2','长方形面积模型','三角形面积模型','周长模型'],'梯形面积模型 (上底+下底)×层数÷2','审题漏条件','每层根数依次递增，正好是梯形'),
+      N('一共多少根？',total,'计算失误','',' 根')],
+    solution:['层数 = '+bot+'−'+top+'+1 = '+layers,'总根数 = ('+top+'+'+bot+')×'+layers+'÷2','= '+total+' 根']};
+},
+g_areacomp(t){
+  if(t===1){
+    const w=R.i(6,12),h=R.i(4,8),th=R.i(2,5);
+    return {stem:'下面是房子侧面墙的形状（单位：m），求它的面积。',fig:Fig.composite({kind:'house',w,h,th}),
+      steps:[N('长方形部分面积 = ?',w*h,'公式用错','长 × 宽'),N('三角形部分面积 = ?',w*th/2,'公式用错','底 × 高 ÷ 2'),N('总面积 = ?',w*h+w*th/2,'公式用错','两部分相加',' m²')],
+      solution:['分割成长方形和三角形','长方形：'+w+'×'+h+' = '+w*h,'三角形：'+w+'×'+th+'÷2 = '+w*th/2,'合计 '+rd(w*h+w*th/2,4)+' m²']};
+  }
+  if(t===2){
+    const w=R.i(8,14),h=R.i(6,10),cw=R.i(2,4),ch=R.i(2,4);
+    return {stem:'从大长方形的右上角剪去一个小长方形（单位：m），求剩下部分的面积。',fig:Fig.composite({kind:'L',w,h,cw,ch}),
+      steps:[N('大长方形面积 = ?',w*h,'公式用错',''),N('剪去的小长方形面积 = ?',cw*ch,'审题漏条件','看清缺口尺寸'),N('剩下面积 = ?',w*h-cw*ch,'公式用错','大 − 小',' m²')],
+      solution:['添补法：先补成完整长方形','大：'+w+'×'+h+' = '+w*h,'小：'+cw+'×'+ch+' = '+cw*ch,'剩下 '+w*h+'−'+cw*ch+' = '+(w*h-cw*ch)+' m²']};
+  }
+  const a=R.i(8,14),b=R.i(4,7),h=R.i(4,8),tw=R.i(2,4),th=R.i(2,3);
+  const S=rd((b+h)*a/2 - tw*th,4);
+  return {stem:'一块梯形广告牌（上底 '+h+' m、下底 '+b+' m、高 '+a+' m），中间挖去一个长 '+tw+' m、宽 '+th+' m 的长方形窗口。求需要油漆的面积。',
+    fig:Fig.composite({kind:'trap',a,b,h}),
+    steps:[N('梯形面积 = ?',(b+h)*a/2,'公式用错','(上底+下底)×高÷2'),N('窗口面积 = ?',tw*th,'审题漏条件',''),N('油漆面积 = ?',S,'公式用错','梯形 − 窗口',' m²')],
+    solution:['梯形 S = ('+h+'+'+b+')×'+a+'÷2 = '+(b+h)*a/2,'窗口 S = '+tw+'×'+th+' = '+tw*th,'油漆面积 = '+S+' m²']};
+},
+g_areaunit(t){
+  const cases=[['公顷','平方米',10000],['平方千米','公顷',100],['平方米','公顷',1/10000],['平方千米','平方米',1000000],['公顷','平方千米',.01]];
+  const c=t===1?cases[R.i(0,1)]:cases[R.i(0,4)];
+  const v=t===3?R.i(2,9)/2:R.i(2,20);
+  const ans=rd(v*c[2],6);
+  const steps=[N('1 '+c[0]+' = 多少 '+c[1]+'？',c[2],'单位与进率','记住进率链条'),
+    K('换算方向是',['乘进率','除以进率','加进率','减进率'],c[2]>=1?'乘进率':'除以进率','单位与进率','大单位化小单位用乘'),
+    N(v+' '+c[0]+' = ? '+c[1],ans,'单位与进率','')];
+  const sol=['1 '+c[0]+' = '+c[2]+' '+c[1],v+' '+(c[2]>=1?'×':'÷')+' '+(c[2]>=1?c[2]:1/c[2])+' = '+ans+' '+c[1]];
+  if(t===3){ const yield_=R.i(6,9); steps.push(N('如果每公顷收小麦 '+yield_+' 吨，'+v+' 公顷共收多少吨？',rd(v*yield_,4),'审题漏条件','',' 吨')); sol.push('产量 = '+v+'×'+yield_+' = '+rd(v*yield_,4)+' 吨'); }
+  return {stem:'面积单位换算'+(t===3?'与解决问题':'')+'：把 <span class="hl">'+v+' '+c[0]+'</span> 换算成 '+c[1]+'。',fig:Fig.unitScale({hi:c[0]==='公顷'?3:c[0]==='平方千米'?4:2,hideRates:true}),figAfter:Fig.unitScale({hi:c[0]==='公顷'?3:c[0]==='平方千米'?4:2}),steps,solution:sol};
+},
+/* ---------------- 可能性 / 植树 / 找次品 ---------------- */
+g_prob(t){
+  const r=R.i(3,6),y=R.i(1,2),g=R.i(1,2);
+  const tot=r+y+g;
+  const steps=[N('一共有多少个球？',tot,'计算失误',''),
+    K('摸到哪种球的可能性最大？',['红球','黄球','绿球','一样大'],'红球','概念·计数单位','数量越多可能性越大'),
+    K('“摸到红球”是',['一定发生','可能发生','不可能发生','无法判断'],'可能发生','概念·计数单位','还有其他颜色，所以只是可能')];
+  if(t>=2) steps.push(N('要使摸到红球和绿球的可能性相等，绿球应该有多少个？',r,'概念·计数单位','数量相等可能性相等'));
+  if(t===3) steps.push(K('任意摸一个，摸到的球的颜色有几种可能？',['3 种','2 种','1 种',tot+' 种'],'3 种','概念·计数单位','按颜色种类数，不是按个数'));
+  return {stem:'袋子里有 '+r+' 个红球、'+y+' 个黄球、'+g+' 个绿球，除颜色外完全相同，任意摸一个。',
+    fig:Fig.spinner({sectors:[{n:r,c:'#ff4d5e',t:'红'+r},{n:y,c:'#ffb020',t:'黄'+y},{n:g,c:'#12b981',t:'绿'+g}]}),
+    steps,solution:['总数 '+tot+' 个','红球最多 → 摸到红球可能性最大','可能性大小由数量多少决定，不是“一定”']};
+},
+g_trees(t){
+  if(t===1){
+    const gap=R.i(3,8),n=R.i(5,12),L=gap*(n-1);
+    return {stem:'一条 '+L+' m 长的小路一边植树，每隔 '+gap+' m 栽一棵，两端都栽。一共要栽多少棵？',
+      fig:Fig.trees({n:Math.min(n,7),mode:'both',noRule:true}),figAfter:Fig.trees({n:Math.min(n,7),mode:'both'}),
+      steps:[N('间隔数 = ?',n-1,'审题漏条件','总长 ÷ 间隔长'),K('两端都栽时，棵数 =',['间隔数 + 1','间隔数','间隔数 − 1','间隔数 × 2'],'间隔数 + 1','法则记错','两端各多一棵中的一棵'),N('棵数 = ?',n,'计算失误','',' 棵')],
+      solution:['间隔数 = '+L+'÷'+gap+' = '+(n-1),'两端都栽：棵数 = 间隔数+1','= '+n+' 棵']};
+  }
+  if(t===2){
+    const floors=R.i(4,9),sec=R.i(10,25),start=1;
+    const total=(floors-start)*sec;
+    return {stem:'小明从 1 楼走到 '+floors+' 楼，每上一层楼要用 '+sec+' 秒。照这样计算，一共需要多少秒？',
+      fig:Fig.trees({n:Math.min(floors,6),mode:'none',gapLabel:'一层'}),
+      steps:[N('从 1 楼到 '+floors+' 楼，实际上几层楼梯？',floors-1,'审题漏条件','楼层数 − 1'),N('一共需要多少秒？',total,'计算失误','',' 秒'),
+        K('这属于哪种植树模型？',['两端都不栽（棵数=间隔数−1）类型','两端都栽','只栽一端','封闭图形'],'两端都不栽（棵数=间隔数−1）类型','审题漏条件','楼梯的“段数”比楼层数少 1')],
+      solution:['楼梯段数 = '+floors+'−1 = '+(floors-1),'时间 = '+(floors-1)+'×'+sec+' = '+total+' 秒']};
+  }
+  const gap=R.i(2,5),n=R.i(8,16),L=gap*n;
+  return {stem:'一个圆形花坛周长 '+L+' m，沿一圈每隔 '+gap+' m 摆一盆花。一共要摆多少盆？如果改成在一条 '+L+' m 长的直路一边摆（两端都摆），又要多少盆？',
+    fig:Fig.trees({n:Math.min(n,8),mode:'one'}),
+    steps:[N('圆形（封闭）一圈要摆多少盆？',n,'法则记错','封闭图形：盆数 = 间隔数'),N('直路两端都摆要多少盆？',n+1,'法则记错','比封闭多 1'),K('封闭图形相当于',['只栽一端','两端都栽','两端都不栽','无法确定'],'只栽一端','法则记错','首尾重合')],
+    solution:['间隔数 = '+L+'÷'+gap+' = '+n,'封闭：'+n+' 盆','两端都摆：'+(n+1)+' 盆']};
+},
+g_findfake(t){
+  const n=t===1?R.i(4,9):t===2?R.i(10,27):R.i(28,81);
+  const times=n<=3?1:n<=9?2:n<=27?3:4;
+  const third=Math.ceil(n/3);
+  return {stem:'有 '+n+' 个零件，其中 1 个是次品（轻一些）。用天平称，至少称几次能<b>保证</b>找出次品？',
+    fig:Fig.balance({left:'? 个',right:'? 个',tilt:-6,caption:'天平一次称量，可以比较出几种情况？'}),
+    figAfter:Fig.balance({left:third+' 个',right:third+' 个',tilt:-6,caption:'尽量平均分成 3 份，一次把范围缩到约 1/3'}),
+    steps:[K('最优的分法是',['尽量平均分成 3 份','平均分成 2 份','一个一个称','分成 4 份'],'尽量平均分成 3 份','审题漏条件','天平一次能比较出 3 种情况'),
+      N('第一次称，每边最多放几个？',third,'审题漏条件','把 '+n+' 尽量平均分成 3 份'),
+      N('至少称几次能保证找出？',times,'概念·计数单位','2~3→1 次，4~9→2 次，10~27→3 次，28~81→4 次',' 次')],
+    solution:['三分法：'+n+' → '+third+' → '+Math.ceil(third/3)+' → …','规律：3^k 个以内需要 k 次','3^'+(times-1)+' < '+n+' ≤ 3^'+times+' → '+times+' 次']};
+},
+/* ---------------- 五下：因数倍数 / 质数 ---------------- */
+g_factor(t){
+  if(t===1){
+    const n=R.i(2,20)*R.p([1,1,2]);
+    const is2=n%2===0,is5=n%5===0,is3=n%3===0;
+    return {stem:'判断 <span class="hl">'+n+'</span> 是不是 2、5、3 的倍数。',fig:Fig.array({rows:Math.min(4,n),cols:Math.min(6,Math.ceil(n/Math.min(4,n)))}),
+      steps:[K(n+' 是 2 的倍数吗？',['是','不是'],is2?'是':'不是','法则记错','看个位是不是 0、2、4、6、8'),
+        K(n+' 是 5 的倍数吗？',['是','不是'],is5?'是':'不是','法则记错','看个位是不是 0 或 5'),
+        N(n+' 各位数字之和 = ?',String(n).split('').reduce((a,b)=>a+Number(b),0),'法则记错',''),
+        K(n+' 是 3 的倍数吗？',['是','不是'],is3?'是':'不是','法则记错','数字和是 3 的倍数才是')],
+      solution:['个位是 '+n%10,is2?'是 2 的倍数':'不是 2 的倍数',is5?'是 5 的倍数':'不是 5 的倍数','数字和 '+String(n).split('').reduce((a,b)=>a+Number(b),0)+(is3?' 是 3 的倍数':' 不是 3 的倍数')]};
+  }
+  if(t===2){
+    const base=R.p([3,6,9,12,15,18,21,24,27]);
+    const n=base*10;
+    return {stem:'在 4□0 的方框里填一个数字，使这个三位数同时是 2、3、5 的倍数。',
+      steps:[K('同时是 2 和 5 的倍数，个位必须是',['0','5','2','任意'],'0','法则记错','个位是 0'),
+        N('4 + □ + 0 必须是 3 的倍数，□ 最小可以填几？',2,'法则记错','4+2+0=6 是 3 的倍数'),
+        N('□ 一共有几种填法？',3,'审题漏条件','2、5、8 都可以')],
+      solution:['个位 0 → 同时是 2、5 的倍数','4+□ 是 3 的倍数 → □ = 2、5、8','最小填 2，共 3 种填法']};
+  }
+  const n=R.p([24,36,48,60]);
+  const fs=[];for(let i=1;i<=n;i++) if(n%i===0) fs.push(i);
+  return {stem:'写出 '+n+' 的所有因数，并回答有关问题。',
+    fig:Fig.array({rows:Math.min(6,fs.length/2),cols:Math.min(8,n/Math.min(6,fs.length/2))}),
+    steps:[N(n+' 一共有多少个因数？',fs.length,'审题漏条件','一对一对地找，别漏 1 和它本身'),
+      N('其中最大的因数是几？',n,'概念·计数单位','一个数最大的因数是它本身'),
+      N('其中最小的因数是几？',1,'概念·计数单位',''),
+      N(n+' 的因数中，质数有几个？',fs.filter(v=>[2,3,5,7,11,13].indexOf(v)>=0).length,'概念·计数单位','质数只有 1 和它本身两个因数')],
+    solution:[n+' 的因数：'+fs.join('、'),'共 '+fs.length+' 个','最大因数是它本身 '+n+'，最小因数是 1']};
+},
+g_prime(t){
+  const primes=[2,3,5,7,11,13,17,19,23,29,31,37], comps=[4,6,8,9,10,12,14,15,16,18,21,25,27];
+  if(t===1){
+    const isP=R.p([true,false]), n=isP?R.p(primes):R.p(comps);
+    return {stem:'判断 <span class="hl">'+n+'</span> 是质数还是合数。',
+      steps:[K(n+' 属于',['质数','合数','既不是质数也不是合数','无法判断'],isP?'质数':'合数','概念·计数单位','数一数它有几个因数'),
+        N(n+' 的因数一共有几个？',(function(){let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return c;})(),'概念·计数单位',''),
+        K('最小的质数是',['2','1','3','0'],'2','概念·计数单位','2 是唯一的偶质数')],
+      solution:[n+(isP?' 只有 1 和它本身两个因数 → 质数':' 的因数多于 2 个 → 合数'),'1 既不是质数也不是合数','20 以内质数：2、3、5、7、11、13、17、19']};
+  }
+  if(t===2){
+    const n=R.p([24,36,40,60,84,90]);
+    const f=[];let m=n,d=2;while(m>1){while(m%d===0){f.push(d);m/=d;}d++;}
+    const correct=f.join('×');
+    const wrong=[f.slice(0,-1).join('×'),[1].concat(f).join('×'),f.map((v,i)=>i===0?v+1:v).join('×')];
+    return {stem:'把 <span class="hl">'+n+'</span> 分解质因数。',
+      steps:[K('正确的分解是',[correct].concat(wrong).filter((v,i,a)=>a.indexOf(v)===i).slice(0,4).sort(()=>Math.random()-.5),correct,'概念·计数单位','每个因数都必须是质数，且乘积等于原数'),
+        N('分解式中最小的质因数是',f[0],'概念·计数单位',''),N('一共有几个质因数（重复的算多个）？',f.length,'审题漏条件','')],
+      solution:[n+' = '+correct,'每个因数都是质数','共 '+f.length+' 个质因数']};
+  }
+  const p=R.p([[3,5],[5,7],[11,13],[2,3],[7,11]]);
+  return {stem:'两个质数的和是 '+(p[0]+p[1])+'，它们的积是多少？（先找出这两个质数）',
+    steps:[N('较小的质数是',p[0],'概念·计数单位','从最小的质数开始试'),N('较大的质数是',p[1],'概念·计数单位',''),N('它们的积是',p[0]*p[1],'计算失误','')],
+    solution:['和为 '+(p[0]+p[1])+' 的两个质数是 '+p[0]+' 和 '+p[1],'积 = '+p[0]+'×'+p[1]+' = '+p[0]*p[1]]};
+},
+/* ---------------- 长方体 / 体积 ---------------- */
+g_cuboid(t){
+  const l=R.i(4,10),w=R.i(3,8),h=R.i(3,9);
+  if(t===1){
+    const S=2*(l*w+l*h+w*h);
+    return {stem:'一个长方体长 '+l+' cm、宽 '+w+' cm、高 '+h+' cm，求它的表面积。',fig:Fig.cuboid({l,w,h}),
+      steps:[N('上下两个面的面积和 = ?',2*l*w,'公式用错','长×宽×2'),N('前后两个面的面积和 = ?',2*l*h,'公式用错','长×高×2'),
+        N('左右两个面的面积和 = ?',2*w*h,'公式用错','宽×高×2'),N('表面积 = ?',S,'公式用错','三组相加',' cm²')],
+      solution:['S = (ab+ah+bh)×2','= ('+l*w+'+'+l*h+'+'+w*h+')×2','= '+S+' cm²']};
+  }
+  if(t===2){
+    const S=l*w+2*l*h+2*w*h;
+    return {stem:'做一个无盖的长方体玻璃鱼缸，长 '+l+' dm、宽 '+w+' dm、高 '+h+' dm。至少需要多少平方分米玻璃？',fig:Fig.cuboid({l,w,h,unit:'dm'}),
+      steps:[K('无盖鱼缸要算几个面？',['5 个（少上面）','6 个','4 个','3 个'],'5 个（少上面）','审题漏条件','无盖 → 少一个上面'),
+        N('底面积 = ?',l*w,'公式用错',''),N('需要玻璃 = ?',S,'审题漏条件','底 + 前后 + 左右',' dm²')],
+      solution:['无盖：S = ab + 2ah + 2bh','= '+l*w+' + '+2*l*h+' + '+2*w*h,'= '+S+' dm²']};
+  }
+  const a=R.i(3,8), n=R.i(2,3);
+  const S0=6*a*a, total=n*S0-2*(n-1)*a*a;
+  return {stem:'把 '+n+' 个棱长 '+a+' cm 的正方体拼成一个长方体（一字排开），拼成后的表面积比原来 '+n+' 个正方体表面积之和减少了多少平方厘米？拼成后的表面积是多少？',
+    fig:Fig.cuboid({l:a*n,w:a,h:a}),
+    steps:[N('一个正方体的表面积 = ?',S0,'公式用错','6a²'),N('拼接处有几个？',n-1,'空间想象','n 个排成一排有 n−1 个接口'),
+      N('每个接口减少几个面的面积？',2,'空间想象','两个正方体各遮住一个面'),
+      N('表面积减少了多少？',2*(n-1)*a*a,'空间想象','',' cm²'),N('拼成后的表面积 = ?',total,'计算失误','',' cm²')],
+    solution:['一个正方体 S = 6×'+a+'² = '+S0,'接口 '+(n-1)+' 个，每个少 2 个面','减少 2×'+(n-1)+'×'+a*a+' = '+2*(n-1)*a*a+' cm²','拼后 S = '+n+'×'+S0+' − '+2*(n-1)*a*a+' = '+total+' cm²']};
+},
+g_volume(t){
+  const l=R.i(4,10),w=R.i(3,8),h=R.i(3,9);
+  if(t===1){
+    return {stem:'一个长方体长 '+l+' cm、宽 '+w+' cm、高 '+h+' cm，求体积。',fig:Fig.cuboid({l,w,h,cubes:true}),
+      steps:[N('一层有多少个 1 cm³ 的小正方体？',l*w,'概念·计数单位','长×宽'),N('有几层？',h,'概念·计数单位','高'),N('体积 = ?',l*w*h,'公式用错','',' cm³')],
+      solution:['每层 '+l+'×'+w+' = '+l*w+' 个','共 '+h+' 层','V = '+l*w+'×'+h+' = '+l*w*h+' cm³']};
+  }
+  if(t===2){
+    const dm=R.i(2,9), cm3=dm*1000;
+    return {stem:'单位换算与容积：'+dm+' dm³ 等于多少 cm³？合多少升？一个棱长 '+dm+' dm 的正方体容器能装水多少升？',
+      fig:Fig.cuboid({l:dm,w:dm,h:dm,unit:'dm',cubes:true}),
+      steps:[N('1 dm³ = ? cm³',1000,'单位与进率','相邻体积单位进率是 1000'),N(dm+' dm³ = ? cm³',cm3,'单位与进率',''),
+        N(dm+' dm³ = ? L',dm,'单位与进率','1 L = 1 dm³'),N('棱长 '+dm+' dm 的正方体容积 = ? L',dm*dm*dm,'公式用错','V=a³',' L')],
+      solution:['1 dm³ = 1000 cm³ = 1 L',dm+' dm³ = '+cm3+' cm³ = '+dm+' L','V = '+dm+'³ = '+dm*dm*dm+' dm³ = '+dm*dm*dm+' L']};
+  }
+  const a=R.i(6,12),b=R.i(4,8),w0=R.i(3,6),rise=R.i(1,3);
+  const V=a*b*rise;
+  return {stem:'一个长方体容器，从里面量长 '+a+' cm、宽 '+b+' cm，水深 '+w0+' cm。放入一块石头后（完全浸没），水面上升到 '+(w0+rise)+' cm。这块石头的体积是多少立方厘米？',
+    fig:Fig.cuboid({l:a,w:b,h:w0+rise,cubes:true}),figAfter:Fig.cuboid({l:a,w:b,h:w0+rise,cubes:true,result:'上升部分体积 = '+a+'×'+b+'×'+rise+' = '+V+' cm³'}),
+    steps:[N('水面上升了多少 cm？',rise,'审题漏条件','上升后 − 原来'),K('石头的体积等于',['上升的那部分水的体积','上升后水的总体积','容器的容积','原来水的体积'],'上升的那部分水的体积','概念·计数单位','排水法'),
+      N('石头体积 = ?',V,'公式用错','长×宽×上升高度',' cm³')],
+    solution:['上升高度 = '+(w0+rise)+'−'+w0+' = '+rise+' cm','V石 = '+a+'×'+b+'×'+rise,'= '+V+' cm³']};
+},
+/* ---------------- 分数 ---------------- */
+g_fracmeaning(t){
+  if(t===1){
+    const d=R.i(3,9),n=R.i(1,d-1);
+    return {stem:'看图回答关于 <span class="hl">'+n+'/'+d+'</span> 的问题。',fig:Fig.fracBar({parts:d,shaded:n}),
+      steps:[N('这个分数的分数单位是几分之一？（填分母）',d,'概念·计数单位','分母是几，分数单位就是几分之一'),
+        N('它含有几个这样的分数单位？',n,'概念·计数单位','分子表示个数'),
+        N('再增加几个这样的单位就等于 1？',d-n,'概念·计数单位','1 = '+d+'/'+d)],
+      solution:['分数单位是 1/'+d,n+'/'+d+' 表示 '+n+' 个 1/'+d,'1 − '+n+'/'+d+' = '+(d-n)+'/'+d+'，还差 '+(d-n)+' 个']};
+  }
+  if(t===2){
+    const d=R.i(3,8),n=R.i(1,d-1),k=R.i(2,5);
+    return {stem:'根据分数的基本性质填空：<span class="hl">'+n+'/'+d+' = '+(n*k)+'/□</span>',fig:Fig.fracBar({parts:d,shaded:n}),figAfter:Fig.fracBar({parts:d,shaded:n,parts2:d*k,shaded2:n*k,label:n+'/'+d,label2:(n*k)+'/'+(d*k)+'（大小不变）'}),
+      steps:[N('分子从 '+n+' 变成 '+n*k+'，是乘了几？',k,'法则记错',''),
+        N('分母应该变成多少？',d*k,'法则记错','分子分母同时乘相同的数'),
+        K('分数的大小',['不变','变大','变小','无法确定'],'不变','概念·计数单位','这是分数的基本性质')],
+      solution:['分子 '+n+'×'+k+' = '+n*k,'分母也要 ×'+k+' → '+d*k,'大小不变：'+n+'/'+d+' = '+(n*k)+'/'+(d*k)]};
+  }
+  const total=R.i(3,6)*4, part=R.p([2,4]);
+  return {stem:'把 '+total+' 个苹果平均分给 4 个小朋友。每人分得这些苹果的几分之几？每人分得多少个？3 人分得这些苹果的几分之几？',
+    fig:Fig.fracCircle({parts:4,shaded:1,label:'每人 1/4'}),
+    steps:[F('每人分得这些苹果的几分之几？',1,4,'概念·计数单位','把“这些苹果”看作单位 1'),
+      N('每人分得多少个？',total/4,'概念·计数单位','总数 ÷ 4',' 个'),
+      F('3 人分得这些苹果的几分之几？',3,4,'概念·计数单位','3 个 1/4')],
+    solution:['单位“1”是 '+total+' 个苹果','每人 1/4，即 '+total+'÷4 = '+total/4+' 个','3 人是 3/4，共 '+total/4*3+' 个']};
+},
+g_fracdiv(t){
+  if(t===1){
+    const a=R.i(2,9),b=R.i(2,9);
+    return {stem:'用分数表示 <span class="hl">'+a+' ÷ '+b+'</span> 的结果，并判断它是真分数还是假分数。',
+      fig:Fig.fracBar({parts:b,shaded:Math.min(a,b),label:a+'/'+b}),
+      steps:[F(a+' ÷ '+b+' = ?（写成分数）',a,b,'法则记错','被除数作分子，除数作分母'),
+        K('它是',['真分数','假分数','带分数','整数'],a<b?'真分数':'假分数','概念·计数单位','分子小于分母是真分数')],
+      solution:[a+'÷'+b+' = '+a+'/'+b,a<b?'分子 < 分母 → 真分数（小于 1）':'分子 ≥ 分母 → 假分数（大于或等于 1）']};
+  }
+  if(t===2){
+    const d=R.i(3,8),q=R.i(1,3),r=R.i(1,d-1),n=q*d+r;
+    return {stem:'把假分数 <span class="hl">'+n+'/'+d+'</span> 化成带分数。',
+      fig:Fig.numberLine({from:0,to:q+1,step:1/d,major:1,marks:[{v:n/d,t:n+'/'+d}],fmt:v=>rd(v,2)}),
+      steps:[N('分子 ÷ 分母，商是几？',q,'法则记错','商就是整数部分'),N('余数是几？',r,'法则记错','余数作分子'),
+        F('分数部分的分子是几？（用最简分数表示分数部分）',r,d,'约分通分','分母不变，能约分要约分')],
+      solution:[n+' ÷ '+d+' = '+q+' 余 '+r,'带分数 = '+q+' 又 '+fstr(r,d),'整数部分是商，分子是余数，分母不变']};
+  }
+  const v=R.p([.25,.4,.75,.6,.125,.875,.2,.45]);
+  const den=Math.pow(10,String(v).split('.')[1].length), num=Math.round(v*den), s=simp(num,den);
+  return {stem:'把小数 <span class="hl">'+v+'</span> 化成最简分数。',
+    fig:Fig.numberLine({from:0,to:1,step:.125,major:1,marks:[{v:v,t:String(v)}],fmt:x=>rd(x,2)}),
+    steps:[N('先写成分母是 10、100、1000… 的分数，分母是多少？',den,'法则记错','看小数位数'),
+      N('此时分子是多少？',num,'法则记错',''),
+      F('约成最简分数是',s[0],s[1],'约分通分','分子分母同时除以最大公因数 '+gcd(num,den))],
+    solution:[v+' = '+num+'/'+den,'最大公因数是 '+gcd(num,den),'约分得 '+s[0]+'/'+s[1]]};
+},
+g_gcflcm(t){
+  const pairs=[[12,18],[8,12],[16,24],[9,12],[10,15],[6,8],[15,20],[14,21]];
+  const p=R.p(pairs), g=gcd(p[0],p[1]), L=lcm(p[0],p[1]);
+  if(t===1) return {stem:'求 <span class="hl">'+p[0]+' 和 '+p[1]+'</span> 的最大公因数。',
+    fig:Fig.venn({la:p[0]+'的因数',lb:p[1]+'的因数',left:[],mid:['?'],right:[],caption:'中间重叠部分是它们的公因数'}),
+    figAfter:Fig.venn({la:p[0]+'的因数',lb:p[1]+'的因数',left:[],mid:[String(g)],right:[],caption:'最大公因数 = '+g}),
+    steps:[N(p[0]+' 和 '+p[1]+' 的最大公因数 = ?',g,'概念·计数单位','可以用列举法或短除法'),
+      N('把 '+p[0]+'/'+p[1]+' 约成最简分数，分子是几？',p[0]/g,'约分通分','分子分母同时除以最大公因数'),
+      F('最简分数是',p[0]/g,p[1]/g,'约分通分','')],
+    solution:['最大公因数 = '+g,p[0]+'÷'+g+' = '+p[0]/g+'，'+p[1]+'÷'+g+' = '+p[1]/g,'约分结果 '+fstr(p[0],p[1])==='1'?p[0]/g+'/'+p[1]/g:fstr(p[0],p[1])]};
+  if(t===2) return {stem:'求 <span class="hl">'+p[0]+' 和 '+p[1]+'</span> 的最小公倍数，并用它作公分母通分。',
+    steps:[N('最小公倍数 = ?',L,'概念·计数单位','两数之积 ÷ 最大公因数'),
+      N('把 1/'+p[0]+' 通分，分子变成几？',L/p[0],'约分通分','分母乘几，分子也乘几'),
+      N('把 1/'+p[1]+' 通分，分子变成几？',L/p[1],'约分通分','')],
+    solution:['最小公倍数 = '+p[0]+'×'+p[1]+'÷'+g+' = '+L,'1/'+p[0]+' = '+(L/p[0])+'/'+L,'1/'+p[1]+' = '+(L/p[1])+'/'+L]};
+  const a=R.p([2,3,4,5,6]),b=R.p([3,4,6,8]),L2=lcm(a,b);
+  return {stem:'一路车每 '+a+' 分钟发一辆，二路车每 '+b+' 分钟发一辆。早上 7:00 两路车同时发车，至少再过多少分钟又同时发车？这时是几时几分？',
+    steps:[K('这个问题是求',['最小公倍数','最大公因数','两数之和','两数之积'],'最小公倍数','审题漏条件','“再次同时”→ 最小公倍数'),
+      N('至少再过多少分钟？',L2,'概念·计数单位','',' 分钟'),
+      N('这时是 7 时几分？（只填分钟数）',L2>=60?L2-60:L2,'审题漏条件','注意超过 60 分要进 1 小时')],
+    solution:['求 '+a+' 和 '+b+' 的最小公倍数 = '+L2,'再过 '+L2+' 分钟','时刻 = 7:00 + '+L2+' 分 = '+(L2>=60?'8':'7')+':'+String(L2>=60?L2-60:L2).padStart(2,'0')]};
+},
+g_fracadd(t){
+  let n1,d1,n2,d2,op,steps,sol,fig;
+  if(t===1){
+    d1=R.i(4,10);n1=R.i(1,d1-2);n2=R.i(1,d1-n1);d2=d1;op='+';
+  } else { const ds=R.p([[2,3],[3,4],[4,6],[2,5],[6,8],[3,5],[4,10]]);d1=ds[0];d2=ds[1];n1=R.i(1,d1-1);n2=R.i(1,d2-1);op=t===3?R.p(['+','−']):'+'; }
+  const L=lcm(d1,d2), a=n1*(L/d1), b=n2*(L/d2);
+  let rn=op==='+'?a+b:a-b, rd_=L;
+  if(rn<0){rn=Math.abs(rn);op='−';}
+  const s=simp(Math.abs(rn),rd_);
+  fig=Fig.fracBar({parts:d1,shaded:n1,parts2:d2,shaded2:n2,label:n1+'/'+d1,label2:n2+'/'+d2});
+  const figAfter=Fig.fracBar({parts:Math.min(L,24),shaded:Math.min(Math.round(a/L*Math.min(L,24)),Math.min(L,24)),parts2:Math.min(L,24),shaded2:Math.min(Math.round(b/L*Math.min(L,24)),Math.min(L,24)),parts3:Math.min(L,24),shaded3:Math.min(Math.round(Math.abs(rn)/L*Math.min(L,24)),Math.min(L,24)),label:a+'/'+L,label2:b+'/'+L,label3:'结果 '+fstr(Math.abs(rn),rd_)});
+  steps=[N('两个分母的最小公倍数（公分母）= ?',L,'约分通分','先通分才能加减'),
+    N(n1+'/'+d1+' 通分后分子是几？',a,'约分通分','分子分母同时乘 '+(L/d1)),
+    N(n2+'/'+d2+' 通分后分子是几？',b,'约分通分','分子分母同时乘 '+(L/d2)),
+    F('计算结果（最简分数）',Math.abs(rn),rd_,'概念·计数单位','分母不变，分子相'+(op==='+'?'加':'减')+'，最后约分')];
+  sol=['公分母 = '+L,n1+'/'+d1+' = '+a+'/'+L+'，'+n2+'/'+d2+' = '+b+'/'+L,a+'/'+L+' '+(op==='+'?'+':'−')+' '+b+'/'+L+' = '+Math.abs(rn)+'/'+L,'约分：'+s[0]+'/'+s[1]];
+  return {stem:'计算 <span class="hl">'+n1+'/'+d1+' '+(op==='+'?'+':'−')+' '+n2+'/'+d2+'</span>，把过程补全。',fig,figAfter,steps,solution:sol};
+},
+/* ---------------- 折线统计图 ---------------- */
+g_linestat(t){
+  const labels=['1月','2月','3月','4月','5月','6月'];
+  const d1=[R.i(3,8),R.i(6,12),R.i(12,18),R.i(18,26),R.i(20,28),R.i(14,20)];
+  const d2=d1.map(v=>v+R.i(-4,4));
+  const fig=Fig.lineChart({series:[{name:'甲市',data:d1},{name:'乙市',data:d2}],labels,title:'气温/℃'});
+  const maxI=d1.indexOf(Math.max(...d1));
+  let fastI=1,fastV=-1; for(let i=1;i<d1.length;i++){const dd=d1[i]-d1[i-1];if(dd>fastV){fastV=dd;fastI=i;}}
+  const steps=[N('甲市气温最高是多少 ℃？',Math.max(...d1),'审题漏条件','看折线的最高点'),
+    K('甲市气温上升最快的是哪两个月之间？',uniqOpts(labels[fastI-1]+'到'+labels[fastI],[labels[0]+'到'+labels[1],labels[4]+'到'+labels[5],labels[2]+'到'+labels[3]]),labels[fastI-1]+'到'+labels[fastI],'审题漏条件','线段越陡上升越快')];
+  if(t>=2) steps.push(N('甲市 '+labels[maxI]+' 与乙市同月气温相差多少 ℃？',Math.abs(d1[maxI]-d2[maxI]),'审题漏条件','两条折线之间的距离'));
+  if(t===3){ const avg=rd(d1.reduce((a,b)=>a+b,0)/6,2);
+    steps.push(N('甲市这 6 个月的平均气温是多少 ℃？（保留两位小数）',avg,'计算失误','总数 ÷ 份数'));
+    steps.push(K('要清楚看出气温的变化趋势，应选',['折线统计图','条形统计图','统计表','扇形统计图'],'折线统计图','概念·计数单位','折线看变化，条形比多少'));
+  }
+  return {stem:'看下面的复式折线统计图回答问题。',fig,steps,
+    solution:['甲市最高 '+Math.max(...d1)+' ℃（'+labels[maxI]+'）','上升最快：'+labels[fastI-1]+'→'+labels[fastI]+'，上升 '+fastV+' ℃','折线统计图能清楚反映数量的增减变化']};
+}
+};
+</script>
+<script>/* ============================================================
+   engine.js — 判题 / 掌握度 / 错题复现 / 组卷 / 数据持久化
+   ============================================================ */
+const TIER_W = {1:1, 2:1.5, 3:2};
+const TIER_NAME = {1:'基础', 2:'变式', 3:'挑战'};
+const SRS_DAYS = [1,3,7,15];
+const DAY = 86400000;
+const today = ()=> new Date().toISOString().slice(0,10);
+const dayKey = ts => new Date(ts).toISOString().slice(0,10);
+
+/* ---------------- 存储（沙箱预览下自动降级为内存） ---------------- */
+const Store = {
+  key:'math5lab.v1', mem:null, persistent:true,
+  load(){
+    try{ const raw=localStorage.getItem(this.key); if(raw) return JSON.parse(raw); }
+    catch(e){ this.persistent=false; }
+    return null;
+  },
+  save(s){
+    this.mem=s;
+    try{ localStorage.setItem(this.key, JSON.stringify(s)); }
+    catch(e){ this.persistent=false; }
+  },
+  clear(){ this.mem=null; try{ localStorage.removeItem(this.key); }catch(e){} }
+};
+
+let S = null;
+
+function newState(){
+  return {v:1,name:'小宇',created:Date.now(),attempts:[],wrong:[],tests:[],settings:{sound:true},diagDone:false,labTheme:'blue'};
+}
+
+/* ---------------- 判题 ---------------- */
+function parseNum(v){
+  if(v==null) return NaN;
+  let t=String(v).trim().replace(/[，,\s]/g,'').replace(/。/g,'.').replace(/[×xX]/g,'*');
+  if(/^\-?\d+\/\d+$/.test(t)){ const p=t.split('/'); return Number(p[0])/Number(p[1]); }
+  if(/^[\d.\-*/+()]+$/.test(t)){
+    try{ const r=Function('"use strict";return ('+t+')')(); return typeof r==='number'?r:NaN; }catch(e){ return NaN; }
+  }
+  return NaN;
+}
+function judgeStep(st, val){
+  if(st.kind==='choice'||st.kind==='text'){
+    const g=String(val==null?'':val).trim();
+    return {ok:g===String(st.answer)?1:0, given:g, expect:st.answer};
+  }
+  if(st.kind==='frac'){
+    const n=parseNum(val&&val.n), d=parseNum(val&&val.d);
+    if(!isFinite(n)||!isFinite(d)||d===0) return {ok:0,given:(val&&val.n!=null?val.n:'?')+'/'+(val&&val.d!=null?val.d:'?'),expect:st.n+'/'+st.d};
+    const same=Math.abs(n/d-st.answer)<1e-6;
+    const simplest=gcd(Math.abs(Math.round(n)),Math.abs(Math.round(d)))===1 && Number.isInteger(n) && Number.isInteger(d);
+    return {ok:same?(simplest?1:0.5):0, given:n+'/'+d, expect:st.n+'/'+st.d, partial:same&&!simplest};
+  }
+  const g=parseNum(val);
+  const ok=isFinite(g)&&Math.abs(g-st.answer)<1e-6;
+  return {ok:ok?1:0, given:val==null||val===''?'（未作答）':String(val), expect:String(st.answer)};
+}
+function judgeItem(item, answers){
+  const res=item.steps.map((st,i)=>judgeStep(st,answers[i]));
+  let firstBad=-1;
+  res.forEach((r,i)=>{ if(r.ok<1&&firstBad<0) firstBad=i; });
+  const allOk=res.every(r=>r.ok===1);
+  const onlyPartial=firstBad>=0 && res.filter(r=>r.ok<1).length===1 && res[firstBad].partial;
+  return {res, firstBad, score:allOk?1:(onlyPartial?0.5:0), ok:allOk};
+}
+
+/* ---------------- 掌握度 ---------------- */
+function attemptsOf(tid){ return S.attempts.filter(a=>a.topic===tid); }
+function mastery(tid){
+  const as=attemptsOf(tid); if(!as.length) return {v:null,n:0};
+  const now=Date.now(); let num=0,den=0;
+  as.forEach(a=>{
+    const age=Math.max(0,(now-a.ts)/DAY);
+    const w=(TIER_W[a.tier]||1)*Math.pow(.5,age/30);
+    num+=w*a.score; den+=w;
+  });
+  const v=den?Math.round(num/den*100):0;
+  return {v:as.length<4?null:v, raw:v, n:as.length};
+}
+function level(v){ return v==null?'grey':v>=85?'green':v>=70?'amber':'red'; }
+function levelName(v){ return v==null?'未测评':v>=85?'熟练':v>=70?'基本掌握':v>=1?'待巩固':'待巩固'; }
+function unitStat(uid){
+  const ts=TOPICS.filter(t=>t.unit===uid);
+  let num=0,den=0,covered=0;
+  ts.forEach(t=>{ const m=mastery(t.id); if(m.v!=null){ num+=m.v*t.w; den+=t.w; covered++; } });
+  return {v:den?Math.round(num/den):null, cover:ts.length?covered/ts.length:0, total:ts.length, covered};
+}
+function bookStat(book){
+  const us=UNITS.filter(u=>u.book===book);
+  let num=0,den=0;
+  us.forEach(u=>{ const s=unitStat(u.id); if(s.v!=null){ num+=s.v; den++; } });
+  return den?Math.round(num/den):null;
+}
+function lineStat(line){
+  const ts=TOPICS.filter(t=>t.line===line);
+  let num=0,den=0;
+  ts.forEach(t=>{const m=mastery(t.id); if(m.v!=null){num+=m.v;den++;}});
+  return {v:den?Math.round(num/den):0, done:den, total:ts.length};
+}
+function dimStats(){
+  const dim={A:'数与运算',B:'简便计算',C:'代数建模',D:'图形几何',E:'数据策略'};
+  return Object.keys(dim).map(k=>({label:dim[k],v:lineStat(k).v}));
+}
+function tagStats(){
+  const m={};
+  S.attempts.filter(a=>a.tag).forEach(a=>{ m[a.tag]=(m[a.tag]||0)+1; });
+  return Object.keys(m).map(k=>({label:k,v:m[k],color:TAGS[k]||'#7b839f'})).sort((a,b)=>b.v-a.v);
+}
+function trendPoints(days){
+  days=days||14; const out=[];
+  for(let i=days-1;i>=0;i--){
+    const d=new Date(Date.now()-i*DAY), k=dayKey(d.getTime());
+    const as=S.attempts.filter(a=>dayKey(a.ts)===k);
+    const ok=as.filter(a=>a.score>=1).length;
+    out.push({d:(d.getMonth()+1)+'/'+d.getDate(), v:as.length?Math.round(ok/as.length*100):null});
+  }
+  // 用累计正确率填补空白，保证曲线连续
+  let last=60;
+  out.forEach(p=>{ if(p.v==null) p.v=last; else last=p.v; });
+  return out;
+}
+function dailyStack(days){
+  days=days||7; const out=[];
+  for(let i=days-1;i>=0;i--){
+    const d=new Date(Date.now()-i*DAY), k=dayKey(d.getTime());
+    const as=S.attempts.filter(a=>dayKey(a.ts)===k);
+    out.push({d:(d.getMonth()+1)+'/'+d.getDate(), ok:as.filter(a=>a.score>=1).length, no:as.filter(a=>a.score<1).length});
+  }
+  return out;
+}
+function streak(){
+  let n=0;
+  for(let i=0;i<60;i++){
+    const k=dayKey(Date.now()-i*DAY);
+    const has=S.attempts.some(a=>dayKey(a.ts)===k);
+    if(has) n++; else if(i>0) break;
+  }
+  return n;
+}
+
+/* ---------------- 记录 & 错题 ---------------- */
+function record(item, judged, mode, answers){
+  const tag=judged.firstBad>=0?item.steps[judged.firstBad].tag:null;
+  S.attempts.push({ts:Date.now(),topic:item.topic,tier:item.tier,score:judged.score,tag,mode:mode||'practice'});
+  if(S.attempts.length>4000) S.attempts=S.attempts.slice(-4000);
+  if(judged.score<1){
+    const w={
+      id:'w'+Date.now()+Math.floor(Math.random()*999), ts:Date.now(), topic:item.topic, tier:item.tier,
+      stem:item.stem, fig:item.fig||null, figAfter:item.figAfter||null,
+      steps:item.steps.map(s=>({kind:s.kind,label:s.label,answer:s.answer,n:s.n,d:s.d,options:s.options,tag:s.tag,hint:s.hint,suffix:s.suffix})),
+      solution:item.solution, given:judged.res.map(r=>r.given), wrongStep:judged.firstBad, tag,
+      stage:0, reviews:[], grad:false, next:Date.now()+SRS_DAYS[0]*DAY, partial:judged.score===0.5
+    };
+    S.wrong.unshift(w);
+    if(S.wrong.length>300) S.wrong.pop();
+  }
+  Store.save(S);
+  return tag;
+}
+function dueWrong(){ const now=Date.now(); return S.wrong.filter(w=>!w.grad&&w.next<=now); }
+function reviewResult(w, ok){
+  w.reviews.push({ts:Date.now(),ok});
+  if(ok){ w.stage++; if(w.stage>=2) w.grad=true; w.next=Date.now()+(SRS_DAYS[Math.min(w.stage,3)]||15)*DAY; }
+  else { w.stage=0; w.grad=false; w.next=Date.now()+DAY; }
+  Store.save(S);
+}
+
+/* ---------------- 组卷 ---------------- */
+function makeItem(tid, tier){
+  const t=TMAP[tid]; if(!t) return null;
+  const g=GENS[t.gens[0]];
+  const it=g(tier);
+  it.topic=tid; it.tier=tier; it.id='q'+Math.random().toString(36).slice(2,9);
+  return it;
+}
+function buildSession(tid, tier, count){
+  const out=[]; const seen={};
+  let guard=0;
+  while(out.length<(count||5) && guard++<80){
+    const it=makeItem(tid,tier);
+    if(seen[it.stem]) continue;
+    seen[it.stem]=1; out.push(it);
+  }
+  return out;
+}
+function buildTest(uid){
+  const ts=TOPICS.filter(t=>t.unit===uid);
+  const plan=[1,1,1,1,1,2,2,2,2,3,3,3];
+  const out=[];
+  plan.forEach((tier,i)=>{ const t=ts[i%ts.length]; out.push(makeItem(t.id,tier)); });
+  return out;
+}
+function buildDiag(){
+  const order=['decmul','decdiv','declaw','eq','eqapp','areapar','areatri','areatrap','motion','letter','areaunit','factor','cuboid','volume','fracmeaning','gcflcm','fracadd','linestat'];
+  return order.map((tid,i)=>makeItem(tid, i%3===2?2:1));
+}
+function recommend(){
+  const cand=TOPICS.map(t=>({t,m:mastery(t.id)}));
+  const weak=cand.filter(x=>x.m.v!=null&&x.m.v<85).sort((a,b)=>a.m.v-b.m.v||b.t.w-a.t.w);
+  if(weak.length) return weak[0].t;
+  const fresh=cand.filter(x=>x.m.v==null).sort((a,b)=>b.t.w-a.t.w);
+  return (fresh[0]||cand[0]).t;
+}
+
+/* ---------------- 音效（可一键静音） ---------------- */
+const Sfx = {
+  ctx:null,
+  ensure(){ if(!this.ctx){ try{ this.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ this.ctx=null; } } return this.ctx; },
+  play(kind){
+    if(!S||!S.settings.sound) return;
+    const ctx=this.ensure(); if(!ctx) return;
+    if(ctx.state==='suspended') ctx.resume();
+    const seq = kind==='ok'?[[660,0],[880,.09]] : kind==='win'?[[523,0],[659,.1],[784,.2],[1046,.3]] : kind==='no'?[[220,0],[165,.1]] : [[440,0]];
+    seq.forEach(([f,t])=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type=kind==='no'?'triangle':'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(kind==='no'?.10:.14,ctx.currentTime+t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+.22);
+      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.25);
+    });
+  }
+};
+
+/* ---------------- 种子数据：首次打开即有真实记录 ---------------- */
+function seed(){
+  const s=newState();
+  const profile={decmul:.86,decdiv:.58,declaw:.72,eq:.64,eqapp:.52,areapar:.9,areatri:.66,areatrap:.78,
+    motion:.88,letter:.8,areaunit:.62,factor:.9,prime:.75,cuboid:.7,volume:.55,fracmeaning:.83,fracdiv:.7,
+    gcflcm:.6,fracadd:.48,rotate:.8,linestat:.92,obs:.85,trees:.68,prob:.95};
+  const now=Date.now();
+  // 固定种子的伪随机：保证每次首次打开看到同一份可信的演示数据
+  let sd=20261112;
+  const rnd=()=>{ sd=(sd*1103515245+12345)%2147483648; return sd/2147483648; };
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  Object.keys(profile).forEach(tid=>{
+    const p=profile[tid], n=5+Math.floor(rnd()*6);
+    const okN=Math.round(p*n);
+    let scores=[]; for(let i=0;i<n;i++) scores.push(i<okN?1:(rnd()<.18?.5:0));
+    for(let i=scores.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[scores[i],scores[j]]=[scores[j],scores[i]];}
+    const tagPool=Object.keys(TAGS);
+    for(let i=0;i<n;i++){
+      const tier=scores[i]>=1?(1+Math.floor(rnd()*3)):(rnd()<.5?2:3);
+      s.attempts.push({ts:now-Math.floor(rnd()*13)*DAY-Math.floor(rnd()*8)*3600000,
+        topic:tid,tier,score:scores[i],tag:scores[i]>=1?null:pick(tagPool),mode:'practice'});
+    }
+  });
+  s.attempts.sort((a,b)=>a.ts-b.ts);
+  // 生成真实错题
+  const weakTopics=['decdiv','eqapp','fracadd','volume','gcflcm','areatri','declaw','trees','cuboid'];
+  weakTopics.forEach((tid,i)=>{
+    const tier=i%3+1, it=makeItem(tid,tier);
+    const ans=it.steps.map((st,k)=>{
+      if(k===Math.min(1,it.steps.length-1)){
+        if(st.kind==='choice') return R.p(st.options.filter(o=>o!==st.answer))||st.answer;
+        if(st.kind==='frac') return {n:st.n+1,d:st.d};
+        return String(rd((st.answer||1)*1.1+1,2));
+      }
+      return st.kind==='choice'?st.answer:st.kind==='frac'?{n:st.n,d:st.d}:String(st.answer);
+    });
+    const j=judgeItem(it,ans);
+    const ts=now-(i+1)*DAY*0.9;
+    s.attempts.push({ts,topic:tid,tier,score:j.score,tag:j.firstBad>=0?it.steps[j.firstBad].tag:null,mode:'practice'});
+    s.wrong.push({id:'seed'+i,ts,topic:tid,tier,stem:it.stem,fig:it.fig||null,figAfter:it.figAfter||null,
+      steps:it.steps.map(x=>({kind:x.kind,label:x.label,answer:x.answer,n:x.n,d:x.d,options:x.options,tag:x.tag,hint:x.hint,suffix:x.suffix})),
+      solution:it.solution,given:j.res.map(r=>r.given),wrongStep:j.firstBad,tag:j.firstBad>=0?it.steps[j.firstBad].tag:'计算失误',
+      stage:i===0?2:(i<3?1:0),reviews:i===0?[{ts:ts+DAY,ok:true},{ts:ts+2*DAY,ok:true}]:[],grad:i===0,
+      next:i<4?now-DAY*(i===0?0:1):now+DAY*(i-2),partial:false});
+  });
+  s.tests.push({ts:now-6*DAY,unit:'a2',score:8,total:12,dur:820,detail:[{topic:'decmul',ok:true,tier:1},{topic:'declaw',ok:false,tier:2}]});
+  s.tests.push({ts:now-2*DAY,unit:'a6',score:9,total:12,dur:760,detail:[{topic:'areapar',ok:true,tier:1},{topic:'areatri',ok:false,tier:2},{topic:'areatrap',ok:true,tier:3}]});
+  s.diagDone=true;
+  s.attempts.sort((a,b)=>a.ts-b.ts);
+  return s;
+}
+function boot(){
+  S=Store.load();
+  if(!S||!S.attempts){ S=seed(); Store.save(S); }
+  if(!S.settings) S.settings={sound:true};
+  return S;
+}
+</script>
+<script>/* ============================================================
+   ui.js — 页面渲染与交互
+   ============================================================ */
+const App = {
+  page:'today', book:'5a', topic:null, openUnits:{a2:true,a6:true,b4:true,b6:true},
+  session:null, wf:{book:'all',tag:'all',status:'due',q:'',sort:'new'}, wsel:{},
+  lab:{shape:'par',b:6,h:4,a:3,slant:2,w:3,grid:true,labels:true,cut:false,anim:true,scale:34,theme:'blue',angle:90,unit:'cm',mode:'translate'},
+  lastDeleted:null, timer:null
+};
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+const h = s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const pct = v=>v==null?'—':v+'%';
+
+/* ---------------- 导航 ---------------- */
+function go(page,opt){
+  opt=opt||{};
+  App.page=page;
+  if(opt.book) App.book=opt.book;
+  if(opt.topic) App.topic=opt.topic;
+  if(opt.session!==undefined) App.session=opt.session;
+  window.scrollTo({top:0,behavior:'smooth'});
+  render();
+}
+function toast(msg,actionLabel,action){
+  const t=$('#toast'); t.innerHTML=h(msg)+(actionLabel?' <button class="btn sm ghost" id="toastAct" style="margin-left:8px">'+h(actionLabel)+'</button>':'');
+  t.classList.add('on');
+  if(actionLabel&&action) $('#toastAct').onclick=()=>{ action(); t.classList.remove('on'); };
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'), actionLabel?6000:2600);
+}
+function confetti(){
+  const c=$('#confetti'); const ctx=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const ps=[]; for(let i=0;i<90;i++) ps.push({x:innerWidth/2+(Math.random()-.5)*260,y:innerHeight*.35,vx:(Math.random()-.5)*7,vy:-Math.random()*11-3,c:SERIES[i%8],s:4+Math.random()*5,r:Math.random()*6});
+  let t0=performance.now();
+  function frame(t){
+    const dt=Math.min(32,t-t0)/16; t0=t;
+    ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=.32*dt; p.r+=.14*dt;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); ctx.restore(); });
+    if(t-start<1900) requestAnimationFrame(frame); else ctx.clearRect(0,0,c.width,c.height);
+  }
+  const start=performance.now(); requestAnimationFrame(frame);
+}
+
+/* ---------------- 主渲染 ---------------- */
+function render(){
+  $$('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.page===App.page||(App.page==='learn'&&b.dataset.page==='map')||(App.page==='practice'&&b.dataset.page==='today')));
+  const due=dueWrong().length;
+  $('#dueBdg').textContent=due; $('#dueBdg').style.display=due?'':'none';
+  $('#streakN').textContent=streak();
+  $('#sndBtn').classList.toggle('off', !S.settings.sound);
+  $('#sndBtn').innerHTML=S.settings.sound?ICON.sound:ICON.mute;
+  const views={today:vToday,map:vMap,learn:vLearn,practice:vPractice,lab:vLab,wrong:vWrong,board:vBoard};
+  $('#main').innerHTML=(views[App.page]||vToday)();
+  if(App.page==='lab') bindLab();
+  if(App.page==='practice') bindPractice();
+  if(App.page==='wrong') bindWrong();
+  updateTimer();
+}
+const ICON={
+  sound:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>',
+  mute:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>',
+  print:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"/></svg>',
+  down:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>',
+  up:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V9M7 13l5-5 5 5M4 3h16"/></svg>'
+};
+
+/* ================= 今日 ================= */
+function vToday(){
+  const rec=recommend(), m=mastery(rec.id), due=dueWrong();
+  const b5a=bookStat('5a'), b5b=bookStat('5b');
+  const todayAtt=S.attempts.filter(a=>dayKey(a.ts)===today());
+  const doneReview=due.length===0&&S.wrong.length>0;
+  const learned=todayAtt.length>=5, tested=S.tests.some(t=>dayKey(t.ts)===today());
+  return `
+  <div class="hero">
+    <div class="spread">
+      <div>
+        <h2>${h(S.name)}，今天用 20 分钟，把 <em style="font-style:normal;color:#a3e635">${h(rec.name)}</em> 拿下</h2>
+        <p>系统按“掌握度最低 + 考频最高”自动排课 · 五上 ${pct(b5a)} · 五下 ${pct(b5b)} · 今日已练 ${todayAtt.length} 题</p>
+      </div>
+      <div class="row">
+        <button class="btn lime" data-act="start-rec">开始今日训练 ▶</button>
+        <button class="btn ghost" data-act="diag">入学诊断卷</button>
+      </div>
+    </div>
+    <div class="plan">
+      <div class="step ${doneReview?'done':''}" data-act="go-wrong">
+        <div class="n">STEP 1 · 5 分钟</div><div class="t">错题复现</div>
+        <div class="d">${due.length?'今天有 '+due.length+' 道错题到期，做变式题而不是原题':'暂无到期错题，保持住！'}</div>
+      </div>
+      <div class="step ${learned?'done':''}" data-act="open-topic" data-id="${rec.id}">
+        <div class="n">STEP 2 · 10 分钟</div><div class="t">学 + 练：${h(rec.name)}</div>
+        <div class="d">当前掌握度 ${pct(m.v)} · ${LINES[rec.line].name} · 三层难度自选</div>
+      </div>
+      <div class="step ${tested?'done':''}" data-act="go-board">
+        <div class="n">STEP 3 · 5 分钟</div><div class="t">单元小测</div>
+        <div class="d">${tested?'今天已完成测评，看看报告':'12 题 / 15 分钟，生成掌握度报告'}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card kpi"><div class="v">${pct(b5a)}</div><div class="l">五年级上册 掌握度</div></div>
+    <div class="card kpi"><div class="v">${pct(b5b)}</div><div class="l">五年级下册 掌握度</div></div>
+    <div class="card kpi"><div class="v">${due.length}</div><div class="l">今日待复习错题</div></div>
+    <div class="card kpi"><div class="v">${S.wrong.filter(w=>w.grad).length}</div><div class="l">已攻克错题</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3><span class="dot"></span>五条主线进度</h3>
+      ${Object.keys(LINES).map(k=>{const st=lineStat(k);return `
+        <div style="margin-bottom:11px">
+          <div class="spread tiny"><b style="color:${LINES[k].color}">${k} · ${LINES[k].name}</b><span class="muted">${st.done}/${st.total} 个知识点已测评 · ${st.v}%</span></div>
+          <div class="bar" style="margin-top:5px"><i style="width:${st.v}%;background:linear-gradient(90deg,${LINES[k].color},#22d3ee)"></i></div>
+        </div>`}).join('')}
+      <p class="tiny muted" style="margin:10px 0 0">主线 A 是三册分值最大的一条：整数 → 小数 → 分数，加减法的本质都是“相同计数单位才能直接相加减”。</p>
+    </div>
+    <div class="card"><h3><span class="dot"></span>最近 7 天练习量</h3>
+      <div class="chart-wrap">${Chart.stack(dailyStack(7))}</div>
+      <div class="legend2"><span><i style="background:#12b981"></i>做对</span><span><i style="background:#ff4d5e"></i>做错</span><span class="muted">连续学习 ${streak()} 天</span></div>
+    </div>
+  </div>
+
+  <div class="section-h"><h2>最该补的 5 个知识点</h2><span>按掌握度升序 · 点击进入讲解卡</span></div>
+  <div class="grid g3">
+    ${TOPICS.map(t=>({t,m:mastery(t.id)})).filter(x=>x.m.v!=null).sort((a,b)=>a.m.v-b.m.v).slice(0,6).map(x=>`
+      <div class="card" style="cursor:pointer" data-act="open-topic" data-id="${x.t.id}">
+        <div class="spread"><span class="chip ${x.m.v>=70?'a':'r'}">${levelName(x.m.v)}</span><span class="tiny muted">${BOOKS[x.t.book].name} U${UMAP[x.t.unit].idx}</span></div>
+        <div style="font-weight:750;font-size:15.5px;margin:8px 0 6px">${h(x.t.name)}</div>
+        <div class="row"><div class="mini-bar" style="flex:1"><i style="width:${x.m.v}%;background:${x.m.v>=85?'#12b981':x.m.v>=70?'#ffb020':'#ff4d5e'}"></i></div><b class="mono">${x.m.v}%</b></div>
+        <p class="tiny muted" style="margin:8px 0 0">${h(x.t.essence).slice(0,42)}…</p>
+      </div>`).join('')}
+  </div>`;
+}
+
+/* ================= 知识地图 ================= */
+function vMap(){
+  const units=UNITS.filter(u=>u.book===App.book);
+  return `
+  <h1 class="title">知识地图 · <em>${BOOKS[App.book].name}</em></h1>
+  <p class="sub">${BOOKS[App.book].note}</p>
+  <div class="book-tabs">
+    ${Object.keys(BOOKS).map(b=>`<button class="${App.book===b?'on':''}" data-act="book" data-id="${b}">${BOOKS[b].name}<span class="tiny" style="opacity:.7;margin-left:6px">${BOOKS[b].tag}</span></button>`).join('')}
+    <div style="margin-left:auto" class="legend">
+      <span><i style="background:#c3c8dc"></i>未测评</span><span><i style="background:#ff4d5e"></i>待巩固 &lt;70</span>
+      <span><i style="background:#ffb020"></i>基本掌握 70–84</span><span><i style="background:#12b981"></i>熟练 ≥85</span>
+    </div>
+  </div>
+  ${units.map(u=>{
+    const st=unitStat(u.id), ts=TOPICS.filter(t=>t.unit===u.id), open=App.openUnits[u.id];
+    const last=S.tests.filter(t=>t.unit===u.id).slice(-1)[0];
+    return `<div class="unit ${open?'open':''}">
+      <div class="unit-h" data-act="toggle-unit" data-id="${u.id}">
+        <div class="idx">${u.idx}</div>
+        <div><div class="nm">${h(u.name)}</div><div class="old">${h(u.old)} · 主线 ${u.line} ${LINES[u.line].name}</div></div>
+        <div class="sc">
+          ${last?`<span class="chip b">上次测评 ${last.score}/${last.total}</span>`:''}
+          <span class="chip ${st.v==null?'':st.v>=85?'g':st.v>=70?'a':'r'}">${st.v==null?'未测评':st.v+'%'}</span>
+          <span class="tiny muted">覆盖 ${Math.round(st.cover*100)}%</span>
+          <button class="btn sm ghost" data-act="unit-test" data-id="${u.id}">单元测评</button>
+        </div>
+      </div>
+      <div class="unit-body">
+        ${ts.map(t=>{const m=mastery(t.id);return `
+          <div class="topic-row" data-act="open-topic" data-id="${t.id}">
+            <span class="st ${level(m.v)}"></span>
+            <div><div class="nm">${h(t.name)}</div><div class="meta">考频权重 ${t.w}/5 · ${m.n} 条作答记录${t.prereq.length?' · 前置：'+t.prereq.map(p=>TMAP[p].name).join('、'):''}</div></div>
+            <div class="go"><div class="mini-bar"><i style="width:${m.v||0}%;background:${m.v==null?'#c3c8dc':m.v>=85?'#12b981':m.v>=70?'#ffb020':'#ff4d5e'}"></i></div>
+              <b class="mono tiny">${pct(m.v)}</b><span class="chip ${t.line==='A'?'b':t.line==='D'?'g':t.line==='C'?'p':t.line==='B'?'v':'a'}">${t.line}</span></div>
+          </div>`}).join('')}
+      </div>
+    </div>`}).join('')}
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot"></span>知识依赖：错在这里，根子可能在那里</h3>
+    <div class="chart-wrap">${depGraph()}</div>
+    <p class="tiny muted">箭头方向 = 先修 → 后续。练习判错后，系统会沿箭头回溯到最该补的前置知识点。</p>
+  </div>`;
+}
+function depGraph(){
+  const nodes=[
+    {id:'decmul',x:70,y:40},{id:'decdiv',x:250,y:40},{id:'approx',x:430,y:40},
+    {id:'letter',x:70,y:120},{id:'eq',x:250,y:120},{id:'eqapp',x:430,y:120},
+    {id:'areapar',x:70,y:200},{id:'areatri',x:250,y:200},{id:'areacomp',x:430,y:200},{id:'cuboid',x:610,y:200},{id:'volume',x:790,y:200},
+    {id:'factor',x:70,y:280},{id:'prime',x:250,y:280},{id:'gcflcm',x:430,y:280},{id:'fracadd',x:610,y:280}
+  ];
+  const pos={}; nodes.forEach(n=>pos[n.id]=n);
+  let s=arrowDefs();
+  TOPICS.forEach(t=>t.prereq.forEach(p=>{
+    if(pos[t.id]&&pos[p]){
+      const a=pos[p],b=pos[t.id];
+      s+=`<path d="M ${a.x+120} ${a.y+16} C ${a.x+160} ${a.y+16}, ${b.x-40} ${b.y+16}, ${b.x} ${b.y+16}" fill="none" stroke="#b9c4ee" stroke-width="1.6" marker-end="url(#ar)"/>`;
+    }
+  }));
+  nodes.forEach(n=>{
+    const t=TMAP[n.id], m=mastery(n.id), col=m.v==null?'#eef1fb':m.v>=85?'rgba(18,185,129,.18)':m.v>=70?'rgba(255,176,32,.2)':'rgba(255,77,94,.16)';
+    const bd=m.v==null?'#ccd4f7':m.v>=85?'#12b981':m.v>=70?'#ffb020':'#ff4d5e';
+    s+=`<g style="cursor:pointer" data-act="open-topic" data-id="${n.id}"><rect x="${n.x}" y="${n.y}" width="120" height="32" rx="9" fill="${col}" stroke="${bd}" stroke-width="1.6"/>`+
+      T(n.x+60,n.y+16,t.name.length>9?t.name.slice(0,9)+'…':t.name,{fs:11.5})+`</g>`;
+  });
+  return SVG(900,330,s);
+}
+
+/* ================= 讲解卡 ================= */
+function vLearn(){
+  const t=TMAP[App.topic]||TOPICS[0], m=mastery(t.id), u=UMAP[t.unit];
+  return `
+  <div class="crumb"><a data-act="book" data-id="${t.book}">${BOOKS[t.book].name}</a> › 第 ${u.idx} 单元 ${h(u.name)} › <b>${h(t.name)}</b></div>
+  <div class="spread" style="margin-bottom:14px">
+    <div><h1 class="title" style="font-size:24px">${h(t.name)}</h1>
+      <div class="row tiny muted" style="margin-top:6px"><span class="chip b">主线 ${t.line} · ${LINES[t.line].name}</span><span class="chip">考频 ${t.w}/5</span><span class="chip ${m.v==null?'':m.v>=85?'g':m.v>=70?'a':'r'}">掌握度 ${pct(m.v)}</span><span>${h(u.old)}</span></div>
+    </div>
+    <button class="btn ghost" data-act="go-map">返回地图</button>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>一句话本质</h3>
+      <div class="essence">${h(t.essence)}</div>
+      <h3 style="margin-top:18px"><span class="dot"></span>分步讲解</h3>
+      <ol class="steps">${t.steps.map(s=>`<li><b>${h(s[0])}：</b>${h(s[1])}</li>`).join('')}</ol>
+      <h3 style="margin-top:16px"><span class="dot"></span>高频错点</h3>
+      ${t.pitfalls.map(p=>`<div class="pitfall"><span class="x">✘</span><div>${h(p[0])}<div class="tiny muted" style="margin-top:3px">错因标签：${h(p[1])}</div></div></div>`).join('')}
+    </div>
+    <div>
+      <div class="card">
+        <h3><span class="dot"></span>图解模型</h3>
+        <div class="figbox">${t.fig()}</div>
+        <div class="figcap">${h(t.figcap)}</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><span class="dot"></span>知识网络</h3>
+        <div class="tiny muted" style="margin-bottom:6px">前置知识（不牢就先补它）</div>
+        <div class="row">${t.prereq.length?t.prereq.map(p=>`<span class="linkchip" data-act="open-topic" data-id="${p}">↖ ${h(TMAP[p].name)}</span>`).join(''):'<span class="tiny muted">本单元起点</span>'}</div>
+        <div class="tiny muted" style="margin:12px 0 6px">后续生长</div>
+        <div class="row">${t.next.length?t.next.map(p=>`<span class="linkchip" data-act="open-topic" data-id="${p}">↘ ${h(TMAP[p].name)}</span>`).join(''):'<span class="tiny muted">本册终点</span>'}</div>
+        <p class="tiny" style="margin:12px 0 0;background:#f3f5ff;padding:9px 11px;border-radius:10px">🔗 ${h(t.connect)}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-h"><h2>选难度，开始练</h2><span>每层 5 题 · 判题会定位到第一个出错的步骤</span></div>
+  <div class="tier-tabs">
+    ${[1,2,3].map(k=>`<button class="tier t${k}" data-act="start" data-id="${t.id}" data-tier="${k}">
+      <div class="t">${['','① 基础巩固','② 变式提升','③ 挑战综合'][k]} <span class="chip">${'★'.repeat(k)}</span></div>
+      <div class="d">${['','单一步骤、数字友好，先把法则用对','换情境 / 逆向反求 / 设置易错陷阱','两步以上综合、跨知识点、含单位换算'][k]}</div>
+      <div class="tiny muted" style="margin-top:6px">权重 ×${TIER_W[k]} · ${attemptsOf(t.id).filter(a=>a.tier===k).length} 题已练</div>
+    </button>`).join('')}
+  </div>`;
+}
+
+/* ================= 练习 / 测评 ================= */
+function startSession(mode,opts){
+  let items=[],title='';
+  if(mode==='practice'){ items=buildSession(opts.topic,opts.tier,5); title=TMAP[opts.topic].name+' · '+TIER_NAME[opts.tier]; }
+  if(mode==='test'){ items=buildTest(opts.unit); title='单元测评 · '+UMAP[opts.unit].name; }
+  if(mode==='diag'){ items=buildDiag(); title='入学诊断卷 · 五上五下关键知识点'; }
+  if(mode==='review'){ items=opts.items; title='错题复现 · 变式重做'; }
+  if(mode==='single'){ items=opts.items; title=opts.title||'专项练习'; }
+  App.session={mode,items,idx:0,answers:{},judged:null,results:[],t0:Date.now(),title,unit:opts.unit,topic:opts.topic,tier:opts.tier};
+  go('practice');
+}
+function vPractice(){
+  const se=App.session;
+  if(!se) return `<div class="card empty">还没有进行中的练习。<div style="margin-top:12px"><button class="btn" data-act="start-rec">开始今日训练</button></div></div>`;
+  if(se.idx>=se.items.length) return vReport();
+  const it=se.items[se.idx], j=se.judged;
+  return `
+  <div class="spread" style="margin-bottom:12px">
+    <div><div class="crumb" style="margin:0">${h(se.title)}</div>
+      <div class="row tiny muted" style="margin-top:4px"><span class="chip ${it.tier===1?'g':it.tier===2?'a':'p'}">${TIER_NAME[it.tier]} ★${'★'.repeat(it.tier-1)}</span>
+      <span class="chip b">${h(TMAP[it.topic].name)}</span><span id="timer" class="mono">00:00</span></div></div>
+    <button class="btn ghost sm" data-act="quit">退出练习</button>
+  </div>
+  <div class="card">
+    <div class="qhead"><b style="font-size:15px">第 ${se.idx+1} / ${se.items.length} 题</b>
+      <div class="qdots">${se.items.map((x,i)=>`<i class="${i<se.idx?(se.results[i]&&se.results[i].score>=1?'done':'bad'):i===se.idx?'cur':''}"></i>`).join('')}</div>
+    </div>
+    <div class="stem">${it.stem}</div>
+    ${it.fig?`<div class="figbox" style="margin-bottom:14px">${it.fig}</div>`:''}
+    <div id="steps">
+      ${it.steps.map((st,i)=>stepHtml(st,i,j)).join('')}
+    </div>
+    ${j?verdictHtml(it,j):`<div class="row" style="margin-top:14px"><button class="btn" data-act="submit">提交批改</button><span class="tiny muted">按 Enter 也可以提交 · 不用一次做完，写几步算几步</span></div>`}
+  </div>`;
+}
+function stepHtml(st,i,j){
+  const r=j?j.res[i]:null;
+  const cls=j?(r.ok===1?'ok':'bad'+(j.firstBad===i?' firstbad':'')):'';
+  let input='';
+  const dis=j?'disabled':'';
+  const val=App.session.answers[i];
+  if(st.kind==='choice'){
+    input=`<div class="row">${st.options.map(o=>{
+      let c='opt'; if(j){ if(o===st.answer) c+=' ok'; else if(o===r.given) c+=' bad'; } else if(val===o) c+=' sel';
+      return `<button class="${c}" data-act="opt" data-i="${i}" data-v="${h(o)}" ${j?'disabled':''}>${h(o)}</button>`}).join('')}</div>`;
+  } else if(st.kind==='frac'){
+    input=`<div class="row"><span class="frac"><input class="num" data-i="${i}" data-part="n" inputmode="numeric" ${dis} value="${j?h(String(r.given).split('/')[0]):h(val&&val.n||'')}"><span class="fl"></span><input class="den" data-i="${i}" data-part="d" inputmode="numeric" ${dis} value="${j?h(String(r.given).split('/')[1]):h(val&&val.d||'')}"></span>
+      <span class="tiny muted">填最简分数</span></div>`;
+  } else {
+    input=`<div class="row"><input class="ans ${st.kind==='text'?'wide':''}" data-i="${i}" inputmode="decimal" ${dis} value="${j?h(r.given):h(val||'')}" placeholder="?">${st.suffix?`<span class="unit-suffix">${h(st.suffix)}</span>`:''}</div>`;
+  }
+  return `<div class="stepq ${cls}">
+    <div class="lab"><span class="n">${i+1}</span><span>${h(st.label)}</span>${j?`<span style="margin-left:auto;font-weight:800;color:${r.ok===1?'#12b981':'#ff4d5e'}">${r.ok===1?'✓':r.ok===.5?'半对':'✗'}</span>`:''}</div>
+    ${input}
+    ${j&&r.ok<1?`<div class="tiny" style="margin-top:7px;color:#a80f1e">正确答案：<b>${h(r.expect)}</b>${st.hint?' · 提示：'+h(st.hint):''}</div>`:''}
+  </div>`;
+}
+function se_mode_allows(){ const m=App.session&&App.session.mode; return m==='practice'||m==='single'; }
+function verdictHtml(it,j){
+  const t=TMAP[it.topic], bad=j.firstBad, tag=bad>=0?it.steps[bad].tag:null;
+  const pre=bad>=0&&t.prereq.length?t.prereq[0]:null;
+  return `<div class="verdict ${j.ok?'good':'bad'}">
+    <h4>${j.ok?'✅ 全对！步骤也写对了':j.score===.5?'🟡 结果对，但没化成最简分数':'❌ 第 '+(bad+1)+' 步出错了'}</h4>
+    ${!j.ok?`<div class="tagline"><span class="chip r">错因：${h(tag||'计算失误')}</span>${pre?`<span class="chip b" style="cursor:pointer" data-act="open-topic" data-id="${pre}">回溯前置：${h(TMAP[pre].name)} ↗</span>`:''}</div>`:''}
+    <div style="margin-top:10px">
+      <div class="tiny muted" style="margin-bottom:4px">完整过程</div>
+      ${it.solution.map((s,i)=>`<div class="solstep"><span class="k">步${i+1}</span><span>${h(s)}</span></div>`).join('')}
+    </div>
+    ${it.figAfter?`<div class="figbox" style="margin-top:12px">${it.figAfter}</div>`:''}
+    <div class="row" style="margin-top:14px">
+      <button class="btn" data-act="next">${App.session.idx+1>=App.session.items.length?'查看本轮报告 ▶':'下一题 ▶'}</button>
+      ${!j.ok&&se_mode_allows()?`<button class="btn amber" data-act="variant">同类变式再来 2 题</button><button class="btn ghost" data-act="open-topic" data-id="${it.topic}">回讲解卡</button>`:''}
+    </div>
+  </div>`;
+}
+function vReport(){
+  const se=App.session, n=se.items.length;
+  const ok=se.results.filter(r=>r.score>=1).length;
+  const score=Math.round(ok/n*100);
+  const byTopic={};
+  se.items.forEach((it,i)=>{ const r=se.results[i]||{score:0}; (byTopic[it.topic]=byTopic[it.topic]||[]).push(r.score); });
+  const dims=Object.keys(byTopic).map(k=>({label:TMAP[k].name.slice(0,6),v:Math.round(byTopic[k].reduce((a,b)=>a+b,0)/byTopic[k].length*100)}));
+  const tags={}; se.items.forEach((it,i)=>{const r=se.results[i]; if(r&&r.firstBad>=0){const tg=it.steps[r.firstBad].tag; tags[tg]=(tags[tg]||0)+1;}});
+  const tagItems=Object.keys(tags).map(k=>({label:k,v:tags[k],color:TAGS[k]}));
+  const dur=Math.round((Date.now()-se.t0)/1000);
+  return `
+  <div class="hero"><div class="spread">
+    <div><h2>${score>=85?'🎉 太棒了，这一轮达到熟练！':score>=70?'👍 基本掌握，再练几题就稳了':'💪 找到漏洞了，正是进步的开始'}</h2>
+      <p>${h(se.title)} · 用时 ${Math.floor(dur/60)} 分 ${dur%60} 秒 · 正确 ${ok}/${n}</p></div>
+    <div>${Chart.ring(score,140,'本轮得分')}</div>
+  </div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3><span class="dot"></span>逐知识点得分</h3>
+      <div class="chart-wrap">${dims.length>2?Chart.radar(dims,280):Chart.hbars(dims.map(d=>({label:d.label,v:d.v,suffix:'%',color:d.v>=85?'#12b981':d.v>=70?'#ffb020':'#ff4d5e'})))}</div>
+    </div>
+    <div class="card"><h3><span class="dot"></span>本轮错因分布</h3>
+      ${tagItems.length?`<div class="chart-wrap">${Chart.hbars(tagItems)}</div>`:'<div class="empty">本轮没有错误，保持！</div>'}
+      <h3 style="margin-top:14px"><span class="dot"></span>下一步建议</h3>
+      <ol class="steps">${reportAdvice(se).map(a=>`<li>${a}</li>`).join('')}</ol>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot"></span>逐题回顾</h3>
+    ${se.items.map((it,i)=>{const r=se.results[i]||{};return `
+      <div class="mrow ${r.score>=1?'grad':''}" style="border-left-color:${r.score>=1?'#12b981':'#ff4d5e'}">
+        <div class="q">${i+1}. ${it.stem}</div>
+        <div class="mt"><span class="chip ${it.tier===1?'g':it.tier===2?'a':'p'}">${TIER_NAME[it.tier]}</span><span class="chip b">${h(TMAP[it.topic].name)}</span>
+        ${r.firstBad>=0?`<span class="chip r">第 ${r.firstBad+1} 步 · ${h(it.steps[r.firstBad].tag)}</span>`:'<span class="chip g">全对</span>'}</div>
+      </div>`}).join('')}
+    <div class="row" style="margin-top:12px">
+      <button class="btn" data-act="start-rec">继续今日训练</button>
+      <button class="btn ghost" data-act="go-wrong">去错题本</button>
+      <button class="btn ghost" data-act="go-board">看掌握度看板</button>
+      <button class="btn pink" data-act="print-report">${ICON.print} 打印本轮报告</button>
+    </div>
+  </div>`;
+}
+function reportAdvice(se){
+  const out=[];
+  const bad=se.items.filter((it,i)=>se.results[i]&&se.results[i].score<1);
+  const byT={}; bad.forEach(it=>byT[it.topic]=(byT[it.topic]||0)+1);
+  Object.keys(byT).sort((a,b)=>byT[b]-byT[a]).slice(0,3).forEach(tid=>{
+    const t=TMAP[tid];
+    out.push('重学 <b>'+h(t.name)+'</b> 的讲解卡，再做 5 道变式题（'+h(t.pitfalls[0][0])+'）');
+  });
+  if(!out.length) out.push('本轮全对，可以挑战 ★★★ 层，或直接做下一个单元的测评。');
+  out.push('明天开始系统会按 1 / 3 / 7 / 15 天推送这些错题的<b>变式题</b>，连对 2 次才算攻克。');
+  return out;
+}
+function bindPractice(){
+  const se=App.session; if(!se||se.idx>=se.items.length) return;
+  $$('#steps input').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const i=inp.dataset.i;
+      if(inp.dataset.part){ se.answers[i]=se.answers[i]||{}; se.answers[i][inp.dataset.part]=inp.value; }
+      else se.answers[i]=inp.value;
+    });
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(!se.judged) doSubmit(); } });
+  });
+  const first=$$('#steps input')[0]; if(first&&!se.judged) first.focus();
+}
+function doSubmit(){
+  const se=App.session, it=se.items[se.idx];
+  if(se.judged) return;
+  const j=judgeItem(it,se.answers);
+  se.judged=j; se.results[se.idx]=j;
+  record(it,j,se.mode==='practice'?'practice':se.mode,se.answers);
+  if(it._wid){ const w=S.wrong.find(x=>x.id===it._wid); if(w) reviewResult(w,j.ok); }
+  Sfx.play(j.ok?'ok':'no');
+  render();
+  const v=$('.verdict'); if(v) v.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function nextQ(){
+  const se=App.session;
+  se.idx++; se.answers={}; se.judged=null;
+  if(se.idx>=se.items.length){
+    if(se.mode==='test'){
+      const ok=se.results.filter(r=>r.score>=1).length;
+      S.tests.push({ts:Date.now(),unit:se.unit,score:ok,total:se.items.length,dur:Math.round((Date.now()-se.t0)/1000),
+        detail:se.items.map((it,i)=>({topic:it.topic,ok:se.results[i].score>=1,tier:it.tier}))});
+      Store.save(S);
+    }
+    if(se.mode==='diag'){ S.diagDone=true; Store.save(S); }
+    if(se.results.filter(r=>r.score>=1).length/se.items.length>=.85){ Sfx.play('win'); confetti(); }
+  }
+  render();
+}
+function updateTimer(){
+  if(App.timer){ clearInterval(App.timer); App.timer=null; }
+  if(App.page!=='practice'||!App.session||App.session.idx>=App.session.items.length) return;
+  const tick=()=>{ const el=$('#timer'); if(!el){clearInterval(App.timer);App.timer=null;return;}
+    const s=Math.round((Date.now()-App.session.t0)/1000);
+    el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+  tick(); App.timer=setInterval(tick,1000);
+}
+
+/* ================= 图形实验室 ================= */
+const THEMES={blue:['#3b6dff','#f0479c','rgba(59,109,255,.18)'],green:['#12b981','#ffb020','rgba(18,185,129,.2)'],
+  magenta:['#f0479c','#8b5cf6','rgba(240,71,156,.18)'],amber:['#ff7a45','#3b6dff','rgba(255,176,32,.22)'],cyan:['#22d3ee','#8b5cf6','rgba(34,211,238,.2)']};
+function labFigure(){
+  const L=App.lab, th=THEMES[L.theme]||THEMES.blue;
+  const save=[C.blue,C.magenta,C.fillA];
+  C.blue=th[0]; C.magenta=th[1]; C.fillA=th[2];
+  let svg='',read=[];
+  const u=L.unit;
+  try{
+    if(L.shape==='par'){
+      svg=Fig.parallelogram({b:L.b,h:L.h,slant:L.slant,grid:L.grid,showHeight:L.labels,cut:L.cut,animate:L.anim,scale:L.scale,unit:u,area:L.labels});
+      read=[['底',L.b+' '+u],['高',L.h+' '+u],['面积',rd(L.b*L.h,2)+' '+u+'²'],['等面积长方形',L.b+' × '+L.h]];
+    } else if(L.shape==='tri'){
+      svg=Fig.triangle({b:L.b,h:L.h,apex:L.slant,grid:L.grid,showHeight:L.labels,double:L.cut,scale:L.scale,unit:u,area:L.labels});
+      read=[['底',L.b+' '+u],['高',L.h+' '+u],['面积',rd(L.b*L.h/2,2)+' '+u+'²'],['倍拼平行四边形',rd(L.b*L.h,2)+' '+u+'²']];
+    } else if(L.shape==='trap'){
+      svg=Fig.trapezoid({a:L.a,b:L.b,h:L.h,grid:L.grid,showHeight:L.labels,double:L.cut,scale:L.scale,unit:u,area:L.labels});
+      read=[['上底',L.a+' '+u],['下底',L.b+' '+u],['高',L.h+' '+u],['面积',rd((L.a+L.b)*L.h/2,2)+' '+u+'²']];
+    } else if(L.shape==='comp'){
+      svg=Fig.composite({kind:'house',w:L.b,h:L.h,th:L.a,scale:L.scale,showArea:L.labels});
+      read=[['长方形',rd(L.b*L.h,2)+' m²'],['三角形',rd(L.b*L.a/2,2)+' m²'],['合计',rd(L.b*L.h+L.b*L.a/2,2)+' m²']];
+    } else if(L.shape==='cube'){
+      svg=Fig.cuboid({l:L.b,w:L.a,h:L.h,mode:L.cut?'net':'solid',cubes:L.grid,scale:L.scale,unit:u,result:L.labels?('V='+L.b*L.a*L.h+' '+u+'³'):''});
+      read=[['长×宽×高',L.b+'×'+L.a+'×'+L.h],['体积',L.b*L.a*L.h+' '+u+'³'],['表面积',2*(L.b*L.a+L.b*L.h+L.a*L.h)+' '+u+'²'],['棱长总和',4*(L.b+L.a+L.h)+' '+u]];
+    } else if(L.shape==='motion'){
+      svg=Fig.motion({mode:L.cut?'rotate':'translate',n:12,dx:L.slant,dy:L.a-1,angle:L.angle,cx:6,cy:6,scale:L.scale});
+      read=[['运动方式',L.cut?'绕 O 旋转 '+L.angle+'°':'平移 ('+L.slant+', '+(L.a-1)+')'],['形状大小','不变'],['对应点距离','相等']];
+    } else if(L.shape==='views'){
+      const g=[[Math.max(1,Math.round(L.h/2)),Math.max(1,Math.round(L.a/2))],[Math.max(1,Math.round(L.slant)),1]];
+      svg=Fig.views({grid:g,show:['front','left','top'],scale:L.scale});
+      read=[['小正方体总数',g.flat().reduce((a,b)=>a+b,0)],['正面列数',g[0].length],['最高层数',Math.max(...g.flat())]];
+    } else {
+      svg=Fig.fracBar({parts:Math.max(2,L.b),shaded:Math.max(1,L.a),parts2:Math.max(2,L.b*2),shaded2:Math.max(1,L.a*2),label:L.a+'/'+L.b,label2:(L.a*2)+'/'+(L.b*2)+'（相等）'});
+      read=[['分数',L.a+'/'+L.b],['分数单位','1/'+L.b],['基本性质','分子分母同 ×2'],['小数',rd(L.a/L.b,4)]];
+    }
+  } finally { C.blue=save[0]; C.magenta=save[1]; C.fillA=save[2]; }
+  return {svg,read};
+}
+function vLab(){
+  const L=App.lab, f=labFigure();
+  const shapes=[['par','平行四边形'],['tri','三角形'],['trap','梯形'],['comp','组合图形'],['cube','长方体 / 正方体'],['motion','图形的运动'],['views','观察物体'],['frac','分数模型']];
+  const sl=(k,label,min,max,step,val)=>`<div class="fld"><label>${label}<b>${val}</b></label><input type="range" data-lab="${k}" min="${min}" max="${max}" step="${step||1}" value="${val}"></div>`;
+  const sw=(k,label,on)=>`<div class="sw ${on?'on':''}" data-lab-toggle="${k}"><span>${label}</span><span class="tg"></span></div>`;
+  return `
+  <h1 class="title">图形实验室 · <em>拖一拖，看懂公式怎么来的</em></h1>
+  <p class="sub">所有图形都是实时生成的 SVG。改参数 → 图立刻变 → 面积/体积同步算给你看，还能“按当前图形出题”。</p>
+  <div class="lab-wrap">
+    <div class="ctrl">
+      <h3>控制台</h3><div class="hint">14 个控件全部实时生效</div>
+      <div class="fld"><label>图形类型</label><select data-lab="shape">${shapes.map(s=>`<option value="${s[0]}" ${L.shape===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
+      ${sl('b',L.shape==='cube'?'长':L.shape==='frac'?'分母':'底 / 下底',2,14,1,L.b)}
+      ${sl('h',L.shape==='cube'?'高':'高',1,12,1,L.h)}
+      ${sl('a',L.shape==='trap'?'上底':L.shape==='cube'?'宽':L.shape==='frac'?'分子':'辅助量 1',1,12,1,L.a)}
+      ${sl('slant',L.shape==='tri'?'顶点水平位置':'斜移 / 水平平移',0,8,1,L.slant)}
+      ${sl('scale','图形缩放',18,46,1,L.scale)}
+      ${L.shape==='motion'?sl('angle','旋转角度',0,360,45,L.angle):''}
+      <div class="fld"><label>长度单位</label><select data-lab="unit">${['cm','dm','m'].map(x=>`<option ${L.unit===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="fld"><label>配色主题</label><select data-lab="theme">${Object.keys(THEMES).map(t=>`<option value="${t}" ${L.theme===t?'selected':''}>${{blue:'电光蓝',green:'几何绿',magenta:'品红',amber:'琥珀',cyan:'青蓝'}[t]}</option>`).join('')}</select></div>
+      ${sw('grid','网格 / 单位小方块',L.grid)}
+      ${sw('labels','标注底、高与结果',L.labels)}
+      ${sw('cut',L.shape==='cube'?'展开图模式':L.shape==='motion'?'旋转模式':'转化演示（剪拼 / 倍拼）',L.cut)}
+      ${sw('anim','动画演示',L.anim)}
+      <div class="btnrow">
+        <button class="btn sm ghost" data-act="lab-rand">🎲 随机</button>
+        <button class="btn sm ghost" data-act="lab-reset">↺ 重置</button>
+      </div>
+      <div class="btnrow">
+        <button class="btn sm lime" data-act="lab-quiz">按此图出题</button>
+        <button class="btn sm amber" data-act="lab-svg">${ICON.down} SVG</button>
+      </div>
+      <div class="btnrow"><button class="btn sm ghost" data-act="lab-copy">复制 SVG 源码</button></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="spread"><h3 style="margin:0"><span class="dot"></span>${shapes.find(s=>s[0]===L.shape)[1]}</h3>
+          <span class="tiny muted">拖动左侧滑块，观察什么变了、什么没变</span></div>
+        <div class="figbox" id="labFig" style="margin-top:12px;min-height:300px">${f.svg}</div>
+        <div class="readout">${f.read.map(r=>`<div class="m"><div class="k">${h(r[0])}</div><div class="v">${h(r[1])}</div></div>`).join('')}</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><span class="dot"></span>这个图形背后的“大想法”</h3>
+        <ol class="steps">
+          <li><b>转化：</b>不会算的图形，想办法变成会算的图形。平行四边形剪拼成长方形，三角形、梯形倍拼成平行四边形。</li>
+          <li><b>不变量：</b>剪拼、平移、旋转都不改变面积；这就是公式成立的依据。</li>
+          <li><b>对应：</b>底和高必须互相垂直对应，长方体的长宽高对应三组不同的面。</li>
+          <li><b>单位：</b>长度单位是一维、面积是二维（进率 100）、体积是三维（进率 1000）。</li>
+        </ol>
+      </div>
+    </div>
+  </div>`;
+}
+function bindLab(){
+  $$('[data-lab]').forEach(el=>{
+    el.addEventListener('input',()=>{
+      const k=el.dataset.lab, v=el.type==='range'?Number(el.value):el.value;
+      App.lab[k]=v;
+      if(k==='a'&&App.lab.shape==='frac'&&App.lab.a>App.lab.b) App.lab.a=App.lab.b;
+      refreshLab();
+    });
+  });
+  $$('[data-lab-toggle]').forEach(el=>el.addEventListener('click',()=>{ const k=el.dataset.labToggle; App.lab[k]=!App.lab[k]; render(); }));
+}
+function refreshLab(){
+  const f=labFigure();
+  const box=$('#labFig'); if(box) box.innerHTML=f.svg;
+  const ro=$('.readout'); if(ro) ro.innerHTML=f.read.map(r=>`<div class="m"><div class="k">${h(r[0])}</div><div class="v">${h(r[1])}</div></div>`).join('');
+  $$('.ctrl label b').forEach(()=>{});
+  $$('[data-lab]').forEach(el=>{ if(el.type==='range'){ const lb=el.parentElement.querySelector('b'); if(lb) lb.textContent=el.value; } });
+}
+function labQuiz(){
+  const L=App.lab; let it=null;
+  if(L.shape==='par'||L.shape==='tri'||L.shape==='trap'){
+    const tid=L.shape==='par'?'areapar':L.shape==='tri'?'areatri':'areatrap';
+    it=makeItem(tid,2);
+    const b=L.b,hh=L.h,a=Math.min(L.a,L.b-1)||3;
+    if(L.shape==='par'){ it.fig=Fig.parallelogram({b,h:hh,slant:L.slant,unit:L.unit}); it.steps=[K('面积公式是',['底 × 高','底 × 高 ÷ 2','(底+高)×2','底 × 斜边'],'底 × 高','公式用错',''),N('面积 = ?',rd(b*hh,2),'公式用错','',' '+L.unit+'²')]; it.solution=['S = '+b+'×'+hh+' = '+rd(b*hh,2)+' '+L.unit+'²']; }
+    if(L.shape==='tri'){ it.fig=Fig.triangle({b,h:hh,apex:L.slant,unit:L.unit}); it.steps=[N('底×高 = ?',b*hh,'公式用错',''),N('面积 = ?',rd(b*hh/2,2),'公式用错','别忘了 ÷2',' '+L.unit+'²')]; it.solution=['S = '+b+'×'+hh+'÷2 = '+rd(b*hh/2,2)+' '+L.unit+'²']; }
+    if(L.shape==='trap'){ it.fig=Fig.trapezoid({a,b,h:hh,unit:L.unit}); it.steps=[N('上底+下底 = ?',a+b,'公式用错',''),N('面积 = ?',rd((a+b)*hh/2,2),'公式用错','÷2',' '+L.unit+'²')]; it.solution=['S = ('+a+'+'+b+')×'+hh+'÷2 = '+rd((a+b)*hh/2,2)+' '+L.unit+'²']; }
+    it.stem='【实验室出题】求下面图形的面积（单位：'+L.unit+'）。';
+  } else if(L.shape==='cube'){
+    it=makeItem('volume',2);
+    it.fig=Fig.cuboid({l:L.b,w:L.a,h:L.h,cubes:true,unit:L.unit});
+    it.stem='【实验室出题】这个长方体长 '+L.b+' '+L.unit+'、宽 '+L.a+' '+L.unit+'、高 '+L.h+' '+L.unit+'，求体积与表面积。';
+    it.steps=[N('体积 = ?',L.b*L.a*L.h,'公式用错','',' '+L.unit+'³'),N('表面积 = ?',2*(L.b*L.a+L.b*L.h+L.a*L.h),'公式用错','',' '+L.unit+'²')];
+    it.solution=['V = '+L.b+'×'+L.a+'×'+L.h+' = '+L.b*L.a*L.h,'S = ('+L.b*L.a+'+'+L.b*L.h+'+'+L.a*L.h+')×2 = '+2*(L.b*L.a+L.b*L.h+L.a*L.h)];
+  } else { it=makeItem(recommend().id,2); }
+  startSession('single',{items:[it],title:'图形实验室 · 专项题'});
+}
+function downloadSVG(){
+  const svg=labFigure().svg;
+  try{
+    const blob=new Blob([svg],{type:'image/svg+xml'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='图形-'+App.lab.shape+'.svg';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    toast('SVG 已导出');
+  }catch(e){ copySVG(); }
+}
+function copySVG(){
+  const svg=labFigure().svg;
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(svg).then(()=>toast('SVG 源码已复制'),()=>fallbackCopy(svg));
+  else fallbackCopy(svg);
+}
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('SVG 源码已复制'); }catch(e){ toast('复制失败，可改用导出 SVG'); }
+  ta.remove();
+}
+
+/* ================= 错题本 ================= */
+function wrongList(){
+  const f=App.wf; let list=S.wrong.slice();
+  if(f.book!=='all') list=list.filter(w=>TMAP[w.topic]&&TMAP[w.topic].book===f.book);
+  if(f.tag!=='all') list=list.filter(w=>w.tag===f.tag);
+  if(f.status==='due') list=list.filter(w=>!w.grad&&w.next<=Date.now());
+  if(f.status==='open') list=list.filter(w=>!w.grad);
+  if(f.status==='grad') list=list.filter(w=>w.grad);
+  if(f.q) list=list.filter(w=>(w.stem+TMAP[w.topic].name+(w.tag||'')).toLowerCase().includes(f.q.toLowerCase()));
+  if(f.sort==='new') list.sort((a,b)=>b.ts-a.ts);
+  if(f.sort==='old') list.sort((a,b)=>a.ts-b.ts);
+  if(f.sort==='topic') list.sort((a,b)=>TMAP[a.topic].name.localeCompare(TMAP[b.topic].name,'zh'));
+  if(f.sort==='stage') list.sort((a,b)=>a.stage-b.stage);
+  return list;
+}
+function vWrong(){
+  const list=wrongList(), due=dueWrong();
+  const byTopic={}; S.wrong.filter(w=>!w.grad).forEach(w=>byTopic[w.topic]=(byTopic[w.topic]||0)+1);
+  const topicItems=Object.keys(byTopic).sort((a,b)=>byTopic[b]-byTopic[a]).slice(0,6).map(k=>({label:TMAP[k].name.slice(0,8),v:byTopic[k],color:'#f0479c'}));
+  const tagItems=tagStats().slice(0,6);
+  return `
+  <h1 class="title">错题本 · <em>不是抄题，是复现引擎</em></h1>
+  <p class="sub">错题按 1 / 3 / 7 / 15 天自动到期，每次推的是<b>换了数字的变式题</b>；连续做对 2 次才标记“已攻克”。</p>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card kpi"><div class="v">${S.wrong.length}</div><div class="l">累计错题</div></div>
+    <div class="card kpi"><div class="v" style="background:linear-gradient(120deg,#ff4d5e,#f0479c);-webkit-background-clip:text;background-clip:text">${due.length}</div><div class="l">今日到期</div></div>
+    <div class="card kpi"><div class="v" style="background:linear-gradient(120deg,#12b981,#a3e635);-webkit-background-clip:text;background-clip:text">${S.wrong.filter(w=>w.grad).length}</div><div class="l">已攻克</div></div>
+    <div class="card kpi"><div class="v">${S.wrong.filter(w=>!w.grad).length}</div><div class="l">仍在复现中</div></div>
+  </div>
+  <div class="row" style="margin-bottom:14px">
+    <button class="btn ${due.length?'lime':'ghost'}" data-act="review-due" ${due.length?'':'disabled'}>▶ 开始今日复现（${due.length} 题）</button>
+    <button class="btn ghost" data-act="print-wrong">${ICON.print} 打印错题重做卷</button>
+    <button class="btn ghost" data-act="print-answers">${ICON.print} 打印家长答案版</button>
+    <button class="btn ghost sm" data-act="sel-all">全选/取消</button>
+    <button class="btn pink sm" data-act="del-sel">删除所选</button>
+  </div>
+  <div class="card">
+    <div class="filters">
+      <select data-wf="book"><option value="all">全部册次</option><option value="5a" ${App.wf.book==='5a'?'selected':''}>五年级上册</option><option value="5b" ${App.wf.book==='5b'?'selected':''}>五年级下册</option></select>
+      <select data-wf="status"><option value="due" ${App.wf.status==='due'?'selected':''}>今日到期</option><option value="open" ${App.wf.status==='open'?'selected':''}>未攻克</option><option value="grad" ${App.wf.status==='grad'?'selected':''}>已攻克</option><option value="all" ${App.wf.status==='all'?'selected':''}>全部</option></select>
+      <select data-wf="tag"><option value="all">全部错因</option>${Object.keys(TAGS).map(t=>`<option ${App.wf.tag===t?'selected':''}>${t}</option>`).join('')}</select>
+      <select data-wf="sort"><option value="new">最新优先</option><option value="old" ${App.wf.sort==='old'?'selected':''}>最早优先</option><option value="topic" ${App.wf.sort==='topic'?'selected':''}>按知识点</option><option value="stage" ${App.wf.sort==='stage'?'selected':''}>按复现进度</option></select>
+      <input data-wf="q" placeholder="搜索题干 / 知识点…" value="${h(App.wf.q)}">
+      <span class="tiny muted">共 ${list.length} 条</span>
+    </div>
+    ${list.length?list.map(w=>{
+      const t=TMAP[w.topic], days=Math.ceil((w.next-Date.now())/DAY);
+      return `<div class="mrow ${w.grad?'grad':''}" data-act="wrong-detail" data-id="${w.id}">
+        <div class="row" style="align-items:flex-start">
+          <input type="checkbox" data-sel="${w.id}" ${App.wsel[w.id]?'checked':''} style="margin-top:4px;width:17px;height:17px;accent-color:#3b6dff">
+          <div style="flex:1">
+            <div class="q">${w.stem}</div>
+            <div class="mt">
+              <span class="chip b">${h(t.name)}</span>
+              <span class="chip ${w.tier===1?'g':w.tier===2?'a':'p'}">${TIER_NAME[w.tier]}</span>
+              <span class="chip r">${h(w.tag||'计算失误')}</span>
+              <span>第 ${(w.wrongStep==null?0:w.wrongStep)+1} 步出错</span>
+              <span>你的答案：${h(String(w.given[w.wrongStep]||'—'))}</span>
+              ${w.grad?'<span class="chip g">已攻克 ✓✓</span>':`<span class="chip ${days<=0?'a':''}">${days<=0?'今天到期':days+' 天后复现'} · 连对 ${w.stage}/2</span>`}
+            </div>
+          </div>
+        </div>
+      </div>`}).join(''):`<div class="empty">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#7b839f" stroke-width="1.5"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+        <div>这个筛选条件下没有错题。${App.wf.status==='due'?'今天没有到期的错题，去练新知识点吧！':''}</div>
+        <div style="margin-top:12px"><button class="btn ghost sm" data-act="wf-all">查看全部错题</button></div></div>`}
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3><span class="dot"></span>错题集中在哪些知识点</h3><div class="chart-wrap">${topicItems.length?Chart.hbars(topicItems):'<div class="empty">暂无数据</div>'}</div></div>
+    <div class="card"><h3><span class="dot"></span>错因分布（决定补什么）</h3><div class="chart-wrap">${tagItems.length?Chart.hbars(tagItems):'<div class="empty">暂无数据</div>'}</div>
+      <p class="tiny muted">“计算失误”练速度与检查；“概念/法则”类必须回讲解卡重学——两种处方完全不同。</p></div>
+  </div>`;
+}
+function bindWrong(){
+  $$('[data-wf]').forEach(el=>el.addEventListener('change',()=>{ App.wf[el.dataset.wf]=el.value; render(); }));
+  const q=$('[data-wf="q"]');
+  if(q) q.addEventListener('input',()=>{ App.wf.q=q.value; const l=wrongList(); clearTimeout(q._t); q._t=setTimeout(()=>{render(); const n=$('[data-wf="q"]'); if(n){n.focus(); n.setSelectionRange(n.value.length,n.value.length);} },350); });
+  $$('[data-sel]').forEach(c=>c.addEventListener('click',e=>{ e.stopPropagation(); App.wsel[c.dataset.sel]=c.checked; }));
+}
+function wrongModal(id){
+  const w=S.wrong.find(x=>x.id===id); if(!w) return;
+  const t=TMAP[w.topic];
+  openModal(h(t.name)+' · 错题详情',`
+    <div class="stem">${w.stem}</div>
+    ${w.fig?`<div class="figbox" style="margin-bottom:12px">${w.fig}</div>`:''}
+    ${w.steps.map((st,i)=>`<div class="stepq ${i===w.wrongStep?'bad firstbad':'ok'}">
+      <div class="lab"><span class="n">${i+1}</span><span>${h(st.label)}</span></div>
+      <div class="tiny">你的答案：<b style="color:${i===w.wrongStep?'#ff4d5e':'#12b981'}">${h(String(w.given[i]))}</b> · 正确答案：<b>${h(st.kind==='frac'?st.n+'/'+st.d:st.answer)}</b></div>
+      ${i===w.wrongStep&&st.hint?`<div class="tiny" style="margin-top:5px;color:#a80f1e">提示：${h(st.hint)}</div>`:''}
+    </div>`).join('')}
+    <div class="verdict bad" style="margin-top:12px"><h4>正确过程</h4>${w.solution.map((s,i)=>`<div class="solstep"><span class="k">步${i+1}</span><span>${h(s)}</span></div>`).join('')}
+      <div class="tagline"><span class="chip r">${h(w.tag||'')}</span><span class="chip">复现进度 ${w.stage}/2</span><span class="chip">${w.grad?'已攻克':new Date(w.next).toLocaleDateString('zh-CN')+' 再次复现'}</span></div>
+    </div>
+    ${w.figAfter?`<div class="figbox" style="margin-top:12px">${w.figAfter}</div>`:''}
+    <div class="row" style="margin-top:14px">
+      <button class="btn" data-act="redo-wrong" data-id="${w.id}">做一道变式题</button>
+      <button class="btn lime" data-act="grad-wrong" data-id="${w.id}">标记已掌握</button>
+      <button class="btn ghost" data-act="open-topic" data-id="${w.topic}">回讲解卡</button>
+      <button class="btn ghost" data-act="del-wrong" data-id="${w.id}">删除</button>
+    </div>`);
+}
+function openModal(title,body){
+  $('#modalTitle').innerHTML=title; $('#modalBody').innerHTML=body; $('#scrim').classList.add('on');
+}
+function closeModal(){ $('#scrim').classList.remove('on'); }
+
+/* ================= 测评看板 ================= */
+function vBoard(){
+  const b5a=bookStat('5a'), b5b=bookStat('5b');
+  const tags=tagStats();
+  const cells=TOPICS.map(t=>{const m=mastery(t.id);return {t,m}});
+  return `
+  <h1 class="title">测评看板 · <em>家长一眼看懂哪里漏</em></h1>
+  <p class="sub">掌握度 = Σ(难度权重 × 得分 × 时间衰减) ÷ Σ(难度权重 × 时间衰减)；30 天不碰权重减半，防止“虚假掌握”。作答不足 4 题显示未测评。</p>
+  <div class="row" style="margin-bottom:16px">
+    <button class="btn" data-act="diag">入学诊断卷（18 题）</button>
+    <button class="btn ghost" data-act="print-week">${ICON.print} 打印本周周报</button>
+    <button class="btn ghost" data-act="export">${ICON.down} 导出学习数据</button>
+    <button class="btn ghost" data-act="import">${ICON.up} 导入数据</button>
+    <button class="btn ghost sm" data-act="reset">重置全部数据</button>
+    ${Store.persistent?'':'<span class="chip a">预览沙箱：数据仅存于本次会话，请下载 HTML 到本地使用</span>'}
+  </div>
+  <div class="grid g4">
+    <div class="card" style="text-align:center">${Chart.ring(b5a||0,140,'五上掌握度',TOPICS.filter(t=>t.book==='5a').length+' 个知识点')}</div>
+    <div class="card" style="text-align:center">${Chart.ring(b5b||0,140,'五下掌握度',TOPICS.filter(t=>t.book==='5b').length+' 个知识点')}</div>
+    <div class="card" style="text-align:center">${Chart.ring(Math.round(S.wrong.filter(w=>w.grad).length/Math.max(1,S.wrong.length)*100),140,'错题攻克率',S.wrong.length+' 道累计')}</div>
+    <div class="card" style="text-align:center">${Chart.ring(Math.min(100,streak()*10),140,'坚持度','连续 '+streak()+' 天')}</div>
+  </div>
+
+  <div class="section-h"><h2>掌握度热力图</h2><span>点击任意格子进入讲解卡</span></div>
+  ${['5a','5b'].map(b=>`
+    <div class="card" style="margin-bottom:14px">
+      <h3><span class="dot"></span>${BOOKS[b].name} <span class="tiny muted">${BOOKS[b].tag}</span></h3>
+      <div class="heat" style="grid-template-columns:repeat(auto-fill,minmax(132px,1fr))">
+        ${cells.filter(c=>c.t.book===b).map(c=>{
+          const v=c.m.v, bg=v==null?'#eef0f7':v>=85?'rgba(18,185,129,.22)':v>=70?'rgba(255,176,32,.24)':'rgba(255,77,94,.20)';
+          const bd=v==null?'#dfe3f2':v>=85?'#12b981':v>=70?'#ffb020':'#ff4d5e';
+          return `<div class="cell" style="background:${bg};border-color:${bd}" data-act="open-topic" data-id="${c.t.id}">
+            <div class="pc">${v==null?'—':v+'%'}</div><div class="nm">U${UMAP[c.t.unit].idx} ${h(c.t.name)}</div></div>`}).join('')}
+      </div>
+    </div>`).join('')}
+
+  <div class="grid g2">
+    <div class="card"><h3><span class="dot"></span>五维能力雷达</h3><div class="chart-wrap">${Chart.radar(dimStats(),300)}</div>
+      <p class="tiny muted">看是“算不对”还是“想不出”：数与运算低 → 补计算；代数建模低 → 补找等量关系。</p></div>
+    <div class="card"><h3><span class="dot"></span>14 天正确率趋势</h3><div class="chart-wrap">${Chart.trend(trendPoints(14))}</div>
+      <p class="tiny muted">绿色虚线是 85% 熟练线。曲线持续在线上方，说明这个知识点真的稳了。</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3><span class="dot"></span>错因排行</h3><div class="chart-wrap">${tags.length?Chart.hbars(tags.slice(0,8)):'<div class="empty">暂无错误记录</div>'}</div></div>
+    <div class="card"><h3><span class="dot"></span>错题构成</h3>
+      <div class="row" style="align-items:center">
+        <div>${Chart.donut(Object.keys(TAGS).map((k,i)=>({label:k,v:S.wrong.filter(w=>w.tag===k).length,color:TAGS[k]})).filter(x=>x.v>0),180)}</div>
+        <div class="legend2" style="flex-direction:column;flex:1">
+          ${Object.keys(TAGS).map(k=>({k,v:S.wrong.filter(w=>w.tag===k).length})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,7).map(x=>`<span><i style="background:${TAGS[x.k]}"></i>${x.k} · ${x.v} 道</span>`).join('')||'<span class="muted">暂无错题</span>'}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-h"><h2>单元测评</h2><span>12 题 · 基础:变式:挑战 = 5:4:3 · 交卷即出报告</span></div>
+  <div class="grid g3">
+    ${UNITS.map(u=>{const st=unitStat(u.id), last=S.tests.filter(t=>t.unit===u.id).slice(-1)[0];return `
+      <div class="card">
+        <div class="spread"><b>${BOOKS[u.book].name.replace('年级','')} U${u.idx}</b><span class="chip ${st.v==null?'':st.v>=85?'g':st.v>=70?'a':'r'}">${pct(st.v)}</span></div>
+        <div style="font-weight:700;margin:6px 0;font-size:14.5px">${h(u.name)}</div>
+        <div class="bar ${st.v>=85?'g':st.v>=70?'a':'r'}"><i style="width:${st.v||0}%"></i></div>
+        <div class="tiny muted" style="margin:8px 0">${st.covered}/${st.total} 个知识点已测评${last?' · 上次 '+last.score+'/'+last.total+'（'+new Date(last.ts).toLocaleDateString('zh-CN')+'）':''}</div>
+        <button class="btn sm" data-act="unit-test" data-id="${u.id}">开始测评</button>
+      </div>`}).join('')}
+  </div>`;
+}
+
+/* ================= 打印 ================= */
+function printHTML(html){
+  $('#printArea').innerHTML=html;
+  window.print();
+}
+function sheetHead(title,meta){
+  return `<div class="p-h"><h1>${h(title)}</h1><div class="meta">${h(meta)}</div></div>`;
+}
+function printWrong(withAnswers){
+  const list=wrongList().slice(0,20);
+  if(!list.length){ toast('当前筛选下没有错题可打印'); return; }
+  const items=list.map(w=>makeItem(w.topic,Math.min(3,w.tier+ (withAnswers?0:1))));
+  let html=`<div class="p-sheet">${sheetHead((withAnswers?'家长答案版 · ':'')+'错题重做卷',S.name+' · '+new Date().toLocaleDateString('zh-CN')+' · 共 '+items.length+' 题')}
+    <div style="font-size:10.5pt;color:#555;margin-bottom:10px">说明：题目为原错题的<b>同型变式</b>（换了数字），请写出必要步骤。建议限时 ${items.length*2} 分钟。</div>`;
+  items.forEach((it,i)=>{
+    html+=`<div class="p-q"><div class="n">${i+1}. [${TIER_NAME[it.tier]}·${TMAP[it.topic].name}]</div><div>${it.stem}</div>
+      ${it.fig?`<div class="p-fig">${it.fig}</div>`:''}`;
+    if(withAnswers){
+      html+=`<div class="p-ans">${it.solution.map((s,k)=>'步'+(k+1)+'：'+h(s)).join('<br>')}<br><b>答案：${it.steps.map(s=>s.kind==='frac'?s.n+'/'+s.d:s.answer).join('；')}</b></div>`;
+    } else {
+      html+=it.steps.map(s=>`<div style="font-size:10pt;color:#444;margin-top:4px">${h(s.label)}</div><div class="p-line"></div>`).join('');
+    }
+    html+='</div>';
+  });
+  html+='</div>';
+  printHTML(html);
+}
+function printWeek(){
+  const days=dailyStack(7), tags=tagStats().slice(0,5);
+  const weak=TOPICS.map(t=>({t,m:mastery(t.id)})).filter(x=>x.m.v!=null).sort((a,b)=>a.m.v-b.m.v).slice(0,3);
+  const done=S.wrong.filter(w=>w.grad&&w.reviews.length&&Date.now()-w.reviews[w.reviews.length-1].ts<7*DAY).length;
+  let html=`<div class="p-sheet">${sheetHead('数学学习周报',S.name+' · '+new Date().toLocaleDateString('zh-CN'))}
+    <table class="p-tb"><tr><th>本周做题</th><th>做对</th><th>正确率</th><th>攻克错题</th><th>连续学习</th></tr>
+    <tr><td>${days.reduce((a,b)=>a+b.ok+b.no,0)}</td><td>${days.reduce((a,b)=>a+b.ok,0)}</td>
+    <td>${Math.round(days.reduce((a,b)=>a+b.ok,0)/Math.max(1,days.reduce((a,b)=>a+b.ok+b.no,0))*100)}%</td><td>${done}</td><td>${streak()} 天</td></tr></table>
+    <h3 style="margin:14px 0 6px">五上 / 五下 掌握度</h3>
+    <table class="p-tb"><tr><th>册次</th><th>掌握度</th><th>已测评知识点</th></tr>
+    ${['5a','5b'].map(b=>`<tr><td>${BOOKS[b].name}</td><td>${pct(bookStat(b))}</td><td>${TOPICS.filter(t=>t.book===b&&mastery(t.id).v!=null).length}/${TOPICS.filter(t=>t.book===b).length}</td></tr>`).join('')}</table>
+    <h3 style="margin:14px 0 6px">还剩这三个洞（下周重点）</h3>
+    <table class="p-tb"><tr><th>知识点</th><th>掌握度</th><th>典型错点</th><th>处方</th></tr>
+    ${weak.map(x=>`<tr><td>${h(x.t.name)}</td><td>${x.m.v}%</td><td>${h(x.t.pitfalls[0][0])}</td><td>讲解卡 + 变式 5 题 + 挑战 2 题</td></tr>`).join('')}</table>
+    <h3 style="margin:14px 0 6px">主要错因</h3>
+    <table class="p-tb"><tr><th>错因</th><th>次数</th></tr>${tags.map(t=>`<tr><td>${h(t.label)}</td><td>${t.v}</td></tr>`).join('')}</table>
+    <p style="font-size:10pt;color:#555;margin-top:14px">家长提示：优先解决“概念/法则”类错因，这类错误会连片影响后续单元；“计算失误”类只需每天 5 分钟限时口算。</p>
+  </div>`;
+  printHTML(html);
+}
+function printReport(){
+  const se=App.session; if(!se) return;
+  let html=`<div class="p-sheet">${sheetHead('练习报告 · '+se.title,S.name+' · '+new Date().toLocaleDateString('zh-CN'))}
+    <table class="p-tb"><tr><th>题号</th><th>知识点</th><th>难度</th><th>结果</th><th>错因</th></tr>
+    ${se.items.map((it,i)=>{const r=se.results[i]||{};return `<tr><td>${i+1}</td><td>${h(TMAP[it.topic].name)}</td><td>${TIER_NAME[it.tier]}</td><td>${r.score>=1?'✔ 正确':r.score===.5?'半对':'✘ 错误'}</td><td>${r.firstBad>=0?h(it.steps[r.firstBad].tag):'—'}</td></tr>`}).join('')}
+    </table>
+    <h3 style="margin:14px 0 6px">错题重做（变式）</h3>
+    ${se.items.filter((it,i)=>se.results[i]&&se.results[i].score<1).map((it,i)=>{
+      const v=makeItem(it.topic,it.tier);
+      return `<div class="p-q"><div class="n">${i+1}. ${v.stem}</div>${v.fig?`<div class="p-fig">${v.fig}</div>`:''}<div class="p-line"></div><div class="p-line"></div>
+        <div class="p-ans">${v.solution.map((s,k)=>'步'+(k+1)+'：'+h(s)).join('<br>')}</div></div>`;
+    }).join('')||'<p>本轮全对，无需重做。</p>'}
+  </div>`;
+  printHTML(html);
+}
+
+/* ================= 事件总线 ================= */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  const act=el.dataset.act, id=el.dataset.id;
+  if(el.closest('.mrow')&&e.target.matches('input[type=checkbox]')) return;
+  switch(act){
+    case 'book': App.book=id; go('map'); break;
+    case 'go-map': go('map'); break;
+    case 'go-wrong': App.wf.status='due'; go('wrong'); break;
+    case 'go-board': go('board'); break;
+    case 'toggle-unit': App.openUnits[id]=!App.openUnits[id]; render(); break;
+    case 'open-topic': closeModal(); go('learn',{topic:id}); break;
+    case 'start': startSession('practice',{topic:id,tier:Number(el.dataset.tier)}); break;
+    case 'start-rec': { const t=recommend(); const m=mastery(t.id); startSession('practice',{topic:t.id,tier:m.v==null?1:m.v>=80?3:2}); break; }
+    case 'unit-test': startSession('test',{unit:id}); break;
+    case 'diag': startSession('diag',{}); break;
+    case 'opt': { if(App.session&&!App.session.judged){ App.session.answers[el.dataset.i]=el.dataset.v; render(); } break; }
+    case 'submit': doSubmit(); break;
+    case 'next': nextQ(); break;
+    case 'variant': { const se=App.session,it=se.items[se.idx]; const extra=[makeItem(it.topic,it.tier),makeItem(it.topic,Math.min(3,it.tier+1))];
+      se.items.splice(se.idx+1,0,...extra); toast('已插入 2 道同类变式题'); nextQ(); break; }
+    case 'quit': App.session=null; go('today'); break;
+    case 'review-due': { const due=dueWrong().slice(0,8); if(!due.length){toast('今天没有到期错题');break;}
+      const items=due.map(w=>{const it=makeItem(w.topic,w.tier); it._wid=w.id; return it;});
+      startSession('review',{items}); break; }
+    case 'wrong-detail': wrongModal(id); break;
+    case 'redo-wrong': { const w=S.wrong.find(x=>x.id===id); closeModal(); const it=makeItem(w.topic,w.tier); it._wid=w.id; startSession('single',{items:[it],title:'错题变式重做'}); break; }
+    case 'grad-wrong': { const w=S.wrong.find(x=>x.id===id); w.grad=true; w.stage=2; Store.save(S); closeModal(); render(); toast('已标记为攻克'); break; }
+    case 'del-wrong': { const i=S.wrong.findIndex(x=>x.id===id); App.lastDeleted={i,w:S.wrong[i]}; S.wrong.splice(i,1); Store.save(S); closeModal(); render();
+      toast('已删除 1 道错题','撤销',()=>{ S.wrong.splice(App.lastDeleted.i,0,App.lastDeleted.w); Store.save(S); render(); }); break; }
+    case 'del-sel': { const ids=Object.keys(App.wsel).filter(k=>App.wsel[k]); if(!ids.length){toast('请先勾选错题');break;}
+      const backup=S.wrong.slice(); S.wrong=S.wrong.filter(w=>ids.indexOf(w.id)<0); App.wsel={}; Store.save(S); render();
+      toast('已删除 '+ids.length+' 道错题','撤销',()=>{ S.wrong=backup; Store.save(S); render(); }); break; }
+    case 'sel-all': { const l=wrongList(); const all=l.every(w=>App.wsel[w.id]); l.forEach(w=>App.wsel[w.id]=!all); render(); break; }
+    case 'wf-all': App.wf.status='all'; render(); break;
+    case 'print-wrong': printWrong(false); break;
+    case 'print-answers': printWrong(true); break;
+    case 'print-week': printWeek(); break;
+    case 'print-report': printReport(); break;
+    case 'lab-rand': { const L=App.lab; L.b=R.i(3,12);L.h=R.i(2,10);L.a=R.i(2,8);L.slant=R.i(0,5);L.angle=R.p([90,180,270]);L.theme=R.p(Object.keys(THEMES)); render(); break; }
+    case 'lab-reset': App.lab={shape:'par',b:6,h:4,a:3,slant:2,w:3,grid:true,labels:true,cut:false,anim:true,scale:34,theme:'blue',angle:90,unit:'cm',mode:'translate'}; render(); break;
+    case 'lab-quiz': labQuiz(); break;
+    case 'lab-svg': downloadSVG(); break;
+    case 'lab-copy': copySVG(); break;
+    case 'export': { const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='数学学习数据-'+today()+'.json'; document.body.appendChild(a); a.click(); a.remove(); toast('学习数据已导出'); break; }
+    case 'import': { const inp=document.createElement('input'); inp.type='file'; inp.accept='.json';
+      inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; const r=new FileReader();
+        r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d&&d.attempts){ S=d; Store.save(S); render(); toast('数据已导入'); } else toast('文件格式不正确'); }catch(err){ toast('文件解析失败'); } }; r.readAsText(f); };
+      inp.click(); break; }
+    case 'reset': openModal('重置全部数据','<p>将清空所有作答记录、错题与测评结果，并重新载入演示数据。此操作不可撤销。</p><div class="row" style="margin-top:14px"><button class="btn pink" data-act="reset-yes">确认重置</button><button class="btn ghost" data-act="close-modal">取消</button></div>'); break;
+    case 'reset-yes': Store.clear(); S=seed(); Store.save(S); closeModal(); render(); toast('已重置为演示数据'); break;
+    case 'close-modal': closeModal(); break;
+  }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+$('#scrim').addEventListener('click',e=>{ if(e.target.id==='scrim') closeModal(); });
+$('#modalClose').addEventListener('click',closeModal);
+$('#sndBtn').addEventListener('click',()=>{ S.settings.sound=!S.settings.sound; Store.save(S); if(S.settings.sound) Sfx.play('ok'); render(); });
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+
+/* ---------------- 启动 ---------------- */
+boot();
+render();
+if(!Store.persistent) setTimeout(()=>toast('预览模式：数据不会长期保存，下载 HTML 到本地即可持久保存'),900);
+</script>
+</body>
+</html>

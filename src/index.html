@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数学空间站 · 人教版五上 / 五下 · 图形化讲练评测</title>
+<meta name="description" content="人教版五年级上册（2026新版）与五年级下册数学：图形化知识讲解、三层难度练习、分步判错、错题复现与单元掌握度看板。单文件离线可用。">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" fill="none">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#3b6dff"/><stop offset="1" stop-color="#f0479c"/></linearGradient></defs>
+      <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg)"/>
+      <path d="M9 27 L20 11 L31 27 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M20 11 L20 27" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+      <circle cx="20" cy="27" r="2.2" fill="#a3e635"/>
+    </svg>
+    <div>数学空间站<small>GRADE 5 · 人教</small></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-page="today">今日</button>
+    <button data-page="map">知识地图</button>
+    <button data-page="lab">图形实验室</button>
+    <button data-page="wrong">错题本<span class="bdg" id="dueBdg">0</span></button>
+    <button data-page="board">测评看板</button>
+  </nav>
+  <div class="top-right">
+    <div class="streak">🔥 <span id="streakN">0</span> 天</div>
+    <button class="icon-btn" id="sndBtn" title="音效开关" aria-label="音效开关"></button>
+  </div>
+</header>
+<main id="main"></main>
+<div class="scrim" id="scrim">
+  <div class="modal">
+    <div class="mh"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose" aria-label="关闭">✕</button></div>
+    <div class="mb" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="confetti"></canvas>
+<div id="printArea"></div>
+<script>/*__FIGURES__*/</script>
+<script>/*__DATA__*/</script>
+<script>/*__GENS__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>/*__UI__*/</script>
+</body>
+</html>
